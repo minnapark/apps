@@ -1,0 +1,197 @@
+/* Mainichi Toolbox: the shared portal is namespaced to keep the existing tools intact. */
+:root { --mt-ink:#273d34; --mt-paper:#f8f6ef; --mt-line:#d6d9ca; --mt-muted:#58675c; --mt-rust:#a54d31; }
+.mt-portal,.mt-portal *,#mt-player,#mt-player *,.mt-languagebar,.mt-languagebar * { box-sizing:border-box; }
+.mt-portal a,.mt-portal button,.mt-portal input,#mt-player a,#mt-player button,#mt-player iframe { touch-action:manipulation; }
+#mt-player,#mt-frame-wrap { overscroll-behavior:contain; }
+.mt-portal { color:var(--mt-ink); font:15px/1.75 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; max-width:1100px; margin:auto; text-align:left; }
+.mt-portal [hidden],#mt-player [hidden] { display:none!important; }
+.mt-portal h2,.mt-portal h3,.mt-portal p,.mt-portal figure { margin:0; }
+.mt-portal a { color:inherit; text-decoration:none; }
+.mt-portal a:hover { color:var(--mt-rust); }
+.mt-portal button,.mt-portal input,#mt-player button,#mt-player a { font:inherit; }
+.mt-portal button,#mt-player button,.mt-languagebar button { cursor:pointer; touch-action:manipulation; }
+.mt-portal a:focus-visible,.mt-portal button:focus-visible,.mt-portal input:focus-visible,#mt-player :focus-visible,.mt-languagebar button:focus-visible { outline:3px solid var(--mt-rust); outline-offset:4px; }
+.mt-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.mt-languagebar { display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap; margin:18px auto 10px; padding:0 10px; }
+.mt-languagebar button { background:transparent; color:var(--mt-muted); border:1px solid transparent; border-radius:99px; padding:7px 14px; min-height:40px; font:12px/1.4 system-ui,sans-serif; }
+.mt-languagebar button:hover { background:#e8ece0; color:var(--mt-ink); }
+.mt-languagebar button[aria-pressed=true] { border-color:var(--mt-ink); background:var(--mt-ink); color:#fffdf5; }
+.mt-indexline { display:flex; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px solid var(--mt-line); text-transform:uppercase; letter-spacing:.11em; font:10px/1.5 ui-monospace,monospace; }
+.mt-indexline span:last-child { color:var(--mt-rust); }
+.mt-hero { display:grid; grid-template-columns:1.18fr 1fr; gap:55px; align-items:center; padding:48px 0 50px; }
+.mt-eyebrow { color:var(--mt-rust); font:11px/1.6 ui-monospace,monospace; letter-spacing:.08em; margin:0 0 20px!important; }
+.mt-hero h2 { font-size:clamp(32px,3.7vw,51px); font-weight:600; letter-spacing:-.05em; line-height:1.45; color:var(--mt-ink); }
+.mt-hero h2 span { display:block; }
+.mt-hero h2 span:last-child { color:var(--mt-rust); }
+.mt-hero .mt-intro { max-width:490px; color:var(--mt-muted); font-size:14px; margin:21px 0 24px; }
+.mt-portal .mt-primary { display:inline-flex; align-items:center; justify-content:space-between; gap:35px; background:var(--mt-ink); color:#fffdf4; border:1px solid var(--mt-ink); padding:12px 20px; min-height:46px; font-size:13px; }
+.mt-portal .mt-primary:hover { background:var(--mt-rust); border-color:var(--mt-rust); color:white; }
+.mt-facts { display:flex; flex-wrap:wrap; gap:9px 18px; color:var(--mt-muted); margin-top:22px; font:11px/1.7 ui-monospace,monospace; }
+.mt-facts span:before { content:'•'; color:var(--mt-rust); margin-right:7px; }
+.mt-feature { display:block; position:relative; padding:24px 26px 22px; background:#e9eade; border:1px solid #cdd2c2; transform:rotate(1deg); overflow:hidden; }
+.mt-feature:hover { color:var(--mt-ink)!important; }
+.mt-feature-top { display:flex; justify-content:space-between; gap:10px; font:10px/1.5 ui-monospace,monospace; color:var(--mt-muted); }
+.mt-feature-visual { height:174px; display:grid; place-items:center; margin:10px 0 18px; }
+.mt-game-logo { display:block; width:100px; height:100px; object-fit:contain; }
+.mt-feature-visual .mt-game-logo { width:166px; height:166px; }
+.mt-feature h3 { font:500 21px/1.3 Georgia,serif; color:var(--mt-ink); }
+.mt-feature p { font-size:12px; color:var(--mt-muted); margin-top:6px; }
+.mt-feature-bottom { display:flex; justify-content:space-between; gap:15px; font-size:12px; margin-top:17px; padding-top:12px; border-top:1px solid #c5ccbc; }
+.mt-library { scroll-margin-top:25px; }
+.mt-section-heading { display:flex; justify-content:space-between; align-items:end; gap:22px; border-top:3px solid var(--mt-ink); padding:24px 0 21px; }
+.mt-section-heading h2 { font-weight:500; color:var(--mt-ink); font-size:29px; letter-spacing:-.03em; line-height:1.4; }
+.mt-section-heading p { color:var(--mt-muted); font-size:12px; margin-top:7px; }
+.mt-result { color:var(--mt-rust); flex-shrink:0; font:11px/1.6 ui-monospace,monospace; padding-bottom:4px; }
+.mt-controls { display:flex; justify-content:space-between; gap:20px; align-items:center; flex-wrap:wrap; margin-bottom:23px; }
+.mt-filters { display:flex; gap:6px; flex-wrap:wrap; }
+.mt-filters button { border:1px solid var(--mt-line); border-radius:99px; background:transparent; color:var(--mt-muted); padding:8px 12px; min-height:40px; font-size:12px; }
+.mt-filters button[aria-pressed=true] { color:#fffdf4; border-color:var(--mt-ink); background:var(--mt-ink); }
+.mt-filters button:hover { border-color:var(--mt-ink); }
+.mt-filters .mt-count { font-size:10px; margin-left:5px; opacity:.8; }
+.mt-searchbox { position:relative; flex:1; min-width:235px; max-width:335px; }
+.mt-searchbox input { width:100%; min-height:43px; border:1px solid var(--mt-line); border-radius:0; padding:10px 40px 10px 14px; background:#fffdf6; color:var(--mt-ink); font-size:16px; }
+.mt-searchbox input::-webkit-search-cancel-button { -webkit-appearance:none; }
+.mt-searchbox input::placeholder { color:#687568; opacity:1; }
+.mt-searchbox button { position:absolute; right:1px; top:1px; width:40px; height:41px; border:0; background:transparent; color:var(--mt-muted); font-size:20px; }
+.mt-gamegrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.mt-game { min-width:0; border:1px solid var(--mt-line); background:#fffdf7; display:flex; flex-direction:column; }
+.mt-game .mt-card-heading { margin:0; }
+.mt-card-art {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:168px;
+  padding:13px 12px 15px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 35%,var(--mt-logo-halo,#ffffffb3),transparent 75%),var(--mt-logo-paper);
+  border-bottom:1px solid var(--mt-line);
+}
+.mt-card-heading .mt-card-art,.mt-card-heading .mt-card-art:hover { color:var(--mt-logo-ink); }
+.mt-card-art:hover .mt-card-wordmark { text-decoration:underline; text-underline-offset:.19em; }
+.mt-card-wordmark {
+  font:800 20px/1.3 ui-rounded,"Hiragino Maru Gothic ProN","Avenir Next",system-ui,sans-serif;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.mt-violet { --mt-logo-paper:#eae2f4; --mt-logo-ink:#4d3977; }
+.mt-green { --mt-logo-paper:#e5ead6; --mt-logo-ink:#304d38; }
+.mt-blue { --mt-logo-paper:#dfedf2; --mt-logo-ink:#204761; }
+.mt-rose { --mt-logo-paper:#f5e0d8; --mt-logo-ink:#763820; }
+.mt-amber { --mt-logo-paper:#f5e8cb; --mt-logo-ink:#6c3c21; }
+[data-mt-card="todofuken-draft"] .mt-card-art { --mt-logo-paper:#f3e6cf; --mt-logo-ink:#7c3029; }
+[data-mt-card="rin-harbor"] .mt-card-art { --mt-logo-paper:#dceee6; --mt-logo-ink:#144c47; }
+[data-mt-card="word-wolf2"] .mt-card-art { --mt-logo-paper:#eedfeb; --mt-logo-ink:#5a2d5f; }
+[data-mt-card="Chroma-sort"] .mt-card-art { --mt-logo-paper:#e0e4fc; --mt-logo-ink:#383b88; }
+[data-mt-card="jintori"] .mt-card-art { --mt-logo-paper:#d9ecdf; --mt-logo-ink:#1e4d43; }
+[data-mt-card="kotowaza"] .mt-card-art { --mt-logo-paper:#f7ead4; --mt-logo-ink:#7a4330; }
+[data-mt-card="react-game"] .mt-card-art { --mt-logo-paper:#e0eee9; --mt-logo-ink:#244f55; }
+[data-mt-card="ketahazure"] .mt-card-art { --mt-logo-paper:#f7ddc7; --mt-logo-ink:#8b3029; }
+[data-mt-card="hitori-shiritori"] .mt-card-art { --mt-logo-paper:#e5eedb; --mt-logo-ink:#315b3b; }
+[data-mt-card="dopamine-overdrive"] .mt-card-art {
+  --mt-logo-paper:#201733; --mt-logo-halo:#5a367b; --mt-logo-ink:#fff2c9;
+}
+[data-mt-card="neon-cascade"] .mt-card-art {
+  --mt-logo-paper:#151f36; --mt-logo-halo:#304964; --mt-logo-ink:#d8fb90;
+}
+[data-mt-card="dopamine-overdrive"] .mt-card-wordmark,
+[data-mt-card="neon-cascade"] .mt-card-wordmark { font-size:18px; font-weight:900; letter-spacing:.015em; }
+[data-mt-card="nihon-meguri-47"] .mt-card-wordmark,
+[data-mt-card="kotowaza"] .mt-card-wordmark,
+[data-mt-card="ketahazure"] .mt-card-wordmark { font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",Georgia,serif; }
+[data-mt-card="ketahazure"] .mt-card-wordmark { font-size:26px; letter-spacing:.08em; }
+@media(max-width:700px) {
+  .mt-feature-visual .mt-game-logo { width:131px; height:131px; }
+  .mt-card-art { min-height:144px; padding:10px 7px 12px; }
+  .mt-card-art .mt-game-logo { width:82px; height:82px; }
+  .mt-card-wordmark { font-size:15px; }
+  [data-mt-card="dopamine-overdrive"] .mt-card-wordmark,
+  [data-mt-card="neon-cascade"] .mt-card-wordmark { font-size:14px; }
+  [data-mt-card="ketahazure"] .mt-card-wordmark { font-size:22px; }
+}
+.mt-card-body { flex:1; padding:20px 20px 16px; display:flex; flex-direction:column; }
+.mt-card-tag { font:10px/1.6 ui-monospace,monospace; color:var(--mt-rust); margin-bottom:11px; }
+.mt-original-title { font-size:11px; color:var(--mt-muted); margin-top:3px; }
+.mt-card-description { color:var(--mt-muted); font-size:13px; margin-top:10px!important; margin-bottom:18px!important; }
+.mt-card-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:13px; border-top:1px solid #e4e6db; }
+.mt-card-language { color:var(--mt-muted); font-size:10px; line-height:1.5; }
+.mt-playlink { display:inline-flex; gap:12px; align-items:center; min-height:38px; font-size:12px; font-weight:600; flex-shrink:0; }
+.mt-empty { padding:45px 20px; text-align:center; border:1px dashed var(--mt-line); color:var(--mt-muted); }
+.mt-empty button { border:1px solid var(--mt-ink); background:var(--mt-ink); color:white; padding:11px 20px; margin-top:18px; }
+.mt-language-note { color:var(--mt-muted); font-size:11px; padding:16px 0 0; }
+.mt-tools { margin:48px 0; padding:30px; background:#e9ede2; border-top:2px solid var(--mt-ink); scroll-margin-top:25px; }
+.mt-tools h2 { font-size:25px; line-height:1.5; font-weight:500; color:var(--mt-ink); }
+.mt-tools .mt-tools-intro { font-size:13px; color:var(--mt-muted); margin:10px 0 4px; }
+.mt-tools .mt-tools-language { color:var(--mt-rust); font-size:11px; margin-bottom:23px; }
+.mt-toolgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:21px 28px; }
+.mt-tool-card { border-top:1px solid #bbc5b4; padding-top:15px; }
+.mt-tool-card h3 { font-size:15px; font-weight:600; line-height:1.6; color:var(--mt-ink); }
+.mt-tool-card p { color:var(--mt-muted); font-size:12px; margin:7px 0 8px; }
+.mt-tool-card a { font-size:12px; text-decoration:underline; text-underline-offset:4px; }
+.mt-help { border-top:1px solid var(--mt-line); padding:27px 0 35px; }
+.mt-help>h2 { font-size:23px; font-weight:500; margin-bottom:22px; color:var(--mt-ink); }
+.mt-helpgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.mt-help .mt-step { font:11px/1.5 ui-monospace,monospace; color:var(--mt-rust); margin-bottom:8px; }
+.mt-help h3 { font-size:15px; font-weight:600; color:var(--mt-ink); margin-bottom:8px; }
+.mt-help p { font-size:12px; color:var(--mt-muted); }
+.mt-footer { display:flex; justify-content:space-between; gap:25px; border-top:1px solid var(--mt-line); padding:23px 0; font-size:11px; }
+.mt-footer-brand { font-size:14px; font-weight:600; margin-bottom:8px; }
+.mt-footer p { max-width:560px; color:var(--mt-muted); }
+.mt-footer-links { display:flex; flex-wrap:wrap; gap:8px 18px; max-width:340px; align-content:start; justify-content:end; }
+.mt-footer-links a { text-decoration:underline; text-underline-offset:4px; }
+.mt-made { color:var(--mt-muted); font-size:10px; padding-bottom:28px; }
+#mt-player { width:min(1200px,calc(100vw - 28px)); max-width:none; height:93vh; height:93dvh; max-height:100%; margin:auto; padding:0; border:1px solid #adb8a7; border-radius:8px; background:var(--mt-paper); color:var(--mt-ink); box-shadow:0 25px 90px #18241b55; font:14px/1.6 system-ui,sans-serif; }
+#mt-player[open] { display:flex; flex-direction:column; }
+#mt-player::backdrop { background:#19291fbf; }
+.mt-playing { overflow:hidden!important; }
+.mt-player-header { display:flex; justify-content:space-between; align-items:start; gap:20px; padding:14px 20px 10px; }
+#mt-player-title { margin:0; font-size:20px; line-height:1.5; color:var(--mt-ink); }
+#mt-player-description { margin:3px 0 0; color:var(--mt-muted); font-size:12px; }
+#mt-close { width:44px; height:44px; flex-shrink:0; border:1px solid var(--mt-line); background:#fffdf7; color:var(--mt-ink); font-size:24px!important; }
+.mt-player-tools { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:0 20px 10px; font-size:11px; }
+.mt-player-tools>a,.mt-player-tools>button { padding:7px 11px; border:1px solid var(--mt-line); color:var(--mt-ink); background:white; min-height:36px; font-size:11px!important; text-decoration:none; }
+.mt-player-tools>span { flex:1; color:var(--mt-muted); padding:4px; font-size:10px; }
+#mt-frame-wrap { flex:1; min-height:0; background:#fff; border-top:1px solid var(--mt-line); position:relative; }
+#mt-game-frame { display:block; width:100%; height:100%; border:0; background:#fff; }
+#mt-loading { position:absolute; top:12px; left:50%; transform:translateX(-50%); background:var(--mt-paper); color:var(--mt-ink); padding:10px 18px; box-shadow:0 3px 18px #17241c22; font-size:12px; pointer-events:none; max-width:85%; }
+#mt-frame-hint { padding:7px 20px; margin:0; color:var(--mt-muted); font-size:10px; background:var(--mt-paper); }
+#mt-road-note { margin:0; padding:5px 20px; color:#8b422a; font-size:11px; }
+#mt-player:fullscreen { width:100vw; height:100vh; border:0; border-radius:0; }
+.mt-edition-note { padding:15px 18px; margin:0 0 24px; border-left:3px solid var(--mt-rust); background:#e9ede2; font:12px/1.7 system-ui,sans-serif; color:var(--mt-ink); }
+.mt-edition-note p { margin:0 0 8px; }.mt-edition-note a { text-decoration:underline; color:var(--mt-ink); }
+/* Blogger layout integration: the mount stays out of the sidebar and replaces only the landing view. */
+body.mt-front #ejl-front-page,body.mt-front #Blog1,body.mt-front .FeaturedPost { display:none!important; }
+body.mt-front .centered-bottom { padding-top:0!important; }
+body.mt-front #HTML1 { padding:0!important; margin:0!important; }
+#mt-site-header { color:var(--mt-ink); text-align:center; padding:27px 15px 8px; border-top:5px solid var(--mt-rust); }
+#mt-site-header h1 { margin:0; font:500 clamp(28px,4vw,42px)/1.5 system-ui,sans-serif; letter-spacing:-.04em; }
+#mt-site-header>p { margin:6px 0 0; color:var(--mt-muted); font:12px/1.6 system-ui,sans-serif; }
+body.mt-standalone { margin:0; background:var(--mt-paper); }
+body.mt-standalone>.mt-portal { padding:0 24px; }
+@media(min-width:1500px) { .mt-hero { gap:80px; } }
+@media(max-width:900px) { .mt-gamegrid { gap:18px; }.mt-hero { gap:30px; }.mt-card-body { padding:17px 16px 12px; }.mt-toolgrid { grid-template-columns:repeat(2,minmax(0,1fr)); }.mt-filters { gap:5px; }.mt-searchbox { max-width:none; } }
+@media(max-width:700px) { .mt-hero { grid-template-columns:1fr; gap:28px; padding:30px 0 34px; }.mt-hero h2 { font-size:clamp(30px,6.8vw,42px); }.mt-hero .mt-intro { max-width:none; }.mt-feature { transform:none; padding:20px; }.mt-feature-visual { height:135px; margin:4px 0 13px; }.mt-gamegrid { grid-template-columns:repeat(2,minmax(0,1fr)); }.mt-controls { display:block; }.mt-searchbox { margin-top:13px; min-width:0; }.mt-section-heading { padding-top:22px; gap:12px; }.mt-section-heading h2 { font-size:25px; }.mt-card-description { font-size:12px; }.mt-card-bottom { align-items:start; flex-direction:column; gap:4px; }.mt-playlink { width:100%; justify-content:space-between; }.mt-tools { padding:24px 20px; margin:35px 0; }.mt-tools h2 { font-size:23px; }.mt-helpgrid { grid-template-columns:1fr; gap:22px; }.mt-helpgrid>div { display:grid; grid-template-columns:28px 1fr; column-gap:12px; }.mt-step { grid-row:span 2; padding-top:3px; }.mt-help h3 { margin-bottom:4px; }.mt-footer { flex-direction:column; gap:18px; }.mt-footer-links { justify-content:start; max-width:none; }.mt-indexline { font-size:9px; padding:14px 0; }.mt-languagebar { margin:14px auto 7px; gap:3px; }.mt-languagebar button { padding:7px 11px; }#mt-player { width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; }.mt-player-header { padding:10px 12px 7px; gap:12px; }#mt-player-title { font-size:17px; }#mt-player-description { display:none; }.mt-player-tools { padding:0 12px 8px; }.mt-player-tools>span { flex-basis:100%; padding:0; }#mt-frame-hint { padding:6px 12px; }.mt-player-tools>a,.mt-player-tools>button { font-size:11px!important; min-height:36px; } }
+@media(max-width:400px) { .mt-card-body { padding:14px 12px 10px; }.mt-gamegrid { gap:12px; }.mt-filters button { padding:7px 10px; font-size:11px; }.mt-result { font-size:10px; }.mt-section-heading h2 { font-size:23px; }.mt-indexline { letter-spacing:.04em; }.mt-languagebar button { padding:6px 10px; }.mt-toolgrid { grid-template-columns:1fr; gap:18px; }.mt-facts { gap:5px 13px; font-size:10px; } }
+@media(prefers-reduced-motion:reduce) { .mt-portal * { scroll-behavior:auto!important; } }
+.mt-howto { border-top:1px solid var(--mt-line); margin:12px 0; font-size:12px; color:var(--mt-muted); }
+.mt-howto summary { cursor:pointer; padding:10px 0; color:var(--mt-ink); font-weight:600; }
+.mt-howto p { margin:0 0 12px; line-height:1.85; }
+.mt-info { max-width:850px; margin:0 auto; color:#263b30; font:16px/1.9 system-ui,sans-serif; overflow-wrap:anywhere; }
+.mt-info [hidden] { display:none!important; }
+.mt-info h2 { margin:30px 0 10px; font-size:22px; line-height:1.5; }
+.mt-info p { margin:0 0 18px; }
+.mt-info a { color:#83513b; text-decoration:underline; text-underline-offset:3px; }
+.mt-info .mt-info-meta { font-size:12px; color:#667263; border-bottom:1px solid #d8dbd1; padding-bottom:15px; }
+
+
+/* Separate the Kanagawa exam study tools from the game catalogue. */
+.mt-portal .mt-exam-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;border:3px solid #1b1a1b;border-radius:16px;background:#ffd42a;box-shadow:5px 5px 0 #1b1a1b;padding:22px 26px;margin:0 4px 38px;color:#171516}
+.mt-exam-label{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;background:#171516;color:#fff;padding:5px 9px;border-radius:4px}
+.mt-portal .mt-exam-copy h2{font-size:clamp(24px,3vw,33px);font-weight:950;letter-spacing:-.04em;line-height:1.35;margin:9px 0 4px;color:#171516}
+.mt-exam-copy strong{color:#ef3925}.mt-portal .mt-exam-copy p{font-size:13px;font-weight:750;line-height:1.6;margin:3px 0 0;color:#333}
+.mt-portal .mt-exam-open{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-shrink:0;min-height:48px;background:#171516;border:2px solid #171516;border-radius:9px;color:white;text-decoration:none;font-size:13px;font-weight:850;padding:12px 14px}
+.mt-portal .mt-exam-open:hover{background:#ee3e27;border-color:#171516;color:white}
+@media(max-width:650px){.mt-portal .mt-exam-panel{display:block;padding:17px 17px 18px;margin:0 4px 30px}.mt-portal .mt-exam-open{margin-top:15px;justify-content:space-between;width:100%}}

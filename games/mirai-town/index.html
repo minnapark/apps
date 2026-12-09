@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8eb">
+<meta name="description" content="小学校4年生から遊べる、車や人が動く街づくりと投資がひとつになった無料のゲーム。">
+<title>みらいタウン｜小学生のための投資ゲーム</title>
+<style>
+:root{--ink:#26334b;--muted:#65728a;--line:#e9e9e6;--cream:#fff8eb;--white:#fff;--blue:#4378ec;--navy:#344d91;--mint:#d9f6e7;--green:#188765;--pink:#ffe5ec;--red:#d74e64;--yellow:#ffdc71;--orange:#ed8937;--shadow:0 14px 34px rgba(51,70,114,.10);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(150deg,#fff8e7 0%,#fff9f3 44%,#edf6ff 100%);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;line-height:1.55;min-height:100vh}button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.42;filter:grayscale(.25)}button:focus-visible{outline:3px solid #1c5cce;outline-offset:3px}.app{max-width:1060px;margin:auto;padding:18px 18px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;letter-spacing:-.03em}.brand-icon{height:43px;width:43px;display:grid;place-items:center;border-radius:15px;background:#fff;box-shadow:0 4px 15px #ddd7c633;font-size:25px}.top-right{display:flex;align-items:center;gap:8px}.micro{font-size:12px;font-weight:700;color:var(--muted)}.subtle-btn{border:1px solid #e1e7ef;background:#fff;padding:9px 12px;border-radius:12px;color:#566784;font-weight:800;font-size:12px}.hero{background:linear-gradient(115deg,#4166d2,#557fe8 55%,#809cf5);border-radius:28px;padding:24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-54px;top:-106px;background:#ffffff25}.hero-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.eyebrow{margin:0 0 6px;font-weight:800;font-size:12px;letter-spacing:.06em;opacity:.88}.hero h1{font-size:clamp(25px,5vw,37px);letter-spacing:-.05em;line-height:1.3;margin:0 0 9px}.hero p{margin:0;max-width:640px;opacity:.95;font-size:14px;font-weight:600}.mascot{font-size:76px;filter:drop-shadow(0 8px 6px #253b8e40);transform:rotate(-5deg);line-height:1}.hero .progress-info{display:flex;justify-content:space-between;align-items:center;margin-top:23px;margin-bottom:7px;gap:8px;font-size:12px;font-weight:800}.progress-track{height:12px;background:#ffffff56;border-radius:999px;overflow:hidden}.progress-fill{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#ffdb77,#fff4be);transition:width .4s}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:17px;margin-top:17px}.left,.right{display:flex;flex-direction:column;gap:17px;min-width:0}.panel{border-radius:var(--radius);background:#fff;padding:21px;box-shadow:var(--shadow);border:1px solid #f3f0e9}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{margin:0;font-size:18px;letter-spacing:-.035em}.pill{font-size:11px;border-radius:100px;padding:5px 10px;font-weight:900;background:#f2f5f9;color:#6a7790;white-space:nowrap}.goal-amount{font-weight:950;font-size:clamp(30px,6vw,46px);letter-spacing:-.06em;line-height:1.1}.goal-amount small{font-size:13px;margin-left:4px;color:#64718b;letter-spacing:0}.goal-sub{font-size:13px;margin-top:7px;color:var(--muted);font-weight:650}.amount-row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}.goal-status{font-size:12px;background:#fff3cb;border-radius:12px;padding:7px 10px;color:#8c6411;font-weight:850}.goal-meter{margin-top:12px;background:#eef1f6;height:11px;border-radius:20px;overflow:hidden}.goal-meter>div{height:100%;background:linear-gradient(90deg,#ffb459,#ffcc65);border-radius:inherit;transition:width .3s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#f7f9fc;border:1px solid #ecf0f8;padding:12px 10px;border-radius:16px;min-width:0}.stat .caption{font-weight:800;font-size:11px;color:#748098}.stat .number{font-size:clamp(16px,3vw,21px);font-weight:950;letter-spacing:-.055em;margin-top:2px;white-space:nowrap}.stat .number small{font-size:10px;margin-left:2px;color:#8994a6}.stat.bank{background:#fff9e6;border-color:#ffe8a9}.stat.shop{background:#fff3f7;border-color:#ffdee8}.stat.bundle{background:#eaf9f2;border-color:#d3f0e1}.section-intro{color:#66748b;font-size:12px;margin:0 0 14px}.asset{border-radius:19px;border:2px solid #f0f0f4;padding:15px;display:grid;gap:12px;margin-top:11px;transition:transform .2s}.asset.stock{background:#fff8fa;border-color:#ffe4eb}.asset.fund{background:#f3fbf6;border-color:#def2e6}.asset-head{display:flex;gap:11px;align-items:center}.asset-emoji{height:52px;width:52px;display:grid;place-items:center;font-size:31px;border-radius:16px;background:#fff;flex-shrink:0}.asset-main{min-width:0;flex:1}.asset-name{font-size:16px;font-weight:950}.asset-desc{font-size:12px;color:#667489;font-weight:700}.asset-value{font-size:20px;font-weight:950;letter-spacing:-.05em;white-space:nowrap}.risk{font-size:10px;font-weight:900;border-radius:7px;padding:4px 6px;margin-left:4px;white-space:nowrap}.risk-high{color:#c84760;background:#ffe1e8}.risk-med{color:#147f63;background:#d5f1e4}.asset-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{border:0;border-radius:13px;min-height:47px;padding:8px;font-weight:950;font-size:14px;transition:transform .12s,background .12s}.action:active:not(:disabled){transform:scale(.97)}.buy{background:#3c77e6;color:white}.sell{background:#fff;color:#566984;border:1.5px solid #dce4ef}.next{width:100%;margin-top:15px;background:#283f88;color:#fff;font-size:16px;border:0;padding:17px 12px;border-radius:17px;box-shadow:0 6px 0 #1b2d67;font-weight:950}.next:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #1b2d67}.next:hover:not(:disabled){background:#324e9e}.hint{display:flex;align-items:flex-start;gap:10px;background:#f3f7ff;border-radius:15px;padding:12px 13px;font-size:12px;color:#526786;font-weight:700;margin-top:13px}.hint-icon{font-size:20px}.news{background:#fffaf0;border-color:#fae9c8}.news-label{font-size:11px;font-weight:900;color:#b87c23;margin-bottom:5px}.news-title{font-weight:900;font-size:16px;line-height:1.5}.news-desc{font-size:12px;color:#6a6c79;margin-top:6px}.news-deltas{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.delta{border-radius:9px;padding:6px 9px;font-size:12px;font-weight:900;background:#fff;display:inline-block}.pos{color:#138162}.neg{color:#cf536c}.zero{color:#68788d}.town{background:linear-gradient(180deg,#eef8ff 0%,#f9fcff 100%)}.town-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.building{min-height:116px;background:#fff;border:1px solid #dbe6f1;border-radius:17px;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:10px 4px;gap:1px}.building .emoji{font-size:36px;line-height:1.35}.building strong{font-size:12px}.building span{font-size:11px;color:#7d899b}.building.locked{filter:grayscale(1);opacity:.52}.learning{background:#fff}.knowledge{display:flex;gap:12px;align-items:center}.knowledge-icon{font-size:35px}.knowledge-copy{flex:1;font-size:13px;color:#64718a;font-weight:750}.stars{color:#eaaa27;font-size:20px;letter-spacing:4px;white-space:nowrap}.chart-wrap{height:118px;position:relative;display:flex;align-items:center;justify-content:center}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-caption{display:flex;justify-content:space-between;color:#8992a6;font-size:10px;font-weight:800}.footer-note{text-align:center;color:#8691a1;font-size:11px;margin:24px auto;max-width:630px}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:#2e3e58;color:#fff;border-radius:13px;padding:12px 18px;max-width:min(92vw,430px);width:max-content;z-index:50;opacity:0;pointer-events:none;font-size:13px;font-weight:800;box-shadow:var(--shadow);transition:opacity .22s,transform .22s}.toast.show{opacity:1;transform:translate(-50%,0)}.overlay{position:fixed;inset:0;background:#26334b9c;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.overlay.hidden{display:none}.dialog{background:#fff;border-radius:26px;box-shadow:0 25px 90px #09142c55;padding:26px;max-width:510px;width:100%;max-height:calc(100vh - 40px);overflow:auto}.dialog-emoji{font-size:52px;text-align:center;margin-bottom:7px}.dialog-title{font-size:25px;line-height:1.3;text-align:center;letter-spacing:-.055em;font-weight:950;margin:3px 0 11px}.dialog-text{font-size:14px;color:#65728a;font-weight:700;text-align:center;margin:0 0 16px}.choice{display:block;width:100%;text-align:left;margin:9px 0;border-radius:15px;background:#f7f9fc;border:1.5px solid #e5ebf2;padding:13px 14px;font-size:14px;color:#36475e;font-weight:850}.choice:hover{background:#edf3ff}.choice.correct{border-color:#3faa80;background:#e0f8ed;color:#137653}.choice.wrong{border-color:#df7890;background:#fff0f2;color:#b24057}.choice:disabled{opacity:1;cursor:default}.dialog-feedback{border-radius:14px;background:#eff8ee;padding:13px 14px;font-size:13px;color:#3b6953;margin-top:14px;line-height:1.7;font-weight:800}.dialog-feedback.wrong{background:#fff4e2;color:#94691f}.dialog-btn{background:#386ce1;color:#fff;border:0;border-radius:15px;padding:14px;width:100%;font-size:15px;font-weight:950;margin-top:14px}.dialog-btn.ghost{background:#f0f4f9;color:#51627b;margin-top:8px}.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}.result-stat{border-radius:15px;background:#f5f7fc;padding:13px}.result-stat small{display:block;font-size:11px;font-weight:800;color:#738099}.result-stat strong{font-size:21px;letter-spacing:-.03em}.badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}.achievement{font-size:11px;font-weight:900;border-radius:12px;padding:7px 9px;background:#fff1d9;color:#825622}.hidden{display:none !important}.history-list{display:flex;flex-direction:column;gap:9px;max-height:190px;overflow:auto}.history-item{display:flex;gap:8px;border-bottom:1px solid #edf0f4;padding-bottom:7px;font-size:11px;color:#687690;align-items:flex-start}.history-item strong{color:#42526a}.history-item .m{background:#edf3ff;color:#4165ae;min-width:36px;text-align:center;border-radius:8px;padding:3px}.history-item .detail{flex:1}.empty-history{font-size:12px;color:#8995a8;margin:0}.divider{border:0;border-top:1px solid #edf0f4;margin:16px 0}.smallfoot{color:#8290a6;font-size:11px;margin-top:9px}.intro-bullets{display:grid;gap:9px;margin:17px 0}.intro-bullet{display:flex;gap:10px;align-items:center;background:#f7f9fe;padding:10px 12px;border-radius:13px;font-weight:800;font-size:13px}.intro-bullet span{font-size:22px}.try{display:flex;justify-content:center;align-items:center;font-size:12px;color:#64748b;margin-top:9px}.mini-link{background:transparent;border:0;color:#516bbe;text-decoration:underline;font-weight:850;padding:4px}.sparkle{animation:jump .6s ease}@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+@media(min-width:850px){.right .panel{padding:19px}.hero{padding:27px 31px}}@media(max-width:740px){.top-right .micro{display:none}.subtle-btn{white-space:nowrap}.app{padding:11px 12px 65px}.topbar{margin:3px 3px 12px}.brand{font-size:14px}.brand-icon{height:37px;width:37px;font-size:23px}.hero{padding:21px 18px;border-radius:23px}.hero h1{font-size:26px}.mascot{font-size:58px}.layout{grid-template-columns:1fr;gap:13px;margin-top:13px}.left,.right{gap:13px}.right{display:contents}.goal{order:1}.invest{order:2}.news{order:3}.town{order:4}.learning{order:5}.chart-panel{order:6}.history-panel{order:7}.panel{padding:17px;border-radius:20px}.stats{gap:6px}.stat{padding:10px 8px}.stat .caption{font-size:10px}.stat .number{font-size:17px}.asset-value{font-size:18px}.asset-desc{font-size:11px}.asset-name{font-size:14px}.risk{font-size:9px}.asset-emoji{width:47px;height:47px;font-size:26px}.town-grid{grid-template-columns:repeat(4,1fr);gap:6px}.building{min-height:99px}.building .emoji{font-size:29px}.building strong{font-size:10px}.building span{font-size:9px}.dialog{padding:20px}.dialog-title{font-size:22px}}
+@media(max-width:370px){.town-grid{grid-template-columns:repeat(2,1fr)}.goal-status{display:none}.asset-head{gap:8px}.asset-name{font-size:13px}.asset-value{font-size:16px}.brand{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* 投資の結果がアニメで見える、手描き風のまち */
+.town-scene{width:100%;overflow:hidden;border:2px solid #c7e4e6;border-radius:20px;background:#dff7fb;aspect-ratio:640 / 320;box-shadow:inset 0 -8px 15px #387a6712;position:relative}
+.town-scene svg{width:100%;height:100%;display:block}
+.town-scene .scene-cloud{animation:townCloud 8s ease-in-out infinite alternate}
+.town-scene .c-two{animation-duration:12s;animation-delay:-2s}
+.town-scene .scene-sun{animation:townSun 3s ease-in-out infinite alternate;transform-origin:88px 64px}
+.town-scene .walker-one{animation:townWalk 14s linear infinite}
+.town-scene .walker-two{animation:townWalk 19s linear infinite;animation-delay:-8s}
+.town-scene .town-car{animation:townCar 13s linear infinite;animation-delay:-5s}
+.town-scene .shop-stage{transform-origin:336px 267px;animation:townGrow .6s cubic-bezier(.16,1.3,.34,1) both}
+.town-scene .scene-sparkles{animation:townSparkle 1.8s ease-in-out infinite alternate;transform-origin:320px 130px}
+.town-scene .coin-pop{opacity:0}
+.town-scene.flash .coin-pop{animation:townCoin .9s ease-out both}
+.town-scene.flash .coin-two{animation-delay:.15s}
+.town-stage-row{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:12px 1px 8px}
+.town-stage-row strong{font-size:14px;color:#274d87}
+.town-stage-row span{font-size:11px;font-weight:850;color:#ae6687;text-align:right}
+.shop-stage-track{background:#e5edf6;border-radius:100px;height:11px;overflow:hidden}
+.shop-stage-track>div{height:100%;width:0;background:linear-gradient(90deg,#ffa7b8,#f076ad);border-radius:inherit;transition:width .45s ease}
+.town-scene-tip{font-size:11px;line-height:1.5;margin:9px 0 13px;color:#58718a;font-weight:750}
+.town-subtitle{font-size:13px;color:#496888;margin:14px 0 10px}
+.town .smallfoot{line-height:1.5}
+@keyframes townCloud{from{transform:translateX(-12px)}to{transform:translateX(18px)}}
+@keyframes townSun{from{transform:scale(.95)}to{transform:scale(1.08)}}
+@keyframes townWalk{from{transform:translateX(-25px)}to{transform:translateX(670px)}}
+@keyframes townCar{from{transform:translateX(-110px)}to{transform:translateX(740px)}}
+@keyframes townGrow{from{opacity:.25;transform:scale(.7) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes townSparkle{from{opacity:.22;transform:scale(.86)}to{opacity:1;transform:scale(1.13)}}
+@keyframes townCoin{0%{opacity:0;transform:translateY(30px) scale(.3)}45%{opacity:1;transform:translateY(-16px) scale(1.2)}100%{opacity:0;transform:translateY(-60px) scale(.65)}}
+@media(max-width:740px){.goal{order:1}.town{order:2}.invest{order:3}.news{order:4}.learning{order:5}.chart-panel{order:6}.history-panel{order:7}.town-scene{border-radius:16px}.town-stage-row strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.town-scene *{animation:none !important;transition:none !important}}
+
+
+/* まちの演出を強化：ニュースの天気と店舗進化のお祝い */
+.town-scene.rain::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(104deg,transparent 0 12px,rgba(40,120,185,.22) 13px 15px,transparent 16px 31px);background-size:80px 60px;animation:townRain .7s linear infinite}
+.town-scene.party::after{content:"✨ 🎊 ✨ 🍬 ✨";position:absolute;top:5%;left:2%;right:2%;pointer-events:none;color:#ed7b99;font-size:clamp(14px,3vw,23px);letter-spacing:1.4em;text-align:center;white-space:nowrap;overflow:hidden;animation:townCelebrate 2.2s ease-in-out infinite}
+.shop-evolution{height:0;opacity:0;pointer-events:none;position:relative;z-index:2;text-align:center;font-weight:950;color:#ab4c83;font-size:14px}
+.shop-evolution.active{animation:townEvolve 2.6s ease-out both}
+.town-jump{width:100%;border:2px solid #d4e6f8;background:#f0f9ff;border-radius:13px;color:#315997;font-size:13px;font-weight:900;padding:12px;margin-top:13px}
+.town-jump:hover{background:#e0f2ff}
+.town-jump:focus-visible{outline:3px solid #285ed3;outline-offset:2px}
+.result-shop{background:#fff2d2;padding:12px;border-radius:13px;text-align:center;color:#855620;font-size:13px;font-weight:800}
+@keyframes townRain{from{background-position:0 0}to{background-position:0 60px}}
+@keyframes townCelebrate{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(13px)}}
+@keyframes townEvolve{0%{height:0;opacity:0;transform:translateY(-10px)}14%,70%{height:23px;opacity:1;transform:translateY(0)}100%{height:0;opacity:0;transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.town-scene.rain::after,.town-scene.party::after{animation:none !important}.shop-evolution.active{animation:none !important;height:auto;opacity:1}}
+</style>
+<link rel="stylesheet" href="./city.css?v=20261115.6">
+<script src="./city.js?v=20261115.6" defer></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true">🌱</div><span>みらいタウン <span style="color:#7690b7">INVEST LAB</span></span></div>
+    <div class="top-right"><span class="micro">小4からあそべる！</span><button class="subtle-btn" type="button" data-action="reset">↻ はじめから</button></div>
+  </header>
+  <section class="hero">
+    <div class="hero-grid"><div><p class="eyebrow">おこづかいで未来をそだてよう</p><h1>コインでそだてる！<br>みらいタウン 🏡</h1><p>お金を「ためる？」「投資する？」<br>株を買ってお店を育てよう！ 車も人も動く、12か月の街づくり！</p></div><div class="mascot" aria-hidden="true">🐿️</div></div>
+    <div class="progress-info"><span id="monthText">0 / 12か月</span><span id="nextGoal">めざせ 4,200コイン！</span></div>
+    <div class="progress-track" role="progressbar" aria-label="ゲームの進み具合" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="monthProgress"><div class="progress-fill" id="progressFill"></div></div>
+  </section>
+      <section class="panel town city-panel" aria-labelledby="townHeader"><div class="panel-header"><h2 id="townHeader">🏙️ うごく街！ みらいタウン</h2><span class="pill" id="townPill">1 / 4 スポット</span></div><div class="city-canvas-wrap">
+  <canvas id="cityCanvas" width="1200" height="650" tabindex="0" aria-label="投資で発展する街の見下ろし画面。車や人が動きます。矢印キーで画面を移動できます。">このブラウザは街のアニメーションに対応していません。</canvas>
+  <div class="city-hud city-hud-top"><div class="city-chip"><span>🪙 まちの資産合計</span><strong id="cityCashChip">1,200 コイン</strong></div><div class="city-chip"><span>🍭 お店の株の評価額</span><strong id="cityShopChip">0 コイン</strong></div></div>
+  <div class="city-hud city-hud-bottom"><div class="city-hint" id="cityHint">🚗 車や人が動く街をタップしてみよう！ 指で横に動かして街を見渡せるよ。</div><div class="city-camera"><button type="button" data-city-zoom="tour" class="city-tour-btn" aria-label="街を見学するカメラツアー">🎥</button><button type="button" data-city-zoom="out" aria-label="街を縮小">−</button><button type="button" data-city-zoom="reset" aria-label="街の位置を戻す">⌂</button><button type="button" data-city-zoom="in" aria-label="街を拡大">＋</button></div></div>
+  <div class="city-splash" id="citySplash" aria-hidden="true"><span></span><small></small></div>
+</div>
+<div class="city-info"><span class="city-level" id="cityLevelText">🏪 Lv.1 空き地</span><strong id="cityGrowthText">あと100コインで進化！</strong></div>
+<div class="city-info"><span class="city-life">👥 <strong id="cityPopulation">100</strong>人が暮らす街</span><span class="city-growth" id="cityTicker" role="status" aria-live="polite">🚗 車や住人が行き交う街。株を買ってお店を育てよう！</span></div>
+<div class="city-building-workshop" id="cityWorkshop">
+  <div class="city-workshop-top"><div class="city-workshop-heading"><span class="city-workshop-icon">🏗️</span><div><strong>じぶんの街をつくろう！</strong><small id="cityWorkshopHelp">1か月進めると建設チケットを1枚ゲット！ 街の「＋」をタップして建設場所を選ぼう。</small></div></div><span class="city-ticket" id="cityTicketText">🎟️ 0枚</span></div>
+  <div class="city-lot-status" id="cityLotStatus">📍 地図の「＋」をタップしてみよう！</div>
+  <div class="city-build-buttons" id="cityBuildButtons">
+    <button type="button" data-action="city-build-park" disabled>🌳<span>公園</span></button>
+    <button type="button" data-action="city-build-house" disabled>🏠<span>おうち</span></button>
+    <button type="button" data-action="city-build-library" disabled>📚<span>図書館</span></button>
+    <button type="button" data-action="city-build-bakery" disabled>🥐<span>パン屋</span></button>
+  </div>
+</div>
+<div class="city-actions">
+  <button type="button" class="city-invest" data-action="buy-shop">🍭 おかし屋に<br>100コイン投資</button>
+  <button type="button" class="city-diverse" data-action="buy-fund">🌍 いろいろ会社に<br>100コイン投資</button>
+  <button type="button" class="city-next" data-action="next">📅 1か月<br>すすめる</button>
+</div>
+<div class="city-fast-tools"><button type="button" data-action="buy-shop-300">🍭 おかし屋に＋300コイン</button><button type="button" data-action="buy-fund-300">🌍 いろいろ会社に＋300コイン</button></div>
+<div class="city-education">🏡 この街は投資を学ぶためのフィクションです。実際には株を買っても、そのお金が直接お店に入るわけではありません。</div>
+<div class="town-scene" id="townScene" role="img" aria-label="投資したお金にあわせて育つ、アニメーションつきのお店"></div><div id="shopEvolution" class="shop-evolution" aria-live="polite" aria-atomic="true"></div><div class="town-stage-row"><strong id="shopStage">Lv.1 おみせのたね</strong><span id="shopNext">あと100コインで進化！</span></div><div class="shop-stage-track"><div id="shopStageFill"></div></div><div class="town-scene-tip" id="townSceneTip">🌍 いろいろ会社セットに投資すると、右側にもお店ができるよ！</div><h3 class="town-subtitle">🏘️ まちのスポット</h3><div class="town-grid" id="townGrid"></div><div class="smallfoot">※ 建物の成長はゲームの演出だよ。実際の株を買っても、そのお金が直接お店に入るとは限らないよ。</div></section>
+  <div class="layout">
+    <main class="left">
+      <section class="panel goal" aria-labelledby="goalHeader">
+        <div class="panel-header"><h2 id="goalHeader">🏆 今のお金とゴール</h2><span class="pill" id="goalPill">目標 4,200コイン</span></div>
+        <div class="amount-row"><div><div class="goal-amount"><span id="totalAmount">1,200</span><small>コイン</small></div><div class="goal-sub" id="totalDesc">貯金と投資のぜんぶを足した金額</div></div><span class="goal-status" id="goalStatus">あと 3,000</span></div>
+        <div class="goal-meter"><div id="goalFill" style="width:28.6%"></div></div>
+        <div class="stats">
+          <div class="stat bank"><div class="caption">🪙 ちょきん</div><div class="number"><span id="cashValue">1,200</span><small>コイン</small></div></div>
+          <div class="stat shop"><div class="caption">🍭 おみせの株</div><div class="number"><span id="shopValue">0</span><small>コイン</small></div></div>
+          <div class="stat bundle"><div class="caption">🌍 いろいろセット</div><div class="number"><span id="fundValue">0</span><small>コイン</small></div></div>
+        </div>
+      </section>
+      <section class="panel invest" aria-labelledby="investHeader">
+        <div class="panel-header"><h2 id="investHeader">💡 今月のお金の使い方</h2><span class="pill">100コインずつ</span></div>
+        <p class="section-intro">ちょきんはそのまま持っておけるよ。投資に回したお金は、増えることも減ることもあるよ。</p>
+        <div class="asset stock">
+          <div class="asset-head"><div class="asset-emoji" aria-hidden="true">🍭</div><div class="asset-main"><div class="asset-name">おかし屋さんの株 <span class="risk risk-high">変化 大</span></div><div class="asset-desc">ひとつのお店を応援するよ！</div></div><div class="asset-value"><span id="shopVal2">0</span><span style="font-size:11px"> コイン</span></div></div>
+          <div class="asset-actions"><button type="button" class="action buy" data-action="buy-shop">＋100 買う</button><button type="button" class="action sell" data-action="sell-shop">−100 もどす</button></div>
+        </div>
+        <div class="asset fund">
+          <div class="asset-head"><div class="asset-emoji" aria-hidden="true">🌍</div><div class="asset-main"><div class="asset-name">いろいろ会社セット <span class="risk risk-med">変化 小さめ</span></div><div class="asset-desc">たくさんの会社に分けて投資！</div></div><div class="asset-value"><span id="fundVal2">0</span><span style="font-size:11px"> コイン</span></div></div>
+          <div class="asset-actions"><button type="button" class="action buy" data-action="buy-fund">＋100 買う</button><button type="button" class="action sell" data-action="sell-fund">−100 もどす</button></div>
+        </div>
+        <button class="town-jump" type="button" data-action="town-jump">🎬 うごく町・お店の成長を見る <span aria-hidden="true">↗</span></button><button class="next" type="button" id="nextBtn" data-action="next">▶ 1か月すすめる（＋300コイン）</button>
+        <div class="hint"><span class="hint-icon" aria-hidden="true">🦉</span><span id="hintText">まずはどちらかの投資を100コイン買ってみよう。買わずに貯金するのも作戦だよ！</span></div>
+      </section>
+    </main>
+    <aside class="right">
+      <section class="panel news" aria-labelledby="newsHeader"><div class="panel-header"><h2 id="newsHeader">📰 まちのニュース</h2><span class="pill" id="newsMonth">スタート</span></div><div class="news-label" id="newsLabel">まずは準備！</div><div class="news-title" id="newsTitle">どんなことが起こるかな？</div><div class="news-desc" id="newsDesc">投資の後に「1か月すすめる」を押すと、ニュースが届くよ。</div><div class="news-deltas" id="newsDeltas"></div></section>
+      <section class="panel learning" aria-labelledby="learningHeader"><div class="panel-header"><h2 id="learningHeader">⭐ お金のはかせクイズ</h2><span class="pill">4・8・12か月目</span></div><div class="knowledge"><div class="knowledge-icon" aria-hidden="true">🦉</div><div class="knowledge-copy">3問のクイズで投資のコツをおぼえよう！<div class="stars" aria-label="クイズ正解数" id="stars">☆☆☆</div></div></div><button id="openQuizBtn" class="subtle-btn hidden" style="margin-top:11px;width:100%;background:#f3f7ff" data-action="open-quiz">まだのクイズにちょうせん ▶</button></section>
+      <section class="panel chart-panel" aria-labelledby="chartHeader"><div class="panel-header"><h2 id="chartHeader">📈 お金の成長グラフ</h2><span class="pill">12か月</span></div><div id="chart" class="chart-wrap" role="img" aria-label="これまでのコインの合計の推移"></div><div class="chart-caption"><span>スタート</span><span>12か月目</span></div><div class="smallfoot">毎月300コインのおこづかいがもらえるよ。</div></section>
+      <section class="panel history-panel" aria-labelledby="historyHeader"><div class="panel-header"><h2 id="historyHeader">📓 ぼうけん日記</h2><span class="pill">自動で保存</span></div><div class="history-list" id="history"><p class="empty-history">まだニュースはないよ。1か月すすめてみよう！</p></div></section>
+    </aside>
+  </div>
+  <footer class="footer-note">このゲームはフィクションです。本物のお金は使いません。実際の投資では、値動きは予想できず、お金が減ることもあります。ゲーム内の数字は説明用です。</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="overlay hidden" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog" id="dialog"></div></div>
+<script>
+(()=>{
+  'use strict';
+  const KEY='mirai-town-invest-v1', GOAL=4200, MAX_MONTH=12;
+  const nf=new Intl.NumberFormat('ja-JP');
+  const events=[
+    {icon:'🎪',title:'町に大きなお祭りがやってきた！',desc:'おかし屋さんは大にぎわい。',shop:0.14,fund:0.03},
+    {icon:'☔',title:'雨の日が多くてお客さんが少なめ',desc:'お店はちょっと苦戦したみたい。',shop:-0.13,fund:-0.02},
+    {icon:'🌞',title:'世界の景気が少しよくなった！',desc:'たくさんの会社が元気になったよ。',shop:0.07,fund:0.07},
+    {icon:'📉',title:'世界のお店の売り上げがダウン',desc:'分けて投資しても減ることはあるよ。',shop:-0.06,fund:-0.07},
+    {icon:'🍬',title:'新しいおかしが大ヒット！',desc:'おかし屋さんの株が大きく上がった！',shop:0.22,fund:0.02},
+    {icon:'🔧',title:'おかし屋さんの機械がこわれた！',desc:'ひとつのお店だけに投資すると影響が大きいね。',shop:-0.23,fund:0.01},
+    {icon:'🌍',title:'いろいろな国で新しい商品が人気',desc:'世界の会社セットが少し元気に。',shop:0.02,fund:0.06},
+    {icon:'🌧️',title:'世界で買い物をひかえる人が増えた',desc:'どちらの投資も下がる月があるんだ。',shop:-0.17,fund:-0.08},
+    {icon:'🎉',title:'おかし屋さんの新商品が好評！',desc:'人気が出ると会社の価値が上がることも。',shop:0.17,fund:0.04},
+    {icon:'🧁',title:'おかしブームが落ち着いた',desc:'人気はいつまでも同じとは限らないよ。',shop:-0.11,fund:0.02},
+    {icon:'✈️',title:'世界で旅行に行く人が増えた！',desc:'いろいろな業種の会社が元気になったよ。',shop:0.04,fund:0.09},
+    {icon:'🛒',title:'お買い物をする人が少し増えた',desc:'町にも世界にも、いい影響があったよ。',shop:0.08,fund:0.05},
+    {icon:'🚧',title:'おかし屋さんの前で道路工事！',desc:'通りがかるお客さんが減ってしまった。',shop:-0.16,fund:-0.01},
+    {icon:'💌',title:'お店のファンが増えた！',desc:'応援する人が増えるとお店も元気に。',shop:0.11,fund:0.04},
+    {icon:'🤒',title:'いろいろな会社でトラブル',desc:'分散していても絶対に安心ではないんだ。',shop:-0.07,fund:-0.05},
+    {icon:'☁️',title:'静かな月。でも株は少し動く',desc:'大ニュースがなくても値段は変わるよ。',shop:0.01,fund:-0.01},
+    {icon:'🍩',title:'おかし屋さんの支店ができた！',desc:'新しいお客さんがたくさん集まった。',shop:0.19,fund:0.03},
+    {icon:'🏗️',title:'世界の工場が新しい機械を導入',desc:'いろいろセットが少しずつ成長した。',shop:-0.03,fund:0.08}
+  ];
+  const quiz=[
+    {q:'ひとつのお店が急にお休み！ 影響が小さくなりやすいのは？',a:['ひとつのお店の株','いろいろ会社セット','どちらも絶対に増える'],correct:1,explain:'いろいろな会社に分けることを「分散（ぶんさん）」というよ。ひとつの会社のトラブルをやわらげやすいんだ。'},
+    {q:'100コインを投資したら、次の月はどうなる？',a:['必ず110コインになる','増えることも、減ることもある','必ず100コインのまま'],correct:1,explain:'株や投資のセットは、お金が増えることも減ることもある。絶対にもうかる投資はないよ。'},
+    {q:'明日の遠足に使うお金。どこに置くのがよさそう？',a:['全部をお店の株にする','必要なお金は貯金で残す','お金を借りてもっと投資する'],correct:1,explain:'すぐ使うお金は、値下がりしないように貯金で残そう。投資は余裕のあるお金で考えるのが大切。'}
+  ];
+  const hints=[
+    'まずはどちらかの投資を100コイン買ってみよう。買わずに貯金するのも作戦だよ！',
+    'おかし屋さんの株は、大きく増えることも大きく減ることもあるよ。',
+    'いろいろセットは、たくさんの会社に分けて投資するしくみだよ。',
+    '投資に回す金額を多くするほど、ニュースの影響も大きくなるよ。',
+    '大事なお金は貯金に残し、余裕のあるお金で投資を考えよう。',
+    '値下がりした月も、あわてて売る必要があるとは限らないよ。'
+  ];
+  const buildings=[{money:1200,icon:'🏠',name:'おうち',desc:'1,200コイン'},{money:2100,icon:'🌳',name:'こうえん',desc:'2,100コイン'},{money:3200,icon:'🏫',name:'学校',desc:'3,200コイン'},{money:4200,icon:'🎡',name:'ゆうえんち',desc:'4,200コイン'}];
+  const shopStageFor=function shopStageFor(amount){return amount>=1200?4:amount>=700?3:amount>=300?2:amount>=100?1:0;};
+  const fundStageFor=function fundStageFor(amount){return amount>=700?3:amount>=300?2:amount>=100?1:0;};
+  function townSceneSVG(stage,fundTier){
+  const candy=`<g aria-hidden="true"><path d="M298 228l20-12 22 12-22 12Z" fill="#ffc4df" stroke="#d56a9a" stroke-width="2"/><path d="M307 218l-7-5-8 4 7 10Z" fill="#ffd36a"/><path d="M331 220l9-8 8 5-6 11Z" fill="#ffd36a"/><circle cx="318" cy="227" r="8" fill="#ec79ac"/><path d="M314 224l7 6" stroke="#fff" stroke-width="2"/></g>`;
+  const awning=(x,y,width)=>`<g><rect x="${x}" y="${y}" width="${width}" height="21" rx="5" fill="#ffe8ef"/><path d="M${x} ${y+16}h${width}v9q-10 16-21 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0q-10 16-20 0Z" fill="#ee7fa9" opacity=".92"/></g>`;
+  const glazing=(x,y)=>`<rect x="${x}" y="${y}" width="44" height="40" rx="5" fill="#a4edff" stroke="#fdfdfd" stroke-width="6"/><path d="M${x+22} ${y}v40M${x} ${y+20}h44" stroke="#fff" stroke-width="4"/>`;
+  let store='';
+  if(stage===0){
+    store=`<g class="shop-stage">
+      <ellipse cx="333" cy="264" rx="111" ry="11" fill="#5a986c" opacity=".18"/>
+      <path d="M269 260h125" stroke="#f4d3a9" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/>
+      <rect x="287" y="200" width="93" height="61" rx="10" fill="#ffe3ac" stroke="#e2b47c" stroke-width="4"/>
+      <rect x="295" y="211" width="78" height="39" rx="7" fill="#fff5e1"/>
+      <text x="333" y="233" text-anchor="middle" font-size="13" font-weight="900" fill="#b4796f">おみせの</text>
+      <text x="333" y="246" text-anchor="middle" font-size="11" font-weight="900" fill="#b4796f">たね 🌱</text>
+      <path d="M278 190h111l-17-20h-76Z" fill="#fff8ee" stroke="#e6b781" stroke-width="4"/>
+      <circle cx="269" cy="247" r="7" fill="#f9a9b9"/><circle cx="393" cy="251" r="6" fill="#ffda7f"/>
+    </g>`;
+  }else if(stage===1){
+    store=`<g class="shop-stage">
+      <ellipse cx="337" cy="268" rx="128" ry="11" fill="#5a986c" opacity=".16"/>
+      <rect x="262" y="215" width="157" height="47" rx="8" fill="#f9a96d" stroke="#d37b5d" stroke-width="5"/>
+      <path d="M252 213l12-50h154l13 50Z" fill="#fff8e9" stroke="#e88da5" stroke-width="4"/>
+      <path d="M267 167h26l-5 44h-32ZM319 167h28l6 44h-32ZM374 167h24l12 44h-31Z" fill="#f17c9b"/>
+      <path d="M253 213h178" stroke="#e88da5" stroke-width="6"/>
+      <rect x="299" y="225" width="82" height="30" rx="8" fill="#fff1d8"/>
+      <text x="340" y="245" text-anchor="middle" font-size="16" font-weight="900" fill="#b35379">おかしや</text>
+      <circle cx="282" cy="265" r="17" fill="#615b75"/><circle cx="398" cy="265" r="17" fill="#615b75"/>
+      <circle cx="282" cy="265" r="7" fill="#fff"/><circle cx="398" cy="265" r="7" fill="#fff"/>
+      <path d="M349 161v-23" stroke="#bd6e81" stroke-width="4"/><circle cx="349" cy="134" r="13" fill="#ffef92" stroke="#e9a24f" stroke-width="3"/>
+      ${candy}
+    </g>`;
+  }else if(stage===2){
+    store=`<g class="shop-stage">
+      <ellipse cx="334" cy="270" rx="140" ry="12" fill="#5a986c" opacity=".18"/>
+      <rect x="235" y="116" width="203" height="151" rx="10" fill="#ffe9b4" stroke="#cb9378" stroke-width="5"/>
+      <path d="M228 119l18-34h181l18 34Z" fill="#ff8aa9" stroke="#d96e8d" stroke-width="5"/>
+      <rect x="271" y="128" width="129" height="29" rx="10" fill="#fff5f2"/>
+      <text x="336" y="149" text-anchor="middle" font-size="17" font-weight="900" fill="#c55281">SWEET SHOP</text>
+      ${awning(233,169,207)}
+      <rect x="254" y="207" width="85" height="61" rx="5" fill="#8fdbed" stroke="#fff" stroke-width="7"/>
+      <path d="M295 207v61" stroke="#fff" stroke-width="5"/>
+      <rect x="361" y="209" width="54" height="59" rx="6" fill="#eea1ab" stroke="#fff" stroke-width="5"/>
+      <circle cx="402" cy="238" r="4" fill="#ffedaa"/>
+      ${candy}
+    </g>`;
+  }else if(stage===3){
+    store=`<g class="shop-stage">
+      <ellipse cx="333" cy="270" rx="147" ry="12" fill="#5a986c" opacity=".19"/>
+      <rect x="222" y="77" width="225" height="193" rx="10" fill="#ffe4bd" stroke="#c78393" stroke-width="5"/>
+      <path d="M211 82l30-32h190l26 32Z" fill="#fc7ea9" stroke="#db638b" stroke-width="5"/>
+      <rect x="251" y="96" width="168" height="33" rx="9" fill="#fff5d4"/>
+      <text x="335" y="118" text-anchor="middle" font-size="18" font-weight="900" fill="#c04f80">SWEETS CAFE</text>
+      ${glazing(248,139)}${glazing(307,139)}${glazing(366,139)}
+      ${awning(223,194,225)}
+      <rect x="247" y="225" width="94" height="46" rx="5" fill="#a8f1ff" stroke="#fff" stroke-width="6"/>
+      <rect x="366" y="222" width="52" height="49" rx="5" fill="#ec9ea4" stroke="#fff" stroke-width="5"/>
+      <circle cx="408" cy="246" r="4" fill="#fff4bb"/>
+      <path d="M186 258v-31m-17 16h35" stroke="#947a7f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="186" cy="224" r="15" fill="#ffeea1"/>
+      ${candy}
+    </g>`;
+  }else{
+    store=`<g class="shop-stage">
+      <ellipse cx="336" cy="269" rx="158" ry="13" fill="#5a986c" opacity=".2"/>
+      <rect x="214" y="49" width="239" height="220" rx="11" fill="#fee3ba" stroke="#cd7795" stroke-width="6"/>
+      <path d="M202 57l16-30h234l15 30Z" fill="#ed6d9d" stroke="#cc5b87" stroke-width="6"/>
+      <rect x="237" y="63" width="192" height="35" rx="10" fill="#fff7ca"/>
+      <text x="333" y="87" text-anchor="middle" font-size="20" font-weight="900" fill="#b84c88">SWEET PALACE</text>
+      ${glazing(235,111)}${glazing(311,111)}${glazing(387,111)}
+      ${glazing(235,164)}${glazing(311,164)}${glazing(387,164)}
+      ${awning(213,206,241)}
+      <rect x="241" y="238" width="105" height="33" rx="6" fill="#a2ecff" stroke="#fff" stroke-width="6"/>
+      <rect x="368" y="236" width="55" height="35" rx="5" fill="#f5a2ad" stroke="#fff" stroke-width="5"/>
+      <path d="M333 26v-20" stroke="#d65b8d" stroke-width="5"/><circle cx="333" cy="8" r="9" fill="#ffcd56"/>
+      <path d="M468 144l24-21 24 21" fill="none" stroke="#fff2a1" stroke-width="6" stroke-linecap="round"/>
+      ${candy}
+    </g>`;
+  }
+  let friend='';
+  if(fundTier===0){ friend=`<g><path d="M497 260h82" stroke="#a1cba5" stroke-width="6" stroke-dasharray="8 8"/><path d="M538 264v-30" stroke="#7fa682" stroke-width="5"/><circle cx="538" cy="226" r="19" fill="#92dba1"/><circle cx="524" cy="238" r="11" fill="#6fca91"/></g>`;}
+  if(fundTier===1){ friend=`<g class="friend-shop"><rect x="494" y="211" width="95" height="55" rx="6" fill="#cee7ff" stroke="#8ab1d3" stroke-width="4"/><path d="M490 214l14-24h77l12 24Z" fill="#8fabea"/><rect x="518" y="229" width="22" height="37" fill="#acf1fa" stroke="white" stroke-width="4"/><text x="542" y="207" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">BOOK</text></g>`;}
+  if(fundTier===2){friend=`<g class="friend-shop"><rect x="490" y="160" width="101" height="106" rx="7" fill="#caecf7" stroke="#82acd3" stroke-width="5"/><path d="M485 163l14-24h83l15 24Z" fill="#799ed5"/><rect x="506" y="175" width="25" height="30" rx="4" fill="#fff" opacity=".8"/><rect x="545" y="175" width="25" height="30" rx="4" fill="#fff" opacity=".8"/><rect x="520" y="223" width="39" height="43" rx="5" fill="#a8e6e3" stroke="#fff" stroke-width="5"/><text x="540" y="153" font-size="12" text-anchor="middle" font-weight="bold" fill="white">BOOK &amp; CAFE</text></g>`;}
+  if(fundTier>=3){friend=`<g class="friend-shop"><rect x="489" y="106" width="105" height="160" rx="7" fill="#bdddf6" stroke="#6d9cc4" stroke-width="5"/><path d="M483 109l13-19h91l13 19Z" fill="#5f95bc"/><rect x="505" y="127" width="22" height="25" rx="3" fill="#e6fbfe"/><rect x="551" y="127" width="22" height="25" rx="3" fill="#e6fbfe"/><rect x="505" y="169" width="22" height="25" rx="3" fill="#e6fbfe"/><rect x="551" y="169" width="22" height="25" rx="3" fill="#e6fbfe"/><rect x="520" y="222" width="43" height="44" rx="4" fill="#a6e9f4" stroke="#fff" stroke-width="5"/><text x="541" y="99" font-size="10" font-weight="900" text-anchor="middle" fill="#4778a2">みんなのビル</text></g>`;}
+  return `<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="tSky" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#9adfff"/><stop offset="1" stop-color="#e8fbff"/></linearGradient><linearGradient id="tRoad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b6c3c9"/><stop offset="1" stop-color="#889dab"/></linearGradient></defs>
+    <rect width="640" height="320" fill="url(#tSky)"/>
+    <circle class="scene-sun" cx="88" cy="64" r="32" fill="#ffe382"/>
+    <g class="scene-cloud c-one" fill="#fff"><ellipse cx="133" cy="50" rx="31" ry="16"/><ellipse cx="111" cy="44" rx="24" ry="18"/><ellipse cx="157" cy="45" rx="24" ry="19"/></g>
+    <g class="scene-cloud c-two" fill="#fff" opacity=".88"><ellipse cx="475" cy="57" rx="36" ry="12"/><ellipse cx="455" cy="50" rx="20" ry="17"/><ellipse cx="493" cy="49" rx="22" ry="15"/></g>
+    <path d="M0 214q96-33 181-6q91-25 168 6q89-35 164-11q59-14 127 12v75H0Z" fill="#aedfbc"/>
+    <rect x="0" y="263" width="640" height="17" fill="#70cda4"/>
+    <rect x="0" y="280" width="640" height="40" fill="url(#tRoad)"/>
+    <path d="M0 300h640" stroke="#fff3cf" stroke-width="4" stroke-dasharray="29 20" opacity=".85"/>
+    <g><path d="M63 264v-42" stroke="#956f59" stroke-width="10"/><circle cx="62" cy="204" r="31" fill="#4dbca0"/><circle cx="42" cy="223" r="22" fill="#55caa4"/><circle cx="82" cy="224" r="23" fill="#67d0a6"/><circle cx="54" cy="202" r="7" fill="#aaf1bc" opacity=".7"/></g>
+    ${friend}${store}
+    <g class="town-walker walker-one"><circle cx="0" cy="245" r="10" fill="#e6ad88"/><path d="M-8 259v15m16-15v15" stroke="#614d78" stroke-width="5" stroke-linecap="round"/><rect x="-10" y="253" width="20" height="16" rx="6" fill="#fd83b1"/><path d="M-10 243q8-20 19-2" fill="#55354d"/></g>
+    <g class="town-walker walker-two"><circle cx="0" cy="247" r="9" fill="#c98e63"/><path d="M-7 259v14m14-14v14" stroke="#47618c" stroke-width="5" stroke-linecap="round"/><rect x="-9" y="255" width="18" height="13" rx="5" fill="#ffe183"/><path d="M-10 241h18" stroke="#564b48" stroke-width="5"/></g>
+    <g class="town-car"><rect x="-55" y="294" width="68" height="18" rx="7" fill="#ff9c85"/><path d="M-40 293l13-16h25l10 16Z" fill="#ffc8a8"/><circle cx="-39" cy="313" r="8" fill="#516078"/><circle cx="-2" cy="313" r="8" fill="#516078"/></g>
+    <g class="coin-pop"><circle cx="205" cy="142" r="14" fill="#ffdc69" stroke="#eeb65c" stroke-width="4"/><text x="205" y="148" text-anchor="middle" font-weight="bold" font-size="15" fill="#bb8433">★</text></g>
+    <g class="coin-pop coin-two"><circle cx="437" cy="112" r="12" fill="#ffdc69" stroke="#eeb65c" stroke-width="4"/><text x="437" y="118" text-anchor="middle" font-weight="bold" font-size="13" fill="#bb8433">★</text></g>
+    <g class="scene-sparkles"><text x="207" y="93" font-size="28" fill="#f4bf58">✦</text><text x="477" y="139" font-size="23" fill="#f4bf58">✦</text></g>
+  </svg>`;
+}
+  function renderTownScene(){
+  const amount=state.shop;
+  const level=shopStageFor(amount), friends=fundStageFor(state.fund);
+  const scene=$('townScene');
+  const oldLevel=Number(scene.dataset.shopStage ?? -1);
+  const oldFriends=Number(scene.dataset.fundTier ?? -1);
+  const oldAmount=Number(scene.dataset.amount ?? amount);
+  if(level!==oldLevel||friends!==oldFriends){
+    scene.innerHTML=townSceneSVG(level,friends);
+    scene.dataset.shopStage=String(level);
+    scene.dataset.fundTier=String(friends);
+  }
+  if(oldLevel>=0&&(level>oldLevel||amount>oldAmount)){
+    scene.classList.remove('flash');
+    void scene.offsetWidth;
+    scene.classList.add('flash');
+  }
+  scene.dataset.amount=String(amount);
+  const newsTitle=state.news?.title||'';
+  scene.classList.toggle('rain',/雨|🌧|☔/.test(newsTitle));
+  scene.classList.toggle('party',/祭り|大ヒット|新商品|ファンが増えた|支店ができた/.test(newsTitle));
+  if(oldLevel>=0&&level>oldLevel&&state.started){
+    const e=$('shopEvolution');
+    e.textContent='🎊 おみせがレベル'+(level+1)+'に進化したよ！';
+    e.classList.remove('active');
+    void e.offsetWidth;
+    e.classList.add('active');
+  }
+  const levels=[{min:0,name:'おみせのたね'},{min:100,name:'キャンディ屋台'},{min:300,name:'おかしショップ'},{min:700,name:'スイーツカフェ'},{min:1200,name:'スイーツビル'}];
+  const now=levels[level],next=levels[level+1];
+  $('shopStage').textContent=`Lv.${level+1} ${now.name}`;
+  $('shopNext').textContent=next?`あと ${num(next.min-amount)} コインで進化！`:'🏆 最高レベル！';
+  const base=now.min,progress=next?Math.max(0,Math.min(100,100*(amount-base)/(next.min-base))):100;
+  $('shopStageFill').style.width=progress+'%';
+  $('townScene').setAttribute('aria-label',`おかし屋さんは${now.name}。おかし屋の株の評価額は${num(amount)}コイン。いろいろ会社セットの評価額は${num(state.fund)}コイン。`);
+  $('townSceneTip').textContent=friends?`🌍 いろいろ会社セットにも投資して、右側に仲間のお店が登場！`:'🌍 いろいろ会社セットに投資すると、右側にもお店ができるよ！';
+}
+  const initial=()=>({month:0,cash:1200,shop:0,fund:0,history:[],used:[],quizCorrect:0,quizAnswered:[],pendingQuiz:null,ended:false,started:false,news:null,cityTickets:0,cityBuilds:{}});
+  const safeNumber=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<1e9;
+  function load(){try{const a=JSON.parse(localStorage.getItem(KEY));if(!a||!Number.isInteger(a.month)||a.month<0||a.month>12||!['cash','shop','fund'].every(k=>safeNumber(a[k]))||!Array.isArray(a.history)||!Array.isArray(a.used)||!Array.isArray(a.quizAnswered))return initial();return {...initial(),...a,cityTickets:Number.isInteger(a.cityTickets)&&a.cityTickets>=0&&a.cityTickets<=24?a.cityTickets:Math.min(12,a.month),cityBuilds:(a.cityBuilds&&typeof a.cityBuilds==='object'&&!Array.isArray(a.cityBuilds))?Object.fromEntries(Object.entries(a.cityBuilds).filter(([k,v])=>/^[0-3]$/.test(k)&&['park','house','library','bakery'].includes(v))):{}};}catch{return initial();}}
+  let state=load(), toastTimer;
+  const $=id=>document.getElementById(id), num=v=>nf.format(Math.round(v)),total=()=>state.cash+state.shop+state.fund;
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}};
+  function toast(message){const e=$('toast');e.textContent=message;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2100);}
+  function delta(v){return `${v>0?'+':''}${num(v)}コイン`}
+  function setDialog(content){$('dialog').innerHTML=content;$('overlay').classList.remove('hidden');document.body.style.overflow='hidden';}
+  function closeDialog(){$('overlay').classList.add('hidden');document.body.style.overflow='';}
+  function endGame(){state.ended=true;state.pendingQuiz=null;save();render();showResult();}
+  function showIntro(){setDialog(`<div class="dialog-emoji">🐿️🏡</div><h2 class="dialog-title" id="dialogTitle">ようこそ、みらいタウンへ！</h2><p class="dialog-text">きみは町をそだてる「お金のたんけん家」！<br>12か月で4,200コインをめざして、お店をそだてよう。</p><div class="intro-bullets"><div class="intro-bullet"><span>🪙</span>はじめに1,200コイン持っているよ</div><div class="intro-bullet"><span>🎁</span>毎月おこづかい300コインをもらえるよ</div><div class="intro-bullet"><span>📈</span>貯金する？ 株を買ってお店を大きくする？ 自分で決めよう！</div><div class="intro-bullet"><span>🏗️</span>毎月もらえる建設チケットで公園や家もたてられる！</div><div class="intro-bullet"><span>🦉</span>4か月ごとにクイズもあるよ</div></div><button class="dialog-btn" data-action="intro-start">あそびはじめる！ ▶</button><div class="try">実際のお金は使わないよ。操作は無料！</div>`);}
+  function showQuiz(){const id=state.pendingQuiz;if(!Number.isInteger(id)||!quiz[id])return;if(state.quizAnswered.includes(id)){state.pendingQuiz=null;save();if(state.month>=MAX_MONTH)endGame();else closeDialog();return;}const q=quiz[id];setDialog(`<div class="dialog-emoji">🦉✨</div><h2 class="dialog-title" id="dialogTitle">お金のはかせクイズ！</h2><p class="dialog-text">${id+1}問目 / 3問<br><b style="color:#273752;font-size:17px">${q.q}</b></p><div id="quizChoices">${q.a.map((a,i)=>`<button class="choice" type="button" data-action="quiz-answer" data-option="${i}">${['A','B','C'][i]}　${a}</button>`).join('')}</div><div id="quizFeedback"></div><button class="dialog-btn ghost" data-action="quiz-skip">いったん閉じる（あとでチャレンジ）</button>`);}
+  function answerQuiz(option){const id=state.pendingQuiz;if(!Number.isInteger(id)||!quiz[id]||state.quizAnswered.includes(id))return;const q=quiz[id];const correct=option===q.correct;state.quizAnswered.push(id);if(correct)state.quizCorrect++;save();document.querySelectorAll('[data-action="quiz-answer"]').forEach(b=>{b.disabled=true;const n=Number(b.dataset.option);if(n===q.correct)b.classList.add('correct');else if(n===option)b.classList.add('wrong');});$('quizFeedback').innerHTML=`<div class="dialog-feedback ${correct?'':'wrong'}">${correct?'🎉 せいかい！ 星をゲット！':'🌱 おしい！ ここがポイント！'}<br>${q.explain}</div><button class="dialog-btn" data-action="quiz-next">${state.month>=MAX_MONTH?'結果を見る ▶':'ゲームにもどる ▶'}</button>`;const btn=document.querySelector('[data-action="quiz-skip"]');if(btn)btn.classList.add('hidden');render();}
+  function skipQuiz(){state.pendingQuiz=null;save();closeDialog();if(state.month>=MAX_MONTH)endGame();else toast('クイズはあとから挑戦できるよ！');}
+  function openQuiz(){const available=[0,1,2].filter(i=>state.month>=((i+1)*4)&&!state.quizAnswered.includes(i));if(!available.length){toast('まだクイズは出ていないか、すべて挑戦ずみだよ！');return;}state.pendingQuiz=available[0];save();showQuiz();}
+  function showResult(){const t=Math.round(total()),win=t>=GOAL,c=Math.round(state.cash),profit=t-(1200+300*12),correct=state.quizCorrect;
+    const shopLevel=shopStageFor(state.shop)+1;
+    const badges=[c>=500?'🪙 いざという時の貯金マスター':null,state.fund>0?'🌍 分散投資のチャレンジャー':null,state.shop>0?'🍭 お店の応援団':null,correct===3?'🦉 クイズ全問正解':null].filter(Boolean);
+    setDialog(`<div class="dialog-emoji">${win?'🏆🎊':'🌱✨'}</div><h2 class="dialog-title" id="dialogTitle">${win?'みらいタウン完成！':'12か月、おつかれさま！'}</h2><p class="dialog-text">${win?'目標の4,200コインを達成したよ！':'目標に届かなくても、新しい発見ができたね！'}<br>貯金にも投資にも、それぞれいいところがあるよ。</p><p class="result-shop">🏪 おかし屋さんは <strong>レベル ${shopLevel}</strong> まで成長！</p><div class="result-stats"><div class="result-stat"><small>最後のお金の合計</small><strong>${num(t)} コイン</strong></div><div class="result-stat"><small>貯金だけなら4,800コイン</small><strong class="${profit>=0?'pos':'neg'}">${profit>=0?'+':''}${num(profit)} 差</strong></div><div class="result-stat"><small>さいごに残した貯金</small><strong>${num(c)} コイン</strong></div><div class="result-stat"><small>クイズ正解</small><strong>${correct} / 3 問</strong></div></div><p class="dialog-text" style="margin-bottom:5px">${profit>0?'この1年間は、投資がプラスになったね。でも次も同じとは限らないよ。':profit<0?'この1年間は、投資がマイナスだったね。そんな年もあることを知っておこう。':'貯金を中心にした作戦だったね。安全に残すことも大切な考え方だよ。'}</p><div class="badges">${badges.map(b=>`<span class="achievement">${b}</span>`).join('')||'<span class="achievement">🌟 12か月達成！</span>'}</div><button class="dialog-btn" data-action="restart">もう一回チャレンジ 🔁</button><button class="dialog-btn ghost" data-action="close-result">結果をとじて町を見る</button>`);}
+  function buy(asset,amount=100){if(state.ended)return;if(state.cash<amount){toast('貯金が'+num(amount)+'コイン必要だよ！');return;}state.cash-=amount;state[asset]+=amount;save();render();toast((asset==='shop'?'🍭 おかし屋さんの株を':'🌍 いろいろ会社セットを')+num(amount)+'コイン買ったよ！');}
+  function sell(asset){if(state.ended)return;if(state[asset]<=0){toast('まだ売れる投資は持っていないよ');return;}const amount=Math.min(100,state[asset]);state[asset]-=amount;state.cash+=amount;save();render();toast(`🪙 ${num(amount)}コインを貯金にもどしたよ！`);}
+  function monthNext(){if(state.ended)return;if(!state.started){showIntro();return;}if(state.pendingQuiz!==null){showQuiz();return;}if(state.month>=MAX_MONTH){endGame();return;}
+    const possible=events.map((_,i)=>i).filter(i=>!state.used.includes(i));const eventId=possible[Math.floor(Math.random()*possible.length)];const ev=events[eventId];state.used.push(eventId);
+    const oldShop=state.shop,oldFund=state.fund;state.shop=Math.round(state.shop*(1+ev.shop));state.fund=Math.round(state.fund*(1+ev.fund));const diffShop=state.shop-oldShop,diffFund=state.fund-oldFund;state.cash+=300;state.month++;
+    state.news={...ev,diffShop,diffFund};state.cityTickets=(state.cityTickets||0)+1;state.history.push({month:state.month,total:Math.round(total()),eventId,diffShop,diffFund});
+    if([4,8,12].includes(state.month))state.pendingQuiz=state.month/4-1;
+    save();render();toast(`🎁 ${state.month}か月目！ おこづかい＋300コイン`);
+    if(state.pendingQuiz!==null)showQuiz();else if(state.month>=MAX_MONTH)endGame();
+    const scene=$('townHeader');if(scene&&window.innerWidth<740)scene.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  let currentCityLot=null;
+  function cityBuild(kind){
+    const names={park:'公園',house:'おうち',library:'図書館',bakery:'パン屋'};
+    if(!(kind in names))return;
+    if(currentCityLot===null){toast('📍 街の「＋」を押して建設場所を選ぼう！');return;}
+    if(state.cityBuilds?.[currentCityLot]){toast('そこにはもう建物があるよ！');return;}
+    if((state.cityTickets||0)<1){toast('🎟️ 1か月すすめると建設チケットがもらえるよ！');return;}
+    state.cityBuilds[currentCityLot]=kind;
+    state.cityTickets--;
+    const lot=currentCityLot;
+    currentCityLot=null;save();render();
+    $('cityWorkshop').classList.add('just-built');
+    setTimeout(()=>$('cityWorkshop').classList.remove('just-built'),900);
+    toast('🎊 '+names[kind]+'が完成！街の人たちも大喜び！');
+    window.dispatchEvent(new CustomEvent('mirai:city-built',{detail:{lot,kind}}));
+  }
+  window.addEventListener('mirai:lot-selected',e=>{
+    const lot=Number(e?.detail?.lot);
+    if(!Number.isInteger(lot)||lot<0||lot>3)return;
+    if(state.cityBuilds?.[lot]){currentCityLot=null;toast('この場所には建物があるよ！');}
+    else{
+      currentCityLot=lot;
+      $('cityWorkshop').scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
+    render();
+  });
+  function chart(){const arr=[1200,...state.history.map(h=>h.total)],max=Math.max(GOAL,5000,...arr)*1.1,min=0,w=310,h=108,p=7;
+    const x=i=>p+i*(w-2*p)/12,y=v=>h-p-(v-min)/(max-min)*(h-2*p);
+    const points=arr.map((v,i)=>`${x(i)},${y(v)}`).join(' '),last=arr.length-1;const fill=[`${x(0)},${h-p}`,...arr.map((v,i)=>`${x(i)},${y(v)}`),`${x(last)},${h-p}`].join(' ');
+    const goalY=y(GOAL);
+    $('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="graphFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0ff" stop-opacity=".37"/><stop offset="1" stop-color="#8fb0ff" stop-opacity=".03"/></linearGradient></defs><line x1="0" y1="${goalY}" x2="${w}" y2="${goalY}" stroke="#f1bc67" stroke-width="1.5" stroke-dasharray="4,4"/><polygon points="${fill}" fill="url(#graphFill)"/><polyline points="${points}" stroke="#4b79dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x(last)}" cy="${y(arr[last])}" r="4.5" fill="#4b79dc" stroke="white" stroke-width="2"/><text x="${w-2}" y="${goalY-5}" text-anchor="end" font-size="9" fill="#ba8b42" font-weight="bold">目標</text></svg>`;
+    $('chart').setAttribute('aria-label',`${state.month}か月時点で${num(arr[last])}コイン。目標は${num(GOAL)}コイン。`);
+  }
+  function render(){
+    const t=Math.round(total()),unlocked=buildings.filter(b=>t>=b.money).length;
+    $('monthText').textContent=`${state.month} / 12か月`;$('monthProgress').setAttribute('aria-valuenow',String(state.month));$('progressFill').style.width=`${state.month/12*100}%`;
+    $('totalAmount').textContent=num(t);$('cashValue').textContent=num(state.cash);$('shopValue').textContent=num(state.shop);$('fundValue').textContent=num(state.fund);$('shopVal2').textContent=num(state.shop);$('fundVal2').textContent=num(state.fund);
+    $('goalFill').style.width=`${Math.min(100,t/GOAL*100)}%`;$('goalStatus').textContent=t>=GOAL?'🎉 ゴール達成！':`あと ${num(GOAL-t)}`;
+    $('townPill').textContent=`${unlocked} / 4 スポット`;
+    $('townGrid').innerHTML=buildings.map(b=>`<div class="building ${t<b.money?'locked':''}" aria-label="${b.name}：${t>=b.money?'完成':'まだ'}"><div class="emoji" aria-hidden="true">${t>=b.money?b.icon:'🔒'}</div><strong>${b.name}</strong><span>${t>=b.money?'完成！':b.desc}</span></div>`).join('');
+    renderTownScene();
+    $('stars').textContent='★'.repeat(state.quizCorrect)+'☆'.repeat(3-state.quizCorrect);
+    $('openQuizBtn').classList.toggle('hidden',![0,1,2].some(i=>state.month>=(i+1)*4&&!state.quizAnswered.includes(i)));
+    $('hintText').textContent=hints[Math.min(state.month,hints.length-1)];
+    if(state.news){const n=state.news;$('newsMonth').textContent=`${state.month}か月目`;$('newsLabel').textContent=`${n.icon} 今月のできごと`;$('newsTitle').textContent=n.title;$('newsDesc').textContent=n.desc;$('newsDeltas').innerHTML=`<span class="delta ${n.diffShop>0?'pos':n.diffShop<0?'neg':'zero'}">🍭 ${delta(n.diffShop)}</span><span class="delta ${n.diffFund>0?'pos':n.diffFund<0?'neg':'zero'}">🌍 ${delta(n.diffFund)}</span>`;}
+    $('history').innerHTML=state.history.length?state.history.slice().reverse().map(h=>`<div class="history-item"><span class="m">${h.month}月</span><span class="detail"><strong>${events[h.eventId]?.title||'ニュース'}</strong><div>🍭 ${delta(h.diffShop)} ／ 🌍 ${delta(h.diffFund)}</div></span><strong>${num(h.total)}</strong></div>`).join(''):'<p class="empty-history">まだニュースはないよ。1か月すすめてみよう！</p>';
+    const paused=state.ended;document.querySelectorAll('[data-action^="buy-"],[data-action^="sell-"]').forEach(btn=>{const [type,asset]=btn.dataset.action.split('-');btn.disabled=paused||(type==='buy'?state.cash<(btn.dataset.action.endsWith('-300')?300:100):state[asset]<=0);});
+    const nb=$('nextBtn');nb.textContent=state.ended?'🏁 結果をもう一度見る':state.pendingQuiz!==null?'🦉 クイズにチャレンジ！':state.month===11?'▶ 最後の1か月をすすめる（＋300コイン）':`▶ 1か月すすめる（＋300コイン）`;
+    const count=Object.keys(state.cityBuilds||{}).length;
+    $('cityTicketText').textContent='🎟️ '+(state.cityTickets||0)+'枚';
+    $('cityLotStatus').textContent=count===4?'🎉 4つの建設エリアが完成！':currentCityLot===null?'📍 街の光る「＋」をタップして建設する場所を選ぼう！':'📍 '+(currentCityLot+1)+'番の土地を選択中！好きな建物を建てよう';
+    $('cityBuildButtons').querySelectorAll('button').forEach(btn=>{btn.disabled=(state.cityTickets||0)<1||currentCityLot===null||!!state.cityBuilds?.[currentCityLot];});
+    const residents=100+count*75+Math.floor(state.month*12)+Math.floor(state.shop/100)*25+Math.floor(state.fund/100)*15;
+    $('cityPopulation').textContent=num(residents);
+    chart();
+    window.dispatchEvent(new CustomEvent('mirai:state',{detail:{
+      month:state.month,cash:state.cash,shop:state.shop,fund:state.fund,cityTickets:state.cityTickets,cityBuilds:state.cityBuilds,
+      total:total(),news:state.news,started:state.started,ended:state.ended
+    }}));
+  }
+  function reset(){if(!confirm('ゲームのきろくを消して、最初からあそぶ？'))return;state=initial();currentCityLot=null;save();render();showIntro();}
+  document.addEventListener('click',e=>{const target=e.target.closest('[data-action]');if(!target)return;const action=target.dataset.action;
+    if(action==='buy-shop')buy('shop');else if(action==='buy-fund')buy('fund');else if(action==='buy-shop-300')buy('shop',300);else if(action==='buy-fund-300')buy('fund',300);else if(action==='sell-shop')sell('shop');else if(action==='sell-fund')sell('fund');else if(action==='next'){if(state.ended)showResult();else monthNext();}
+    else if(action==='intro-start'){state.started=true;save();closeDialog();toast('スタート！まずはお金の使い方を選ぼう 🎈');}
+    else if(action==='quiz-answer')answerQuiz(Number(target.dataset.option));
+    else if(action==='quiz-skip')skipQuiz();else if(action==='open-quiz')openQuiz();
+    else if(action==='quiz-next'){state.pendingQuiz=null;save();closeDialog();if(state.month>=MAX_MONTH)endGame();else toast('⭐ かしこさがアップ！');}
+    else if(action.startsWith('city-build-'))cityBuild(action.slice('city-build-'.length));
+    else if(action==='town-jump'){$('townHeader').scrollIntoView({behavior:'smooth',block:'start'});}
+    else if(action==='restart')reset();else if(action==='reset')reset();else if(action==='close-result')closeDialog();
+  });
+  // ゲームを閉じても続きから再開できる。クイズ中に閉じた場合も再表示。
+  if(state.pendingQuiz!==null&&state.quizAnswered.includes(state.pendingQuiz)){state.pendingQuiz=null;save();}
+  render();if(!state.started)showIntro();else if(state.pendingQuiz!==null&&!state.quizAnswered.includes(state.pendingQuiz))showQuiz();else if(state.month>=MAX_MONTH&&state.ended)showResult();else if(state.month>=MAX_MONTH)endGame();
+})();
+</script>
+</body>
+</html>

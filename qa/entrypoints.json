@@ -1,0 +1,620 @@
+[
+  {
+    "path": "Chroma-sort/index.html",
+    "group": "Chroma-sort",
+    "source_sha": "d05ffe8d1b7ffd7eb7f7bdc0c9974a6df34dca63",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "Diagnosis/apps/childasd/index.html",
+    "group": "Diagnosis",
+    "source_sha": "8eded8993bd93beac91144383d7d33fdb3d65e7d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "Diagnosis/apps/hattatsu-check-kids/index.html",
+    "group": "Diagnosis",
+    "source_sha": "34ea5be131864ff79176731684012544207464b1",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "Diagnosis/apps/hattatsu-check/index.html",
+    "group": "Diagnosis",
+    "source_sha": "70bdb37c34764402fdd68f5fc34b5d240e9450af",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "Diagnosis/apps/real-psycho-check/index.html",
+    "group": "Diagnosis",
+    "source_sha": "b23e93f571c99e944a4152ed9acf7da8dcf9b0f9",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "Diagnosis/index.html",
+    "group": "Diagnosis",
+    "source_sha": "2523ee927be65216762b361eefe2f60bc89f6f58",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/atama-oshiri/index.html",
+    "group": "games",
+    "source_sha": "7b812319a1e13b4269e433ca13a2a121577e2943",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/chaos-evolution/index.html",
+    "group": "games",
+    "source_sha": "d9f418c7cdcf7a91dfc8b9fd5ae06188b9ce5569",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/Chroma-sort/index.html",
+    "group": "games",
+    "source_sha": "70dc2964adc9915b0e26de5dddfd1c4b60c22201",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/crane-master/index.html",
+    "group": "games",
+    "source_sha": "668c9ad3f3ffc0502adeebbc3b9679e486c5e8db",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/dopamine-overdrive/index.html",
+    "group": "games",
+    "source_sha": "5c3591a7b0ab8340558f2cc5e17652fd2133c623",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/eigodoka/index.html",
+    "group": "games",
+    "source_sha": "5e8a826698aa4200a0e04f1c8e7d680426e576a2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/giridoka/index.html",
+    "group": "games",
+    "source_sha": "5b89f55c091aa734f586e63d1995109df0747792",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/golden-week/index.html",
+    "group": "games",
+    "source_sha": "c32f240d045b6208f4557d9f55b2e2e801981e8c",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/hikagen-kitchen/index.html",
+    "group": "games",
+    "source_sha": "f7df8d412a490c566e6a47c11eebb470fc0fbc69",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/hitori-shiritori/index.html",
+    "group": "games",
+    "source_sha": "bee7fd5827354af7bb0214a5e29fb8e1a41c04f9",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/hoshibaku/index.html",
+    "group": "games",
+    "source_sha": "b1d33fcecfae30c3fa28f73a178493ce29a05292",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/index.html",
+    "group": "games",
+    "source_sha": "979324d40cae4723cb3d595a57bca5c595f1a496",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/ipa-quiz/index.html",
+    "group": "games",
+    "source_sha": "370e111ebf46adec61f83b5fcfa6c6473ed90b47",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/jintori/index.html",
+    "group": "games",
+    "source_sha": "18f30fd89cef80208549c07eba66f4e406b2fee5",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/kanagawa-english/index.html",
+    "group": "games",
+    "source_sha": "645999544ceaa4f1ab60d65b96d843759d36d94a",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/kanagawa-exam/index.html",
+    "group": "games",
+    "source_sha": "5bee0b6bb7ab1adb76feac26929ec06aa99134d0",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/ketahazure/index.html",
+    "group": "games",
+    "source_sha": "adfc98ace9dfb818e12b5031c27ca02d38f54989",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/ketahazure2-chochinya/index.html",
+    "group": "games",
+    "source_sha": "829a8819c1f84a915bb032643bcb3bcf223a1fb2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/ketahazure2/index.html",
+    "group": "games",
+    "source_sha": "875e70e55705701121d328445a9865aeb45c3e59",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/kokon-tozai/index.html",
+    "group": "games",
+    "source_sha": "d3d6d44397e9639501ecc933d4cb310119088fe2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/kotowaza/index.html",
+    "group": "games",
+    "source_sha": "c76ae304663bd64100a0184a6780670efc6dec1e",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/lunch-roulette/index.html",
+    "group": "games",
+    "source_sha": "c954fd68c837708d14bcd475fca782b9ab1f6f7e",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/lunch-roulette/keikyu-kamata/index.html",
+    "group": "games",
+    "source_sha": "bde00ed0e7e332747aba189b1709e17bd15a0a30",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/mirai-town/index.html",
+    "group": "games",
+    "source_sha": "1b4e2a1abdb47f9f4573e9d9d84ad6e2e5f906ae",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/nagano-yamanashi/index.html",
+    "group": "games",
+    "source_sha": "4aeef972a751623026042542f6939047a69bc887",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/nazonazo-kids/index.html",
+    "group": "games",
+    "source_sha": "f85d5648f6be441ef3873b4dac32dc0b28b1ee04",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/neon-cascade/index.html",
+    "group": "games",
+    "source_sha": "85d88821c460f39b63f1be410b300fbabbbc76a2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/nihon-meguri-47/index.html",
+    "group": "games",
+    "source_sha": "b627bffac4fd41125c9a8b977bc745eec2f95368",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/nihon-meguri-47/kyoto-kotoba/index.html",
+    "group": "games",
+    "source_sha": "ec84018c189a9adc6971e1ab198526dbc1a14f28",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/nihon-meguri-47/rekishi/index.html",
+    "group": "games",
+    "source_sha": "4f8a3c1b0b62891396b27557560af84de98bdb7d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/pokemon-quiz-app/index.html",
+    "group": "games",
+    "source_sha": "9b75c4fc4bcf956144a905c0be6f5542ddae0d91",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/primitive-feast/index.html",
+    "group": "games",
+    "source_sha": "f1d50496ea1f210b514ac007989ef8eb6e62632f",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/psychopathy-check/index.html",
+    "group": "games",
+    "source_sha": "5f40cce5c35b4e6c4f5e5e1c4abfe529e254c7e2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/react-game/atama-oshiri-game/index.html",
+    "group": "games",
+    "source_sha": "6e8609bc6db76b1faaba29d8ac979442133bb633",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/react-game/index.html",
+    "group": "games",
+    "source_sha": "eb9124730fcb509752eea4153639113e2916f18c",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/rekidoka/index.html",
+    "group": "games",
+    "source_sha": "b3abf4aba7b1ab1dd04f0f0d968b19e7aa18d636",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/rikadoka/index.html",
+    "group": "games",
+    "source_sha": "1670c66222179d9e846a98ea1e1821233acf63e8",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/rin-harbor/index.html",
+    "group": "games",
+    "source_sha": "59a8d627a2e7a5eb4a3cbe98904272c91ff5a8fa",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/ryouri-shokudo/index.html",
+    "group": "games",
+    "source_sha": "cbe6dac7926ee428bcd413b277eb9fbbf8e8e0ac",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/shimane-tottori/index.html",
+    "group": "games",
+    "source_sha": "a58b421d5db73bb035d8626981096987ad56e3ec",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/soda-festival/index.html",
+    "group": "games",
+    "source_sha": "7dd60394e04c491f6b0fbe54f5977cef52979779",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/starfall/index.html",
+    "group": "games",
+    "source_sha": "060405b63ef66478be6c2261744338c63c629346",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/sugakudoka/index.html",
+    "group": "games",
+    "source_sha": "5c86098208a265122d4bd181884e492a275faedd",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tochigi-gunma/index.html",
+    "group": "games",
+    "source_sha": "bd512e911a7505828d4b21cd933978bef94c5291",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/todofuken-battle/index.html",
+    "group": "games",
+    "source_sha": "fe447c3f5df5220aac6747d36c48e2837a6389b9",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/todofuken-draft/index.html",
+    "group": "games",
+    "source_sha": "23d69db4052e16fec55f30447605fb02743a2d5d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/animal/index.html",
+    "group": "games",
+    "source_sha": "85111a5f0515b05162e5e67b98c55369335f1323",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/color/index.html",
+    "group": "games",
+    "source_sha": "24ded9e2a60b2962405b017af5a17fe55eeca434",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/family-role/index.html",
+    "group": "games",
+    "source_sha": "5b3d207e4c0cb76dca4e2995690596abb8b679ab",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/index.html",
+    "group": "games",
+    "source_sha": "67b41281123cb8f2321c764b5c23a9d18b6049dc",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/inu/index.html",
+    "group": "games",
+    "source_sha": "96548b365b4f0f90aa25105a63c8458d01048898",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/kisetsu/index.html",
+    "group": "games",
+    "source_sha": "740bffcc9b44dbbe55307aaa378c65f581382641",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/onigiri/index.html",
+    "group": "games",
+    "source_sha": "2c96f6d7271360a70f04e4f00d65678c8f2c66b1",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/rpg-job/index.html",
+    "group": "games",
+    "source_sha": "9d50eb1f8bee9ddf5dcc6424b0b9b81309ea8019",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/shinri/index.html",
+    "group": "games",
+    "source_sha": "18108d0b7d6f02eb5db0b99bc8cfb47e5e34e26c",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/study-style/index.html",
+    "group": "games",
+    "source_sha": "c8437e4858bf0276b6c7bfa0ad04cb74507bb185",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/sweets/index.html",
+    "group": "games",
+    "source_sha": "0339909beed7fdc309aa4494a0ef01325686d965",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/tenki/index.html",
+    "group": "games",
+    "source_sha": "a262c30cd12ae39ac4a58c57a74bfb5cfabda8f5",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/todofuken/index.html",
+    "group": "games",
+    "source_sha": "f377f37a19c18f9c791ded54d0f10be52ab2f064",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/tools/zense/index.html",
+    "group": "games",
+    "source_sha": "67e964d5907ed9a37efa31b4c5dd701536560c30",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/uchu-tabehoudai/index.html",
+    "group": "games",
+    "source_sha": "b839985bb721f636f39c7a99d277f87d9979746d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/WaterSortPuzzle/index.html",
+    "group": "games",
+    "source_sha": "e99375f5c8956efcb451252d399e6fbf74fc475f",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/word-wolf/index.html",
+    "group": "games",
+    "source_sha": "9cd058704cea122891dadf5dc3c05614cb90aa72",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/word-wolf/jianti/index.html",
+    "group": "games",
+    "source_sha": "752f648ccb91a959b5434680a28b97e77835861f",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/word-wolf2/index.html",
+    "group": "games",
+    "source_sha": "7c2f4be76c3c681fc4d72d8555e34b61435d1c74",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "games/yakitori/index.html",
+    "group": "games",
+    "source_sha": "5ad5764c68621093b4740bae08b0714c4a250fbe",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "golden-week/index.html",
+    "group": "golden-week",
+    "source_sha": "c32f240d045b6208f4557d9f55b2e2e801981e8c",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "index.html",
+    "group": "portal",
+    "source_sha": "e716afcd840ae67dd907e9bee8cafbc0884cee6e",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "jintori/index.html",
+    "group": "jintori",
+    "source_sha": "492ebb5b42f54380c5430eb4b6d06aaa481b3a44",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "kokon-tozai/index.html",
+    "group": "kokon-tozai",
+    "source_sha": "d3d6d44397e9639501ecc933d4cb310119088fe2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "kotowaza/index.html",
+    "group": "kotowaza",
+    "source_sha": "57044f0ad6c28f91e7f095ea60f79bcf7dc108ab",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "kotowaza/random/index.html",
+    "group": "kotowaza",
+    "source_sha": "6c60b012f62ad5ec710a73add2fb176d2140a913",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "launch-roulette/atama-oshiri/index.html",
+    "group": "launch-roulette",
+    "source_sha": "b938f32a65d83615491e98e9581af057a5627611",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "launch-roulette/yakitori/index.html",
+    "group": "launch-roulette",
+    "source_sha": "52d68f4da167f5eda194ab6258817b28d5ecd10e",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "lunch-roulette/index.html",
+    "group": "lunch-roulette",
+    "source_sha": "c954fd68c837708d14bcd475fca782b9ab1f6f7e",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "lunch-roulette/keikyu-kamata/index.html",
+    "group": "lunch-roulette",
+    "source_sha": "bde00ed0e7e332747aba189b1709e17bd15a0a30",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "nazonazo-kids/index.html",
+    "group": "nazonazo-kids",
+    "source_sha": "43f34e105f41cc12a329bdbb541acc28fdfb2ae2",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "nihon-meguri-47/index.html",
+    "group": "nihon-meguri-47",
+    "source_sha": "934ae34e5a0481386bdcf4c67d66af26a8dac2d5",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "nihon-meguri-47/kyoto-kotoba/index.html",
+    "group": "nihon-meguri-47",
+    "source_sha": "97b69ba19afbc838e1b4899c8b6b4d98b812e3ab",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "nihon-meguri-47/rekishi/index.html",
+    "group": "nihon-meguri-47",
+    "source_sha": "44162c8990b23e3616471b9b050522bf686060d7",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/hattatsu-check/index.html",
+    "group": "openthekey",
+    "source_sha": "8a0d76514cc499038b7c5f06a4d5281de1bbf81d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/horoscope/index.html",
+    "group": "openthekey",
+    "source_sha": "79358f4410c73f5bd4e3e1f26dc88d1dd95aed52",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/index.html",
+    "group": "openthekey",
+    "source_sha": "0de27bddeea69e3150fd259c6dbfb52c60debf29",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/meishiki/index.html",
+    "group": "openthekey",
+    "source_sha": "487036dc7d0611df617647b54758b4f6a220daa6",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/psycho-check/index.html",
+    "group": "openthekey",
+    "source_sha": "476c61c12be8f0c0882517f2d4449c8917774b58",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/real-psycho-check/index.html",
+    "group": "openthekey",
+    "source_sha": "8171eaf7b4eb72bd1c070e850ce522b305de636d",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/uranai/aisho-tanjoubi/index.html",
+    "group": "openthekey",
+    "source_sha": "3f7fe9f5ae5df7dd9b58d69d58d4fef11b11bbe1",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "openthekey/uranai/index.html",
+    "group": "openthekey",
+    "source_sha": "b3048a35245168eae591e2f8051993a1784ad93f",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "pokemon-quiz-app/index.html",
+    "group": "pokemon-quiz-app",
+    "source_sha": "8cb18b177c407665d44f4036dbb4aa26d20d238b",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "react-game/atama-oshiri-game/index.html",
+    "group": "react-game",
+    "source_sha": "6e8609bc6db76b1faaba29d8ac979442133bb633",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "react-game/genki-checklist/index.html",
+    "group": "react-game",
+    "source_sha": "70c7030af4f42d9f31dd76595e7d114527fa81e8",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "react-game/index.html",
+    "group": "react-game",
+    "source_sha": "7c759f89f0622b6364c949b82eda1d3a7c0b4225",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "rosenzu/index.html",
+    "group": "rosenzu",
+    "source_sha": "2770593fbdbcc2028f30997527fa52a4ecebacc8",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "WaterSortPuzzle/index.html",
+    "group": "WaterSortPuzzle",
+    "source_sha": "30fcd56f106caba6ccae17624609132771e494bd",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "word-wolf/index.html",
+    "group": "word-wolf",
+    "source_sha": "c9b44f7f1feb3bed82df7a260bba32ef971a7e85",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "word-wolf/jianti/index.html",
+    "group": "word-wolf",
+    "source_sha": "752f648ccb91a959b5434680a28b97e77835861f",
+    "classification": "entrypoint_candidate"
+  },
+  {
+    "path": "word-wolf2/index.html",
+    "group": "word-wolf2",
+    "source_sha": "7fc7a523bd1dcd32af0f6234e2b05e2063bf4f07",
+    "classification": "entrypoint_candidate"
+  }
+]

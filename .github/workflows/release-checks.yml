@@ -1,0 +1,38 @@
+name: Release candidate checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check Pillow mutagen
+      - run: python3 qa/privacy_audit.py
+  static-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 qa/static_links.py
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+      - run: |
+          "$RUNNER_TEMP/minna-qa/node_modules/.bin/playwright" install chromium --with-deps
+      - run: NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" node qa/browser_smoke.cjs

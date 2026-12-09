@@ -1,0 +1,146 @@
+/* Mirai Town City Mode 2: animated city is the main playfield */
+.app{max-width:1380px;padding-left:clamp(10px,2vw,28px);padding-right:clamp(10px,2vw,28px)}
+.hero{background:linear-gradient(112deg,#23446f,#266c87 58%,#45a6b1);padding:20px 26px}
+.hero h1{font-size:clamp(22px,3.5vw,34px)}
+.hero .mascot{font-size:60px}
+.city-panel{margin:14px 0 16px;border:1px solid #b9d3d9;border-radius:24px;padding:15px;background:#e6f5f4;box-shadow:0 16px 40px #26496718}
+.city-panel .panel-header{margin:0 1px 11px}
+.city-panel .panel-header h2{font-size:clamp(17px,2.4vw,24px)}
+.city-panel .panel-header .pill{background:#c9ecdf;color:#20614e}
+.city-canvas-wrap{position:relative;width:100%;height:clamp(420px,49vw,650px);border-radius:20px;overflow:hidden;background:linear-gradient(#a9dff5,#e2f5da);border:3px solid #ceeae5;box-shadow:inset 0 3px 20px #274a6520}
+#cityCanvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+#cityCanvas:active{cursor:grabbing}
+#cityCanvas:focus-visible{outline:4px solid #f1b948}
+.city-hud{position:absolute;z-index:2;pointer-events:none}
+.city-hud-top{top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.city-chip{padding:9px 12px;background:#ffffffeb;box-shadow:0 5px 16px #174c4e28;border:1px solid #ffffff;border-radius:13px;font-weight:900;color:#294664;line-height:1.4;font-size:12px;backdrop-filter:blur(7px)}
+.city-chip strong{font-size:17px;color:#1a6560}
+.city-chip span{display:block;font-size:10px;color:#6a8694}
+.city-hud-bottom{left:12px;bottom:12px;right:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.city-hint{background:#183d58dc;color:white;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:750;max-width:410px;line-height:1.5;backdrop-filter:blur(8px)}
+.city-camera{display:flex;gap:6px;pointer-events:auto}
+.city-camera button{background:#fffef0eb;border:1px solid #b7d9dc;box-shadow:0 2px 6px #385f7e25;border-radius:11px;min-width:39px;height:39px;color:#32657d;font-size:22px;font-weight:900;cursor:pointer}
+.city-camera button:active{transform:scale(.94)}
+.city-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 3px 2px}
+.city-info strong{font-size:16px;color:#236e63}
+.city-info .city-level{font-weight:950;color:#a64e79;background:#fff3d9;border-radius:11px;padding:7px 11px}
+.city-info .city-growth{font-size:13px;font-weight:800;color:#4f7b82}
+.city-panel .town-scene,.city-panel .town-grid,.city-panel .town-subtitle,.city-panel .town-scene-tip,.city-panel .shop-stage-track,.city-panel .town-stage-row,.city-panel .smallfoot,.city-panel .shop-evolution{display:none !important}
+.city-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.city-actions button{border:0;border-radius:13px;min-height:50px;font-size:14px;font-weight:950;cursor:pointer;box-shadow:0 4px 0 #00000017}
+.city-actions button:active{transform:translateY(3px);box-shadow:0 1px 0 #00000015}
+.city-actions .city-invest{color:#fff;background:linear-gradient(115deg,#ec648f,#d94c84)}
+.city-actions .city-diverse{color:#fff;background:linear-gradient(115deg,#378fb0,#4379c7)}
+.city-actions .city-next{color:#173f62;background:#ffe18a}
+.city-education{font-size:11px;color:#5b7384;line-height:1.5;padding:7px 4px 0}
+.city-mode-tag{font-size:11px;white-space:nowrap;border-radius:9px;background:#fff6cf;padding:6px 10px;font-weight:900;color:#926a2d}
+.layout{margin-top:0}
+.city-panel .panel-header{display:flex}
+.city-screen-reader{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.city-splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#13395385;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.city-splash.show{opacity:1}
+.city-splash span{font-size:clamp(25px,4.7vw,56px);font-weight:1000;color:#fff8b4;line-height:1.22;text-align:center;text-shadow:0 5px 18px #10263bcc;animation:citySplash .7s both}
+.city-splash small{font-weight:900;color:white;font-size:16px;margin-top:9px}
+@keyframes citySplash{0%{transform:scale(.5) translateY(20px);opacity:0}65%{transform:scale(1.11);opacity:1}100%{transform:scale(1);opacity:1}}
+@media(min-width:850px){.layout{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)}}
+@media(max-width:740px){
+ .hero{padding:17px 15px}.hero .mascot{font-size:40px}
+ .city-panel{margin-top:12px;padding:9px;border-radius:19px}
+ .city-panel .panel-header{padding:3px 5px;margin-bottom:8px}
+ .city-panel .panel-header h2{font-size:16px}
+ .city-canvas-wrap{height:clamp(405px,65vh,570px);border-radius:14px;border-width:2px}
+ .city-hud-top{left:7px;right:7px;top:7px}
+ .city-chip{font-size:10px;padding:6px 9px;border-radius:9px}
+ .city-chip strong{font-size:14px}
+ .city-hud-bottom{left:7px;right:7px;bottom:7px}
+ .city-hint{font-size:10px;padding:8px;max-width:63%}
+ .city-camera button{min-width:34px;height:34px;font-size:20px}
+ .city-info{gap:6px}
+ .city-info strong{font-size:13px}
+ .city-info .city-level{font-size:11px}
+ .city-info .city-growth{font-size:11px}
+ .city-actions{gap:6px}
+ .city-actions button{font-size:11px;line-height:1.3;min-height:52px;padding:6px 4px}
+ .city-mode-tag{font-size:10px}
+}
+@media(max-width:365px){.city-actions button{font-size:10px}.city-hint{max-width:56%}}
+@media(prefers-reduced-motion:reduce){.city-splash.show span{animation:none}.city-splash{transition:none}}
+
+
+/* City Builder v4 — town is the center of the game */
+body{background:linear-gradient(170deg,#dff6f1 0%,#f2f9f3 35%,#f6f3e9 100%)}
+.app{padding-top:12px}
+.topbar{background:#ffffffcf;box-shadow:0 8px 24px #1f68691b;border:1px solid #e6efec;padding:10px 15px;border-radius:17px}
+.hero{background:linear-gradient(117deg,#163e64,#145c75 60%,#2a8b87);box-shadow:0 15px 38px #12506b32}
+.city-panel{background:#fff;box-shadow:0 15px 48px #194e6730;border:1px solid #e7eef0;padding:14px}
+.city-panel .panel-header h2{font-weight:1000;color:#1d465b;letter-spacing:-.04em}
+.city-canvas-wrap{background:#b4dfde;box-shadow:0 11px 26px #164b6e38;border:3px solid #a0c9d9}
+.city-chip{border:1px solid #fff9;box-shadow:0 8px 24px #16486727;min-width:114px}
+.city-hint{background:#123f5deb;box-shadow:0 4px 15px #07354e44}
+.city-info{padding:12px 4px 0}
+.city-info .city-life{display:inline-flex;align-items:center;gap:3px;background:#e6f8f1;color:#1e796e;padding:8px 11px;border-radius:12px;font-size:12px;font-weight:900}
+.city-info .city-life strong{font-size:15px;color:#087a72}
+.city-actions{margin-top:13px;gap:10px}
+.city-actions button{border-radius:15px;min-height:58px;box-shadow:0 5px 0 #001c2425;transition:transform .12s}
+.city-actions .city-invest{background:linear-gradient(135deg,#ff9cae,#d94b8b)}
+.city-actions .city-diverse{background:linear-gradient(135deg,#5db9c4,#337bac)}
+.city-actions .city-next{background:linear-gradient(135deg,#ffe49a,#facb65);color:#5c491d}
+.city-actions button:disabled{filter:grayscale(.9);opacity:.4;cursor:not-allowed}
+.city-building-workshop{background:linear-gradient(130deg,#f4fbff,#eef9f5 64%,#fff6e6);border:1.5px solid #cce8e4;border-radius:19px;padding:12px 14px 14px;margin:13px 0 1px;box-shadow:0 4px 15px #225d6c0b}
+.city-workshop-top{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.city-workshop-heading{display:flex;align-items:center;gap:9px;min-width:0}
+.city-workshop-heading>div{min-width:0}
+.city-workshop-icon{display:grid;place-items:center;width:44px;height:44px;background:#fff;box-shadow:0 3px 9px #2a637122;border-radius:12px;font-size:25px;flex-shrink:0}
+.city-workshop-heading strong{display:block;color:#24516e;font-size:clamp(14px,2vw,17px);font-weight:950}
+.city-workshop-heading small{display:block;color:#627d8c;line-height:1.45;font-size:10px;font-weight:730}
+.city-ticket{background:#fff0bb;color:#8a5d23;box-shadow:0 3px 9px #ac7c2320;padding:9px 12px;border-radius:12px;white-space:nowrap;font-size:16px;font-weight:1000}
+.city-lot-status{color:#42758a;background:#ffffffb7;border:1px dashed #a9d3d4;border-radius:11px;padding:9px 12px;margin:11px 0 10px;font-size:12px;font-weight:900;line-height:1.45}
+.city-build-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.city-build-buttons button{padding:11px 4px 9px;border-radius:13px;background:white;border:2px solid #daebeb;color:#34576e;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:69px;font-size:26px;box-shadow:0 4px 10px #20567713;cursor:pointer;transition:transform .12s,background .12s,border-color .12s}
+.city-build-buttons button span{font-size:12px;font-weight:900}
+.city-build-buttons button:not(:disabled):hover{transform:translateY(-3px);border-color:#6fbdb2;background:#f0fff8}
+.city-build-buttons button:not(:disabled):active{transform:translateY(1px)}
+.city-build-buttons button:disabled{opacity:.43;filter:grayscale(.68);cursor:not-allowed}
+.city-building-workshop.just-built{animation:workshopShine .85s ease-out}
+@keyframes workshopShine{0%{box-shadow:0 0 0 0 #ffc64caa}60%{box-shadow:0 0 0 9px #ffc64c00}100%{box-shadow:0 0 0 0 transparent}}
+.city-education{background:#f8fafb;border-radius:10px;margin-top:12px;padding:10px 12px;font-size:10px}
+.city-panel .city-splash{z-index:4}
+@media(min-width:850px){.city-panel{padding:20px}.city-canvas-wrap{height:clamp(540px,52vw,700px)}}
+@media(max-width:740px){
+ .hero{padding:12px 15px}.hero h1{font-size:21px}.hero .eyebrow{font-size:10px}
+ .hero .hero-grid p:not(.eyebrow){font-size:11px}
+ .hero .progress-info{margin-top:11px}
+ .city-panel{padding:9px}
+ .city-canvas-wrap{height:clamp(430px,68vh,650px);border-width:2px}
+ .city-building-workshop{padding:10px;margin-top:10px;border-radius:14px}
+ .city-workshop-icon{height:36px;width:36px;font-size:21px}
+ .city-workshop-heading strong{font-size:13px}
+ .city-workshop-heading small{font-size:9px}
+ .city-ticket{font-size:13px;padding:7px 8px}
+ .city-lot-status{font-size:11px;padding:7px 9px;margin:8px 0}
+ .city-build-buttons{gap:6px}
+ .city-build-buttons button{font-size:21px;min-height:59px;padding:7px 2px}
+ .city-build-buttons button span{font-size:10px}
+ .city-actions{gap:6px;margin-top:9px}
+ .city-actions button{font-size:12px;min-height:57px}
+ .city-education{font-size:9px}
+ .city-life{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.city-building-workshop.just-built{animation:none}}
+
+
+/* Camera tour button */
+.city-camera .city-tour-btn{background:linear-gradient(135deg,#ffdd86,#fff5cf);border-color:#f5c46e;color:#714a2b;box-shadow:0 3px 9px #ac7a3859;font-size:19px}
+.city-camera .city-tour-btn:hover{background:#fff0b0}
+@media(max-width:740px){
+ .city-hint{max-width:49%;font-size:9px;line-height:1.4;padding:7px}
+ .city-camera{gap:4px}
+ .city-camera button{min-width:31px;height:32px;font-size:19px;border-radius:9px}
+ .city-camera .city-tour-btn{font-size:16px}
+}
+
+.city-fast-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.city-fast-tools button{font:inherit;background:#fff;border:1.5px solid #d4e5e8;border-radius:12px;padding:10px 8px;box-shadow:0 2px 6px #194d6f0b;color:#406682;font-weight:850;font-size:12px;cursor:pointer;transition:transform .12s}
+.city-fast-tools button:not(:disabled):hover{background:#f1fbff;border-color:#6fb4cb;transform:translateY(-2px)}
+.city-fast-tools button:disabled{opacity:.4;filter:grayscale(1);cursor:not-allowed}
+@media(max-width:740px){.city-fast-tools{gap:6px;margin-top:8px}.city-fast-tools button{font-size:10px;line-height:1.4;padding:9px 4px}}

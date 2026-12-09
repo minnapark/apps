@@ -1,0 +1,135 @@
+name: Extended release verification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+      - run: |
+          "$RUNNER_TEMP/minna-qa/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
+      - run: NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" QA_ENGINE=${{ matrix.engine }} node qa/browser_extended.cjs
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 qa/external_links.py
+  media-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install Pillow mutagen
+      - run: python3 qa/media_integrity.py
+  node-regression:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        test:
+          - games/tests/ketahazure.test.cjs
+          - games/tests/portal.test.cjs
+          - games/rin-harbor/tests/guide-logic.cjs
+          - games/todofuken-draft/test-engine.cjs
+          - games/nihon-meguri-47/rekishi/test.cjs
+          - nihon-meguri-47/rekishi/test.cjs
+          - openthekey/tests/regression.cjs
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test "${{ matrix.test }}"
+  watersort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: WaterSortPuzzle
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node .github/scripts/validate.cjs
+      - run: npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+      - run: |
+          "$RUNNER_TEMP/minna-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - run: NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" node .github/scripts/browser-check.cjs
+  coupon:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: openthekey
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install beautifulsoup4
+      - run: node scripts/test_coupon_runtime.js
+      - run: python3 scripts/test_public_coupons.py
+  stock-tool:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: launch-roulette/stock-minority-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install pandas numpy pytest
+      - run: python3 -m pytest -q
+  game-scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: games/rin-harbor
+            test: tests/smoke.py
+            port: 8765
+          - folder: games/todofuken-draft
+            test: test-browser.py
+            port: 8000
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install playwright Pillow
+      - run: python3 -m playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server ${{ matrix.port }} --bind 127.0.0.1 >/tmp/minnapark-local.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS "http://127.0.0.1:${{ matrix.port }}/" -o /dev/null && break; sleep 1; done
+          BASE_URL="http://127.0.0.1:${{ matrix.port }}/" GAME_BASE_URL="http://127.0.0.1:${{ matrix.port }}/" python3 "${{ matrix.test }}"

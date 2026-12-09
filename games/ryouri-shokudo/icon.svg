@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="r"><rect width="512" height="512" rx="112"/></clipPath>
+    <radialGradient id="glow" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#FFE7AE"/><stop offset=".6" stop-color="#F2B560"/><stop offset="1" stop-color="#B8723A"/></radialGradient>
+  </defs>
+  <g clip-path="url(#r)">
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <path d="M120 512V470Q120 452 140 452H372Q392 452 392 470V512Z" fill="#9B6136" opacity=".55"/>
+  <g fill="#24417A">
+    <path d="M0 60H164V404Q164 420 148 420H16Q0 420 0 404Z"/>
+    <path d="M174 60H338V412Q338 428 322 428H190Q174 428 174 412Z"/>
+    <path d="M348 60H512V404Q512 420 496 420H364Q348 420 348 404Z"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".38" stroke-width="7" stroke-dasharray="20 14">
+    <path d="M20 386H146M194 394H318M368 386H492"/>
+  </g>
+  <circle cx="256" cy="236" r="124" fill="#FFFFFF"/>
+  <g fill="#24417A">
+    <path d="M168 238H344A88 74 0 0 1 168 238Z"/>
+    <rect x="222" y="306" width="68" height="14" rx="7"/>
+  </g>
+  <path d="M196 232C202 190 232 172 256 172S310 190 316 232" fill="none" stroke="#24417A" stroke-width="13" stroke-linecap="round"/>
+  <g stroke="#24417A" stroke-width="13" stroke-linecap="round"><path d="M300 128 250 214M336 146 270 220"/></g>
+  <g fill="#F2B560"><rect x="164" y="60" width="10" height="376"/><rect x="338" y="60" width="10" height="376"/></g>
+  <rect x="0" y="34" width="512" height="34" rx="10" fill="#6E4528"/>
+
+  </g>
+</svg>
