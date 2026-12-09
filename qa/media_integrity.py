@@ -1,4 +1,4 @@
-import collections, hashlib, io, json, pathlib, re, struct, subprocess, zipfile, tempfile
+import collections, hashlib, io, json, pathlib, re, struct, subprocess, zipfile, tempfile, shutil
 from PIL import Image
 from mutagen import File as AudioFile
 root=pathlib.Path(".")
@@ -45,7 +45,7 @@ def scan(raw,loc):
                     except Exception as e: errors.append({"file":hashlib.sha256((loc+"!"+it.filename).encode()).hexdigest()[:12],"error":type(e).__name__})
     elif suffix in (".mp3",".wav",".mp4",".m4a",".ogg",".flac"):
         counts["media_files"]+=1
-        if suffix==".mp4":
+        if suffix==".mp4" and shutil.which("ffprobe"):
             with tempfile.NamedTemporaryFile(suffix=".mp4") as tmp:
                 tmp.write(raw); tmp.flush()
                 result=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",tmp.name],capture_output=True,text=True,check=True)
