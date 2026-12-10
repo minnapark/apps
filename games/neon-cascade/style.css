@@ -234,12 +234,16 @@ kbd { padding: 2px 4px; border: 1px solid currentColor; border-radius: 4px; font
 
 @media (max-width: 660px) {
   .header-inner, .layout, .site-footer { width: min(100% - 24px, 510px); }
-  .header-inner { min-height: 55px; }
+  .header-inner { min-height: 55px; flex-wrap: wrap; padding-block: 6px; }
+  .header-actions { flex-wrap: wrap; }
+  .site-footer { flex-wrap: wrap; }
+  .brand { white-space: normal; }
+  .board-shell, .drive-panel { min-width: 0; }
   .quiet-button { min-height: 40px; padding-inline: 8px; gap: 5px; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .play-area { gap: 8px; }
   .side-area { display: contents; }
-  .hud { gap: 6px; }
+  .hud { gap: 6px; grid-template-columns: minmax(0, 1.19fr) minmax(0, .97fr) minmax(0, 1fr); }
   .hud-stat { padding: 6px 9px; min-height: 53px; border-radius: 10px; }
   .clock-stat { gap: 6px; }
   .clock-icon { width: 22px; height: 22px; }
