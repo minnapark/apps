@@ -1,0 +1,49 @@
+name: Stage 2 full inventory and browser diagnostics
+on:
+  push:
+    branches: ['qa/stage2-diagnostics-20261210']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        viewport: [desktop, mobile, small, landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+      - run: '"$RUNNER_TEMP/minna-qa/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}'
+      - run: NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" QA_ENGINE=${{ matrix.engine }} QA_VIEWPORT=${{ matrix.viewport }} node qa/stage2_diagnostics.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-${{ matrix.engine }}-${{ matrix.viewport }}
+          path: /tmp/stage2-evidence
+          retention-days: 7
+  public-get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+      - run: NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" QA_PUBLIC=1 node qa/stage2_diagnostics.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage2-public-get
+          path: /tmp/stage2-evidence
+          retention-days: 7
