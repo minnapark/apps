@@ -234,7 +234,7 @@ kbd { padding: 2px 4px; border: 1px solid currentColor; border-radius: 4px; font
 
 @media (max-width: 660px) {
   .header-inner, .layout, .site-footer { width: min(100% - 24px, 510px); }
-  .header-inner { min-height: 55px; }
+  .header-inner { min-height: 55px; flex-wrap: wrap; padding-block: 6px; }
   .quiet-button { min-height: 40px; padding-inline: 8px; gap: 5px; }
   .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
   .play-area { gap: 8px; }
