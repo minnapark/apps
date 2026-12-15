@@ -14,31 +14,31 @@
   {
     "path": "Diagnosis/apps/hattatsu-check-kids/index.html",
     "group": "Diagnosis",
-    "source_sha": "34ea5be131864ff79176731684012544207464b1",
+    "source_sha": "0f7bc1e98657bbaa4fc0519bea841d3923a80b07",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "Diagnosis/apps/hattatsu-check/index.html",
     "group": "Diagnosis",
-    "source_sha": "70bdb37c34764402fdd68f5fc34b5d240e9450af",
+    "source_sha": "c94ed2dde22f3ba672e32e38a26da3209049b08b",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "Diagnosis/apps/real-psycho-check/index.html",
     "group": "Diagnosis",
-    "source_sha": "b23e93f571c99e944a4152ed9acf7da8dcf9b0f9",
+    "source_sha": "07cec49bbbc4c0a4ca977b324e4f122ea13c0fde",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "Diagnosis/index.html",
     "group": "Diagnosis",
-    "source_sha": "2523ee927be65216762b361eefe2f60bc89f6f58",
+    "source_sha": "e810bf89d4a6a2dfd1bca58bd13502cc1b17230a",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/atama-oshiri/index.html",
     "group": "games",
-    "source_sha": "7b812319a1e13b4269e433ca13a2a121577e2943",
+    "source_sha": "65db8f6bfb16c5d691ca0a3678b376fe0d2ede84",
     "classification": "entrypoint_candidate"
   },
   {
@@ -56,8 +56,13 @@
   {
     "path": "games/crane-master/index.html",
     "group": "games",
-    "source_sha": "668c9ad3f3ffc0502adeebbc3b9679e486c5e8db",
-    "classification": "entrypoint_candidate"
+    "source_sha": "a40b783da01b8337f888a469a2722240498d69e7",
+    "classification": "entrypoint_candidate",
+    "allow_external": [
+      "esm.sh",
+      "cdn.tailwindcss.com"
+    ],
+    "allow_external_reason": "3D表示の部品をCDNから読み込む。リポジトリに同梱するまでの暫定（2026-12-16 オーナー判断）"
   },
   {
     "path": "games/dopamine-overdrive/index.html",
@@ -92,7 +97,7 @@
   {
     "path": "games/hitori-shiritori/index.html",
     "group": "games",
-    "source_sha": "bee7fd5827354af7bb0214a5e29fb8e1a41c04f9",
+    "source_sha": "c5ca3c2471a7ab80df9e258d0a65ab340af91df6",
     "classification": "entrypoint_candidate"
   },
   {
@@ -116,7 +121,7 @@
   {
     "path": "games/jintori/index.html",
     "group": "games",
-    "source_sha": "18f30fd89cef80208549c07eba66f4e406b2fee5",
+    "source_sha": "9f14a5875ca6c81593e7f0c8232618085899c11c",
     "classification": "entrypoint_candidate"
   },
   {
@@ -216,12 +221,6 @@
     "classification": "entrypoint_candidate"
   },
   {
-    "path": "games/pokemon-quiz-app/index.html",
-    "group": "games",
-    "source_sha": "9b75c4fc4bcf956144a905c0be6f5542ddae0d91",
-    "classification": "entrypoint_candidate"
-  },
-  {
     "path": "games/primitive-feast/index.html",
     "group": "games",
     "source_sha": "f1d50496ea1f210b514ac007989ef8eb6e62632f",
@@ -266,7 +265,7 @@
   {
     "path": "games/ryouri-shokudo/index.html",
     "group": "games",
-    "source_sha": "cbe6dac7926ee428bcd413b277eb9fbbf8e8e0ac",
+    "source_sha": "346a085223e4a8b5e494c96e484050403ced10d1",
     "classification": "entrypoint_candidate"
   },
   {
@@ -308,7 +307,7 @@
   {
     "path": "games/todofuken-draft/index.html",
     "group": "games",
-    "source_sha": "23d69db4052e16fec55f30447605fb02743a2d5d",
+    "source_sha": "0f4cf21bffc30ef799f39224e0a0ed48e377d36e",
     "classification": "entrypoint_candidate"
   },
   {
@@ -398,7 +397,7 @@
   {
     "path": "games/uchu-tabehoudai/index.html",
     "group": "games",
-    "source_sha": "b839985bb721f636f39c7a99d277f87d9979746d",
+    "source_sha": "922dee8f8fe50719c2a430814bcfec0a70d5c358",
     "classification": "entrypoint_candidate"
   },
   {
@@ -410,19 +409,19 @@
   {
     "path": "games/word-wolf/index.html",
     "group": "games",
-    "source_sha": "9cd058704cea122891dadf5dc3c05614cb90aa72",
+    "source_sha": "474e06decf4db4985f2938aaa8d9dd70255eaf9d",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/word-wolf/jianti/index.html",
     "group": "games",
-    "source_sha": "752f648ccb91a959b5434680a28b97e77835861f",
+    "source_sha": "943191498cf3e5022aaa2774c970bcc1f7c1df1a",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/word-wolf2/index.html",
     "group": "games",
-    "source_sha": "7c2f4be76c3c681fc4d72d8555e34b61435d1c74",
+    "source_sha": "ac87c346f57108f74b983720043972a4efd53ffc",
     "classification": "entrypoint_candidate"
   },
   {
@@ -440,13 +439,13 @@
   {
     "path": "index.html",
     "group": "portal",
-    "source_sha": "e716afcd840ae67dd907e9bee8cafbc0884cee6e",
+    "source_sha": "fef237d88e2e104e3025bf67c4d5bdc1bb84c32d",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "jintori/index.html",
     "group": "jintori",
-    "source_sha": "492ebb5b42f54380c5430eb4b6d06aaa481b3a44",
+    "source_sha": "9ba961dee851d3a18b9672ccf4a51996eeba3824",
     "classification": "entrypoint_candidate"
   },
   {
@@ -470,13 +469,13 @@
   {
     "path": "launch-roulette/atama-oshiri/index.html",
     "group": "launch-roulette",
-    "source_sha": "b938f32a65d83615491e98e9581af057a5627611",
+    "source_sha": "19b1a9413c5674acd9530addb55ef85ec3f35a7d",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "launch-roulette/yakitori/index.html",
     "group": "launch-roulette",
-    "source_sha": "52d68f4da167f5eda194ab6258817b28d5ecd10e",
+    "source_sha": "ca69cd0ad3a403f58c6ecd6e52526805595585f1",
     "classification": "entrypoint_candidate"
   },
   {
@@ -542,7 +541,7 @@
   {
     "path": "openthekey/psycho-check/index.html",
     "group": "openthekey",
-    "source_sha": "476c61c12be8f0c0882517f2d4449c8917774b58",
+    "source_sha": "15c49107f30a407458a8dd284b89a2af934ad745",
     "classification": "entrypoint_candidate"
   },
   {
@@ -560,13 +559,7 @@
   {
     "path": "openthekey/uranai/index.html",
     "group": "openthekey",
-    "source_sha": "b3048a35245168eae591e2f8051993a1784ad93f",
-    "classification": "entrypoint_candidate"
-  },
-  {
-    "path": "pokemon-quiz-app/index.html",
-    "group": "pokemon-quiz-app",
-    "source_sha": "8cb18b177c407665d44f4036dbb4aa26d20d238b",
+    "source_sha": "c8c872157751a6dd69027a6e54a89b9123b694ef",
     "classification": "entrypoint_candidate"
   },
   {
@@ -602,19 +595,19 @@
   {
     "path": "word-wolf/index.html",
     "group": "word-wolf",
-    "source_sha": "c9b44f7f1feb3bed82df7a260bba32ef971a7e85",
+    "source_sha": "000ad5924105700492d431221cc568f5c98cd5ff",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "word-wolf/jianti/index.html",
     "group": "word-wolf",
-    "source_sha": "752f648ccb91a959b5434680a28b97e77835861f",
+    "source_sha": "943191498cf3e5022aaa2774c970bcc1f7c1df1a",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "word-wolf2/index.html",
     "group": "word-wolf2",
-    "source_sha": "7fc7a523bd1dcd32af0f6234e2b05e2063bf4f07",
+    "source_sha": "e853e9f360da8ce383ad1ebb22d3600d68d5d3b7",
     "classification": "entrypoint_candidate"
   }
 ]

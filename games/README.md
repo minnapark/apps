@@ -22,7 +22,6 @@
 | [nazonazo-kids](nazonazo-kids/) | 小4なぞなぞ探偵団 |
 | [neon-cascade](neon-cascade/) | NEON CASCADE（ネオン・カスケード） |
 | [nihon-meguri-47](nihon-meguri-47/) | 日本めぐり47 ｜ 都道府県クイズ |
-| [pokemon-quiz-app](pokemon-quiz-app/) | ポケモン当てクイズ & 全国図鑑 |
 | [react-game](react-game/) | 反射神経ゲーム |
 | [rin-harbor](rin-harbor/) | リンハーバー |
 | [ryouri-shokudo](ryouri-shokudo/) | おりょうり食堂（お料理シミュレーション） |
@@ -67,7 +66,7 @@ GitHub Pages版: https://minnapark.github.io/apps/games/
 
 日本語・英語・簡体字中国語・スペイン語でサイトの案内、検索、ゲーム紹介を切り替えられます。
 
-サイトに載せるゲームは `portal/catalog.js` で管理します。所有者の指示により `kokon-tozai`、`golden-week`、`lunch-roulette`、`word-wolf`、`pokemon-quiz-app` は公開ポータルから除外し、各ゲームの元ファイルは残しています。掲載ゲームは20本です。ワードウルフは `word-wolf2` のみ掲載します。
+サイトに載せるゲームは `portal/catalog.js` で管理します。所有者の指示により `kokon-tozai`、`golden-week`、`lunch-roulette`、`word-wolf` は公開ポータルから除外し、各ゲームの元ファイルは残しています。`pokemon-quiz-app` はキャラクター画像の権利の問題があるため、2026-12-16 に公開ツリーから削除しました。掲載ゲームは20本です。ワードウルフは `word-wolf2` のみ掲載します。
 
 ```sh
 node portal/pages.cjs

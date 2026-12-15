@@ -42,13 +42,22 @@ def check(url):
                 return ("http_other",e.code)
         except Exception: return ("transport_unverified",None)
     return ("redirect_unverified",None)
+# Official opt-out pages that AdSense privacy notices link to. They cannot be confirmed with an
+# automated HEAD request (sign-in redirect / bot blocking), so they are reported for a manual
+# check instead of failing the run. Open each one in a browser when this list is reviewed.
+MANUAL_CHECK={
+    "https://myadcenter.google.com/":"Google My Ad Center (redirects to sign-in)",
+    "https://www.aboutads.info/choices/":"DAA opt-out page (rejects automated HEAD requests)",
+}
 stats=collections.Counter(); details=[]
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
     for url,(status,code) in zip(refs,pool.map(check,refs)):
+        if status!="reachable" and url in MANUAL_CHECK: status="manual_check_required"
         stats[status]+=1
         if status!="reachable":
             details.append({"id":hashlib.sha256(url.encode()).hexdigest()[:12],"host":urllib.parse.urlsplit(url).hostname,"status":status,"http":code,"references":len(refs[url])})
 print("External unique URLs:",len(refs),"references:",sum(len(v) for v in refs.values()))
 print("External HEAD results:",json.dumps(stats))
 print("External unresolved:",json.dumps(details,ensure_ascii=False))
-if any(k!="reachable" and n for k,n in stats.items()): raise SystemExit(1)
+print("Manual check list:",json.dumps([{"url":u,"why":w} for u,w in MANUAL_CHECK.items() if u in refs],ensure_ascii=False))
+if any(k not in ("reachable","manual_check_required") and n for k,n in stats.items()): raise SystemExit(1)
