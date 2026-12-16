@@ -1,0 +1,157 @@
+name: Deploy Cloudflare Pages sites
+on:
+  push:
+    paths:
+      - '_sites/**'
+      - '.github/workflows/deploy-pages-sites.yml'
+      - 'qa/pages_sites.py'
+      - 'qa/static_links.py'
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site to deploy
+        type: choice
+        required: true
+        options: [all, shindan-park, aisho-compass, ketahazure]
+      environment:
+        description: Production (main only) or Preview
+        type: choice
+        required: true
+        default: preview
+        options: [preview, production]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      has_sites: ${{ steps.plan.outputs.has_sites }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          REF_BRANCH: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          SITE: ${{ inputs.site }}
+          ENVIRONMENT: ${{ inputs.environment }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          sites = ['shindan-park', 'aisho-compass', 'ketahazure']
+          e = os.environ
+          branch = e['REF_BRANCH']
+          if e['REF_TYPE'] != 'branch':
+              raise SystemExit('Only branch deployments are allowed')
+          if e['EVENT'] == 'workflow_dispatch':
+              selected = sites if e['SITE'] == 'all' else [e['SITE']]
+              if not set(selected) <= set(sites): raise SystemExit('Unknown site')
+              production = e['ENVIRONMENT'] == 'production'
+              if production and branch != 'main': raise SystemExit('Production requires main')
+              deploy_branch = 'main' if production else (branch if branch != 'main' else 'preview-manual-' + e['RUN_ID'])
+          else:
+              before = e['BEFORE']
+              if not before or set(before) == {'0'}:
+                  before = subprocess.check_output(['git','merge-base','HEAD','origin/main'],text=True).strip()
+              changed = subprocess.check_output(['git','diff','--name-only',before,'HEAD'],text=True).splitlines()
+              selected = [s for s in sites if any(p.startswith('_sites/'+s+'/') for p in changed)]
+              production = branch == 'main'
+              deploy_branch = branch
+          if not re.fullmatch(r'[A-Za-z0-9._/-]+', deploy_branch) or deploy_branch.startswith('-'):
+              raise SystemExit('Unsupported Pages branch name')
+          matrix = {'include':[{'site':s,'project':s,'branch':deploy_branch,'production':production} for s in selected]}
+          with open(e['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps(matrix,separators=(',',':')),file=f)
+              print('has_sites='+str(bool(selected)).lower(),file=f)
+          PY
+  checks:
+    needs: plan
+    if: needs.plan.outputs.has_sites == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [privacy, static-links, browser-smoke, site-source]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: matrix.check == 'privacy'
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow mutagen
+          python3 qa/privacy_audit.py
+      - if: matrix.check == 'static-links'
+        run: python3 qa/static_links.py
+      - if: matrix.check == 'browser-smoke'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - if: matrix.check == 'browser-smoke'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/minna-qa" playwright
+          "$RUNNER_TEMP/minna-qa/node_modules/.bin/playwright" install chromium --with-deps
+          NODE_PATH="$RUNNER_TEMP/minna-qa/node_modules" node qa/browser_smoke.cjs
+      - if: matrix.check == 'site-source'
+        run: python3 qa/pages_sites.py all
+  deploy:
+    needs: [plan, checks]
+    if: needs.plan.outputs.has_sites == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    concurrency:
+      group: pages-${{ matrix.project }}-${{ matrix.branch }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: auth
+        env:
+          PAGES_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PAGES_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$PAGES_TOKEN" || -z "$PAGES_ACCOUNT" ]]; then
+            echo '::warning::Cloudflare Pages secrets missing; deploy skipped.'
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.auth.outputs.ready == 'true'
+        name: Prepare public assets only
+        env:
+          SITE: ${{ matrix.site }}
+        run: |
+          python3 qa/pages_sites.py "$SITE"
+          if [[ -d "_sites/$SITE/_source" ]]; then
+            mv "_sites/$SITE/_source" "$RUNNER_TEMP/$SITE-source"
+          fi
+      - if: steps.auth.outputs.ready == 'true'
+        name: Deploy existing project
+        id: wrangler
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.175.0'
+          command: pages deploy _sites/${{ matrix.site }} --project-name=${{ matrix.project }} --branch=${{ matrix.branch }}
+      - if: steps.auth.outputs.ready == 'true' && matrix.production
+        name: Verify production response hashes
+        env:
+          SITE: ${{ matrix.site }}
+        run: |
+          for attempt in 1 2 3; do
+            if python3 qa/pages_sites.py "$SITE" --remote; then exit 0; fi
+            sleep 20
+          done
+          exit 1

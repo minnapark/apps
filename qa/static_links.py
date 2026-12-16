@@ -1,4 +1,4 @@
-import pathlib, json, subprocess, urllib.parse, collections, zlib
+import re, pathlib, json, subprocess, urllib.parse, collections, zlib
 from html.parser import HTMLParser
 root=pathlib.Path(".").resolve()
 files=[p for p in subprocess.check_output(["git","ls-files","-z"]).decode().split("\0") if p]
@@ -14,19 +14,33 @@ for name in htmls:
     try:
         parser=Links(); parser.feed((root/name).read_text("utf-8"))
         source=source_context.get(name,name)
+        parts=pathlib.PurePosixPath(name).parts
+        site_root=root.joinpath(*parts[:2]) if len(parts)>2 and parts[0]=='_sites' else root
+        if len(parts)>4 and parts[0]=='_sites' and parts[2:4]==('_source','site'):
+            source=pathlib.PurePosixPath(*parts[:2],*parts[4:]).as_posix()
+        elif len(parts)>4 and parts[0]=='_sites' and parts[2:4]==('_source','templates'):
+            # These fragments are expanded by the site's release build into the public root.
+            source=pathlib.PurePosixPath(*parts[:2],'index.html').as_posix()
         if source!=name: templates+=1
         for url in parser.links:
             try: u=urllib.parse.urlsplit(url)
             except ValueError: continue
             if not u.path or url.startswith(("#","//")): continue
+            # Only build tokens in source templates are deferred; generated HTML is checked normally.
+            if len(parts)>4 and parts[0]=='_sites' and parts[2]=='_source' and re.fullmatch(r'@[A-Z][A-Z0-9_]*@',url): continue
             if u.scheme and u.scheme not in ("http","https"): continue
             if u.netloc:
                 if u.netloc.lower()=="minnapark.github.io" and u.path.startswith("/apps/"): target=root/urllib.parse.unquote(u.path[6:])
                 else: external+=1; continue
             else:
-                target=(root/urllib.parse.unquote(u.path.lstrip("/"))) if u.path.startswith("/") else (root/source).parent/urllib.parse.unquote(u.path)
+                target=(site_root/urllib.parse.unquote(u.path.lstrip("/"))) if u.path.startswith("/") else (root/source).parent/urllib.parse.unquote(u.path)
             checked+=1
-            if not target.exists(): missing[name]+=1
+            if not target.exists():
+                # Source fragments may point at unpublished source pages. Their generated
+                # counterparts are checked against the public tree above, independently.
+                source_page=site_root/'_source'/'site'/urllib.parse.unquote(u.path.lstrip('/'))
+                if not (len(parts)>4 and parts[0]=='_sites' and parts[2]=='_source' and u.path.startswith('/') and source_page.exists()):
+                    missing[name]+=1
     except Exception: errors+=1
 print("HTML files:",len(htmls))
 print("Internal references checked:",checked)

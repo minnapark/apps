@@ -1,0 +1,100 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 5079,
+    "sha256": "e4465050fa0df8d955c1730e5a4d030bad31a478d1f914645f8812ced238cde7",
+    "same_archive": true
+  },
+  {
+    "path": "/assets/festival.mp4",
+    "status": 200,
+    "bytes": 1912620,
+    "sha256": "277573c2914d8886be2bb467054fb5328a012cde841bb9b5418d1efa1d2bd84c",
+    "same_archive": true
+  },
+  {
+    "path": "/assets/festival.webp",
+    "status": 200,
+    "bytes": 55210,
+    "sha256": "e0c8cbd690030e32007f3f648592cb28a6a59a459ea34a81dc6e289b2e073f4d",
+    "same_archive": true
+  },
+  {
+    "path": "/assets/share.jpg",
+    "status": 200,
+    "bytes": 94991,
+    "sha256": "a2eaeb5133cde91c29ac53207b7be6fbb5866059a9ebfaaf09c1cc4609766cd5",
+    "same_archive": true
+  },
+  {
+    "path": "/assets/site.css",
+    "status": 200,
+    "bytes": 8489,
+    "sha256": "0b272082026aadef2addad07361f3e4ba4d28c4466844011f07d738fb85ad9cd",
+    "same_archive": true
+  },
+  {
+    "path": "/guide/",
+    "status": 200,
+    "bytes": 5458,
+    "sha256": "0f082b0d4c439625c7e5c4b531cbefc7dc7b01934fa547c296d7762015235bd3",
+    "same_archive": true
+  },
+  {
+    "path": "/play/",
+    "status": 200,
+    "bytes": 129388,
+    "sha256": "f612f559a40ce700ed33c21a35248f964479583821e3a0db18047acb52674b34",
+    "same_archive": true
+  },
+  {
+    "path": "/play/apple-touch-icon.png",
+    "status": 200,
+    "bytes": 4121,
+    "sha256": "9afd4584a79bca576218da255207009843f5e540e2d7a62b8d52f388c265aebb",
+    "same_archive": true
+  },
+  {
+    "path": "/play/icon.svg",
+    "status": 200,
+    "bytes": 288,
+    "sha256": "fb5e5af59043adf7dee6f64602730bc66ea05b2c58dd1ca6a97227a2e034df50",
+    "same_archive": true
+  },
+  {
+    "path": "/play/ketahazure-card-tutorial.mp4",
+    "status": 200,
+    "bytes": 1291385,
+    "sha256": "f50db4c35cf8d05dc54b1633e6f9e55d14c52ad72adb0b655224bed6928fe4e3",
+    "same_archive": true
+  },
+  {
+    "path": "/privacy/",
+    "status": 200,
+    "bytes": 2076,
+    "sha256": "20a10e7b6225e8a1c5c252dd73e971db4ffaf4fbe068435353007d80c41cba11",
+    "same_archive": true
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "bytes": 73,
+    "sha256": "2a1da6607200437e4b01bd9c87ec919a51acc2a7ab9d20652dcc4648fb3456e3",
+    "same_archive": true
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 346,
+    "sha256": "e25467eccc08cf848009371f398ba22cf7da6c0de4892f50116cd8d544b1f45d",
+    "same_archive": true
+  },
+  {
+    "path": "/404",
+    "status": 200,
+    "bytes": 484,
+    "sha256": "c3ef60f4cb59eaff60f7bed1561ccdefa630c8743f14bdd13e5da1b875b255af",
+    "same_archive": false
+  }
+]

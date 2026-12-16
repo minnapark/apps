@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7e8">
+  <meta name="description" content="今日のお昼ご飯に迷ったら、気分・お腹のすき具合・予算・時間など9つの質問でランチのおすすめと別候補を提案。無料・登録不要。">
+  <title>今日のお昼ご飯診断｜ひみつのタイプ図鑑</title>
+  <link rel="canonical" href="https://shindan-park-bgq.pages.dev/quiz/lunch/">
+  <link rel="icon" href="/assets/park.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/park.css?v=c92bf1a4">
+  <style>
+    .lunch-page { width:min(790px,100% - 34px); margin:0 auto; padding:30px 0 58px; }
+    .lunch-crumb {margin:0 0 13px;font-size:13px;font-weight:800;color:#6c5d4b;}
+    .lunch-crumb a{text-underline-offset:3px;}
+    .lunch-panel{background:#fffcf6;border:2px solid #29251f;border-radius:20px;box-shadow:5px 6px #29251f;padding:clamp(18px,4vw,34px);}
+    .lunch-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;font-weight:900;color:#9a3225;margin:0 0 8px;}
+    .lunch-panel h1{font-size:clamp(28px,5vw,44px);line-height:1.35;letter-spacing:-.04em;margin:0 0 10px;}
+    .lunch-intro{font-size:15px;line-height:1.95;color:#615548;margin:0 0 18px;}
+    .lunch-facts{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 25px;}
+    .lunch-facts span{border-radius:100px;background:#f0e8d9;border:1px solid #e2d5c2;padding:4px 11px;font-size:12px;font-weight:850;}
+    .lunch-btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:48px;border:2px solid #29251f;border-radius:10px;background:#ffce62;padding:10px 22px;font-size:15px;font-weight:900;box-shadow:3px 3px #29251f;cursor:pointer;}
+    .lunch-btn:hover{background:#ffdc87;}
+    .lunch-btn:disabled{opacity:.4;cursor:default;}
+    .lunch-btn.muted{background:#fffcf6;box-shadow:none;border-color:#ad9e89;font-size:13px;min-height:40px;}
+    .lunch-progress{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 7px;font-size:12px;font-weight:850;color:#63564a;}
+    .lunch-bar{height:10px;overflow:hidden;background:#eaddc9;border-radius:30px;margin:0 0 28px;}
+    .lunch-bar>div{width:0;height:100%;background:#c74734;border-radius:30px;transition:width .2s;}
+    .lunch-question{font-size:clamp(21px,4.4vw,29px);font-weight:950;line-height:1.5;margin:0 0 4px;}
+    .lunch-tip{color:#655849;font-size:13px;margin:0 0 21px;}
+    .lunch-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 23px;}
+    .lunch-choice{min-height:78px;border:1.5px solid #a89984;background:#fff8eb;border-radius:12px;padding:13px;font-weight:850;font-size:15px;cursor:pointer;text-align:left;line-height:1.5;}
+    .lunch-choice:hover,.lunch-choice:focus-visible{background:#e8f2d5;border-color:#29251f;}
+    .lunch-choice:active{transform:translateY(1px);}
+    .lunch-bottom{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+    .lunch-result-emoji{display:grid;place-items:center;font-size:49px;background:#f9e6b4;border:2px solid #29251f;border-radius:20px;width:90px;height:90px;margin:0 0 16px;}
+    .lunch-result-heading{font-size:14px;font-weight:950;color:#9a3225;margin:0 0 5px;}
+    .lunch-result-name{font-size:clamp(26px,6vw,38px);font-weight:950;line-height:1.3;margin:0 0 10px;}
+    .lunch-result-desc{font-size:15px;line-height:1.9;margin:0 0 18px;}
+    .lunch-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+    .lunch-meta span{background:#edf4df;border:1px solid #a6bc84;border-radius:30px;padding:5px 11px;font-weight:800;font-size:12px;}
+    .lunch-why{border-left:5px solid #c74734;padding:13px 16px;background:#fff1da;border-radius:0 11px 11px 0;margin:0 0 25px;}
+    .lunch-why strong{display:block;font-size:14px;margin:0 0 4px;}
+    .lunch-why p{margin:0;font-size:14px;line-height:1.8;}
+    .lunch-alts{margin:0 0 23px;padding:0;list-style:none;display:grid;gap:9px;}
+    .lunch-alts li{display:flex;align-items:center;gap:12px;padding:12px;background:#faf2e4;border:1px solid #e2d3b9;border-radius:12px;}
+    .lunch-alts .emoji{font-size:27px;}
+    .lunch-alts strong{display:block;font-size:15px;}
+    .lunch-alts small{display:block;font-size:12px;color:#655849;}
+    .lunch-note{background:#f2e9db;border-radius:12px;padding:12px 16px;margin-top:26px;font-size:12px;line-height:1.8;color:#605347;}
+    .lunch-note p{margin:0;}
+    .lunch-note p+p{margin-top:7px;}
+    [hidden]{display:none!important;}
+    @media(max-width:570px){.lunch-answers{grid-template-columns:1fr;gap:8px}.lunch-choice{min-height:58px;padding:10px 14px}.lunch-panel{box-shadow:3px 4px #29251f}.lunch-page{padding-top:20px;}}
+    @media(prefers-reduced-motion:reduce){.lunch-bar>div{transition:none;}}
+  </style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ひみつのタイプ図鑑">
+<meta property="og:title" content="今日のお昼ご飯診断｜ひみつのタイプ図鑑">
+<meta property="og:description" content="今日のお昼ご飯に迷ったら、気分・お腹のすき具合・予算・時間など9つの質問でランチのおすすめと別候補を提案。無料・登録不要。">
+<meta property="og:url" content="https://shindan-park-bgq.pages.dev/quiz/lunch/">
+<meta property="og:image" content="https://shindan-park-bgq.pages.dev/assets/zukan-og.png">
+<meta property="og:image:alt" content="ひみつのタイプ図鑑の診断チケット">
+<meta name="google-site-verification" content="Tgx4Ak9RAc8BGGY_ARHnnAYv0pZKdiqt7U4vdgQZ75I" />
+<meta name="google-adsense-account" content="ca-pub-3839032295690316">
+</head>
+<body class="site">
+  <a class="skip" href="#lunch-main">本文へ</a>
+  <header class="site-head">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/assets/park.svg" alt="" width="33" height="33">ひみつのタイプ図鑑</a>
+    <nav class="site-nav" aria-label="メインメニュー">
+      <a href="/#quizzes">診断一覧</a><a href="/zukan/">図鑑</a><a href="/guide/">遊び方</a><a href="/about/">運営について</a>
+    </nav>
+  </div>
+</header>
+  <main id="lunch-main" class="lunch-page">
+    <p class="lunch-crumb"><a href="/#quizzes">診断一覧</a> › 今日のお昼ご飯診断</p>
+    <section class="lunch-panel" aria-label="今日のお昼ご飯診断">
+      <div id="lunch-start">
+        <p class="lunch-kicker">🍱 迷ったときのランチ選び</p>
+        <h1>今日のお昼ご飯、<br>何にしよう？</h1>
+        <p class="lunch-intro">「お腹はすいたけど、何を食べよう…」そんな日に。いまの気分、予算、時間、食べたい味を選んでいくと、<strong>今日のおすすめランチと別候補2つ</strong>が見つかります。</p>
+        <div class="lunch-facts"><span>9問</span><span>約1分</span><span>無料・登録不要</span><span>結果は保存しません</span></div>
+        <button class="lunch-btn" id="lunch-begin" type="button">今日のランチを決める →</button>
+      </div>
+      <div id="lunch-play" hidden>
+        <div class="lunch-progress"><span id="lunch-counter">質問 1 / 9</span><span>ひらめきで選んでOK</span></div>
+        <div class="lunch-bar" role="progressbar" aria-label="診断の進捗" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="lunch-progress"><div id="lunch-progress-fill"></div></div>
+        <h2 class="lunch-question" id="lunch-question" tabindex="-1"></h2>
+        <p class="lunch-tip" id="lunch-tip"></p>
+        <div class="lunch-answers" id="lunch-answers" role="group" aria-labelledby="lunch-question"></div>
+        <div class="lunch-bottom"><button class="lunch-btn muted" type="button" id="lunch-back">← ひとつ前に戻る</button></div>
+      </div>
+      <div id="lunch-finish" aria-live="polite" hidden>
+        <p class="lunch-result-heading">今日のおすすめランチは…</p>
+        <div class="lunch-result-emoji" id="lunch-emoji" aria-hidden="true"></div>
+        <h2 class="lunch-result-name" id="lunch-result-name"></h2>
+        <p class="lunch-result-desc" id="lunch-result-desc"></p>
+        <div class="lunch-meta" id="lunch-meta"></div>
+        <div class="lunch-why"><strong>どうしてこのランチ？</strong><p id="lunch-reason"></p></div>
+        <h3>これもおすすめ</h3>
+        <ul class="lunch-alts" id="lunch-alternates"></ul>
+        <p class="zukan-result"><a id="result-entry">この料理を図鑑で読む</a></p>
+        <div class="lunch-bottom"><button class="lunch-btn" type="button" id="lunch-again">もう一度診断する</button><button class="lunch-btn muted" type="button" id="lunch-copy">結果をコピー</button></div>
+        <p id="lunch-copy-status" role="status" style="font-size:13px;margin:12px 0 0"></p>
+      </div>
+    </section>
+    <aside class="lunch-note">
+      <p><strong>※ おすすめは目安です。</strong> 料理の価格・所要時間は一般的な想定で、店舗や作り方で変わります。予算・避けたい食材を優先し、それ以外は気分との相性で提案します。</p>
+      <p>食物アレルギー、宗教上・医学上の食事制限を判定する機能ではありません。必ず各商品・店舗で原材料や調理方法を確認してください。</p>
+    </aside>
+    <section class="park-notes lunch-catalog" aria-label="ランチ図鑑"><h3>ランチ候補（全22品）</h3>
+<ul class="park-types"><li><a href="/quiz/lunch/#type-gyudon">牛丼</a></li><li><a href="/quiz/lunch/#type-oyakodon">親子丼</a></li><li><a href="/quiz/lunch/#type-karaage-teishoku">唐揚げ定食</a></li><li><a href="/quiz/lunch/#type-yakizakana-teishoku">焼き魚定食</a></li><li><a href="/quiz/lunch/#type-kaisendon">海鮮丼</a></li><li><a href="/quiz/lunch/#type-ume-onigiri-soup">梅おにぎりと野菜スープ</a></li><li><a href="/quiz/lunch/#type-zaru-soba">昆布だしのざるそば</a></li><li><a href="/quiz/lunch/#type-shio-udon">野菜たっぷり塩うどん</a></li><li><a href="/quiz/lunch/#type-curry-rice">カレーライス</a></li><li><a href="/quiz/lunch/#type-bean-curry">野菜と豆のスパイスカレー</a></li><li><a href="/quiz/lunch/#type-ramen">ラーメン</a></li><li><a href="/quiz/lunch/#type-tantanmen">担々麺</a></li><li><a href="/quiz/lunch/#type-vegetable-bibimbap">野菜ビビンバ</a></li><li><a href="/quiz/lunch/#type-chicken-pho">鶏肉のフォー</a></li><li><a href="/quiz/lunch/#type-hiyashi-chuka">冷やし中華</a></li><li><a href="/quiz/lunch/#type-tomato-basil-pasta">トマトとバジルのパスタ</a></li><li><a href="/quiz/lunch/#type-omurice">オムライス</a></li><li><a href="/quiz/lunch/#type-hamburger">ハンバーガー</a></li><li><a href="/quiz/lunch/#type-bean-sandwich">野菜と豆のサンドイッチ</a></li><li><a href="/quiz/lunch/#type-egg-sandwich-soup">卵サンドとスープ</a></li><li><a href="/quiz/lunch/#type-tomato-soup-bread">野菜のトマトスープとパン</a></li><li><a href="/quiz/lunch/#type-tofu-teriyaki-don">豆腐と野菜の照り焼き丼</a></li></ul>
+<article class="zukan-entry" id="type-gyudon" tabindex="-1"><h4><span aria-hidden="true">🍚</span> 牛丼</h4>
+<p class="entry-lead">あったかご飯に甘辛の牛肉。時間がないけどお腹を満たしたい日に。</p>
+<p class="entry-meta">目安 650円・10分・温かい</p></article>
+<article class="zukan-entry" id="type-oyakodon" tabindex="-1"><h4><span aria-hidden="true">🍳</span> 親子丼</h4>
+<p class="entry-lead">鶏肉と卵のやさしい味。ほっとするご飯ものが欲しい日に。</p>
+<p class="entry-meta">目安 850円・15分・温かい</p></article>
+<article class="zukan-entry" id="type-karaage-teishoku" tabindex="-1"><h4><span aria-hidden="true">🍗</span> 唐揚げ定食</h4>
+<p class="entry-lead">サクッとジューシー、しっかり満足。パワーチャージに。</p>
+<p class="entry-meta">目安 1,000円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-yakizakana-teishoku" tabindex="-1"><h4><span aria-hidden="true">🐟</span> 焼き魚定食</h4>
+<p class="entry-lead">魚とご飯の落ち着く組み合わせ。きちんと食べたい日に。</p>
+<p class="entry-meta">目安 1,200円・25分・温かい</p></article>
+<article class="zukan-entry" id="type-kaisendon" tabindex="-1"><h4><span aria-hidden="true">🍣</span> 海鮮丼</h4>
+<p class="entry-lead">魚介のうまみをさっぱり楽しむ、ちょっと特別な丼。</p>
+<p class="entry-meta">目安 1,400円・20分・冷たい</p></article>
+<article class="zukan-entry" id="type-ume-onigiri-soup" tabindex="-1"><h4><span aria-hidden="true">🍙</span> 梅おにぎりと野菜スープ</h4>
+<p class="entry-lead">軽めだけど落ち着く組み合わせ。スープは野菜だしで。</p>
+<p class="entry-meta">目安 550円・10分・温かい</p></article>
+<article class="zukan-entry" id="type-zaru-soba" tabindex="-1"><h4><span aria-hidden="true">🥢</span> 昆布だしのざるそば</h4>
+<p class="entry-lead">つるっと食べたい日に。動物性だしを使わない想定の一杯。</p>
+<p class="entry-meta">目安 600円・12分・冷たい</p></article>
+<article class="zukan-entry" id="type-shio-udon" tabindex="-1"><h4><span aria-hidden="true">🍜</span> 野菜たっぷり塩うどん</h4>
+<p class="entry-lead">野菜だしの温かいうどん。やさしい味でひと息。</p>
+<p class="entry-meta">目安 750円・15分・温かい</p></article>
+<article class="zukan-entry" id="type-curry-rice" tabindex="-1"><h4><span aria-hidden="true">🍛</span> カレーライス</h4>
+<p class="entry-lead">スパイスの香りで気分を切り替える定番ご飯。</p>
+<p class="entry-meta">目安 850円・15分・温かい</p></article>
+<article class="zukan-entry" id="type-bean-curry" tabindex="-1"><h4><span aria-hidden="true">🥘</span> 野菜と豆のスパイスカレー</h4>
+<p class="entry-lead">豆と野菜を主役にした、刺激のある満足ご飯。</p>
+<p class="entry-meta">目安 980円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-ramen" tabindex="-1"><h4><span aria-hidden="true">🍜</span> ラーメン</h4>
+<p class="entry-lead">熱々のスープと麺で、しっかり満足したい日に。</p>
+<p class="entry-meta">目安 950円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-tantanmen" tabindex="-1"><h4><span aria-hidden="true">🌶️</span> 担々麺</h4>
+<p class="entry-lead">ピリ辛のごま風味が食欲を刺激する、冒険気分の麺。</p>
+<p class="entry-meta">目安 1,100円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-vegetable-bibimbap" tabindex="-1"><h4><span aria-hidden="true">🥗</span> 野菜ビビンバ</h4>
+<p class="entry-lead">彩り野菜とご飯を混ぜて楽しく。卵・肉なしの想定で。</p>
+<p class="entry-meta">目安 950円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-chicken-pho" tabindex="-1"><h4><span aria-hidden="true">🍲</span> 鶏肉のフォー</h4>
+<p class="entry-lead">あたたかく、つるっと食べやすいアジアの米麺。</p>
+<p class="entry-meta">目安 1,050円・20分・温かい</p></article>
+<article class="zukan-entry" id="type-hiyashi-chuka" tabindex="-1"><h4><span aria-hidden="true">🥒</span> 冷やし中華</h4>
+<p class="entry-lead">つるっと爽やか。卵と野菜の彩りを楽しんで。</p>
+<p class="entry-meta">目安 950円・20分・冷たい</p></article>
+<article class="zukan-entry" id="type-tomato-basil-pasta" tabindex="-1"><h4><span aria-hidden="true">🍝</span> トマトとバジルのパスタ</h4>
+<p class="entry-lead">トマトの酸味とバジルの香り。チーズ抜きの想定でもおいしい。</p>
+<p class="entry-meta">目安 1,050円・25分・温かい</p></article>
+<article class="zukan-entry" id="type-omurice" tabindex="-1"><h4><span aria-hidden="true">🍳</span> オムライス</h4>
+<p class="entry-lead">ふんわり卵とケチャップご飯。やさしい気分の定番ランチ。</p>
+<p class="entry-meta">目安 1,000円・25分・温かい</p></article>
+<article class="zukan-entry" id="type-hamburger" tabindex="-1"><h4><span aria-hidden="true">🍔</span> ハンバーガー</h4>
+<p class="entry-lead">手軽にかぶりつけるごほうびランチ。</p>
+<p class="entry-meta">目安 950円・15分・温かい</p></article>
+<article class="zukan-entry" id="type-bean-sandwich" tabindex="-1"><h4><span aria-hidden="true">🥪</span> 野菜と豆のサンドイッチ</h4>
+<p class="entry-lead">ぱくっと食べられて、軽く済ませたい日にも。</p>
+<p class="entry-meta">目安 580円・10分・冷たい</p></article>
+<article class="zukan-entry" id="type-egg-sandwich-soup" tabindex="-1"><h4><span aria-hidden="true">🥪</span> 卵サンドとスープ</h4>
+<p class="entry-lead">やさしい味のサンドに温かいスープでひと息。</p>
+<p class="entry-meta">目安 800円・10分・温かい</p></article>
+<article class="zukan-entry" id="type-tomato-soup-bread" tabindex="-1"><h4><span aria-hidden="true">🥖</span> 野菜のトマトスープとパン</h4>
+<p class="entry-lead">温かい野菜のスープとパン。重すぎない洋風ランチ。</p>
+<p class="entry-meta">目安 780円・15分・温かい</p></article>
+<article class="zukan-entry" id="type-tofu-teriyaki-don" tabindex="-1"><h4><span aria-hidden="true">🥬</span> 豆腐と野菜の照り焼き丼</h4>
+<p class="entry-lead">豆腐の満足感を楽しむご飯もの。動物性だしなしの想定。</p>
+<p class="entry-meta">目安 850円・15分・温かい</p></article></section>
+  </main>
+  <footer class="park-footer">
+  <div class="wrap">
+    <p>ひみつのタイプ図鑑｜遊びのためのタイプ診断</p>
+    <nav aria-label="サイト情報"><a href="/#quizzes">診断一覧</a><a href="/zukan/">図鑑</a><a href="/guide/">遊び方</a>
+      <a href="/about/">運営について</a><a href="/about/#contact">お問い合わせ</a><a href="/privacy/">プライバシー・広告</a>
+    </nav>
+  </div>
+</footer>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const questions = [
+      {q:'いまの気分に一番近いのは？',tip:'今日は「こういうご飯がいいな」を直感で選んで。',key:'mood',options:[['power','ガッツリ食べて元気を出したい 💪'],['calm','ほっと落ち着きたい 🍵'],['light','さっぱり軽やかに 🌿'],['fun','いつもと違う味を楽しみたい ✨']]},
+      {q:'お腹のすき具合は？',tip:'食べ終わったときの満足感をイメージして。',key:'hunger',options:[[0,'軽めで十分'],[1,'ふつうに食べたい'],[2,'かなりお腹がすいた！']]},
+      {q:'ランチの予算はどのくらい？',tip:'飲み物は含めず、おおよその目安で。',key:'budget',options:[[600,'600円くらいまで'],[1000,'1,000円くらいまで'],[1500,'1,500円くらいまで'],[9999,'今日は予算を気にしない']]},
+      {q:'食べるまでに使える時間は？',tip:'お店での待ち時間は変わるので、ざっくり選んでね。',key:'minutes',options:[[10,'できれば10分以内'],[20,'20分くらい'],[40,'ゆっくり30分以上でもOK']]},
+      {q:'いま惹かれる味は？',tip:'特にこだわりがなければ「おまかせ」で。',key:'taste',options:[['japanese','和風・だし系'],['western','洋風・トマト・チーズ系'],['asian','中華・アジア系'],['any','おまかせ！']]},
+      {q:'温かいものと冷たいもの、どっち？',tip:'季節よりも、今日の体感で選ぼう。',key:'temp',options:[['hot','温かいご飯・麺がいい'],['cold','冷たい・さっぱりがいい'],['any','どっちでもいい']]},
+      {q:'ご飯・麺・パンなら？',tip:'迷う場合は「なんでもOK」を選んでね。',key:'style',options:[['rice','ご飯もの 🍚'],['noodle','麺類 🍜'],['bread','パン系 🥪'],['any','なんでもOK']]},
+      {q:'今日は避けたい食材がある？',tip:'食材への配慮です。アレルギーの完全なチェックではありません。',key:'avoid',options:[['none','特になし'],['meat','肉を避けたい'],['seafood','魚介類を避けたい'],['animal','動物性食材を避けたい']]},
+      {q:'辛いものはどう？',tip:'辛い料理は希望に合うときだけ候補にします。',key:'spicy',options:[['yes','辛いものが食べたい 🌶️'],['no','辛いものは苦手'],['any','どちらでも']]}
+    ];
+    // Flags describe the suggested recipe, not every variation sold in shops.
+    // price: approximate JPY, minutes: approximate prep/purchase time, size 0..2.
+    const meals = [{"name":"牛丼","emoji":"🍚","desc":"あったかご飯に甘辛の牛肉。時間がないけどお腹を満たしたい日に。","price":650,"minutes":10,"size":2,"taste":"japanese","temp":"hot","style":"rice","mood":["power","calm"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"gyudon","teaser":"あったかご飯に甘辛の牛肉。","entryUrl":"/quiz/lunch/#type-gyudon"},{"name":"親子丼","emoji":"🍳","desc":"鶏肉と卵のやさしい味。ほっとするご飯ものが欲しい日に。","price":850,"minutes":15,"size":1,"taste":"japanese","temp":"hot","style":"rice","mood":["calm","power"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"oyakodon","teaser":"鶏肉と卵のやさしい味。","entryUrl":"/quiz/lunch/#type-oyakodon"},{"name":"唐揚げ定食","emoji":"🍗","desc":"サクッとジューシー、しっかり満足。パワーチャージに。","price":1000,"minutes":20,"size":2,"taste":"japanese","temp":"hot","style":"rice","mood":["power"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"karaage-teishoku","teaser":"サクッとジューシー、しっかり満足。","entryUrl":"/quiz/lunch/#type-karaage-teishoku"},{"name":"焼き魚定食","emoji":"🐟","desc":"魚とご飯の落ち着く組み合わせ。きちんと食べたい日に。","price":1200,"minutes":25,"size":1,"taste":"japanese","temp":"hot","style":"rice","mood":["calm","light"],"meat":false,"seafood":true,"animal":true,"spicy":false,"id":"yakizakana-teishoku","teaser":"魚とご飯の落ち着く組み合わせ。","entryUrl":"/quiz/lunch/#type-yakizakana-teishoku"},{"name":"海鮮丼","emoji":"🍣","desc":"魚介のうまみをさっぱり楽しむ、ちょっと特別な丼。","price":1400,"minutes":20,"size":1,"taste":"japanese","temp":"cold","style":"rice","mood":["fun","light"],"meat":false,"seafood":true,"animal":true,"spicy":false,"id":"kaisendon","teaser":"魚介のうまみをさっぱり楽しめます。","entryUrl":"/quiz/lunch/#type-kaisendon"},{"name":"梅おにぎりと野菜スープ","emoji":"🍙","desc":"軽めだけど落ち着く組み合わせ。スープは野菜だしで。","price":550,"minutes":10,"size":0,"taste":"japanese","temp":"hot","style":"rice","mood":["light","calm"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"ume-onigiri-soup","teaser":"軽めだけど落ち着く組み合わせ。","entryUrl":"/quiz/lunch/#type-ume-onigiri-soup"},{"name":"昆布だしのざるそば","emoji":"🥢","desc":"つるっと食べたい日に。動物性だしを使わない想定の一杯。","price":600,"minutes":12,"size":0,"taste":"japanese","temp":"cold","style":"noodle","mood":["light","calm"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"zaru-soba","teaser":"つるっと食べたい日に。","entryUrl":"/quiz/lunch/#type-zaru-soba"},{"name":"野菜たっぷり塩うどん","emoji":"🍜","desc":"野菜だしの温かいうどん。やさしい味でひと息。","price":750,"minutes":15,"size":1,"taste":"japanese","temp":"hot","style":"noodle","mood":["calm","light"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"shio-udon","teaser":"野菜だしの温かいうどん。","entryUrl":"/quiz/lunch/#type-shio-udon"},{"name":"カレーライス","emoji":"🍛","desc":"スパイスの香りで気分を切り替える定番ご飯。","price":850,"minutes":15,"size":2,"taste":"asian","temp":"hot","style":"rice","mood":["power","fun"],"meat":true,"seafood":false,"animal":true,"spicy":true,"id":"curry-rice","teaser":"スパイスの香りで気分を変えたい日に。","entryUrl":"/quiz/lunch/#type-curry-rice"},{"name":"野菜と豆のスパイスカレー","emoji":"🥘","desc":"豆と野菜を主役にした、刺激のある満足ご飯。","price":980,"minutes":20,"size":1,"taste":"asian","temp":"hot","style":"rice","mood":["fun","power"],"meat":false,"seafood":false,"animal":false,"spicy":true,"id":"bean-curry","teaser":"豆と野菜にスパイスが香ります。","entryUrl":"/quiz/lunch/#type-bean-curry"},{"name":"ラーメン","emoji":"🍜","desc":"熱々のスープと麺で、しっかり満足したい日に。","price":950,"minutes":20,"size":2,"taste":"asian","temp":"hot","style":"noodle","mood":["power","calm"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"ramen","teaser":"熱々のスープと麺で温まりたい日に。","entryUrl":"/quiz/lunch/#type-ramen"},{"name":"担々麺","emoji":"🌶️","desc":"ピリ辛のごま風味が食欲を刺激する、冒険気分の麺。","price":1100,"minutes":20,"size":2,"taste":"asian","temp":"hot","style":"noodle","mood":["power","fun"],"meat":true,"seafood":false,"animal":true,"spicy":true,"id":"tantanmen","teaser":"ピリ辛のごま風味が食欲をそそります。","entryUrl":"/quiz/lunch/#type-tantanmen"},{"name":"野菜ビビンバ","emoji":"🥗","desc":"彩り野菜とご飯を混ぜて楽しく。卵・肉なしの想定で。","price":950,"minutes":20,"size":1,"taste":"asian","temp":"hot","style":"rice","mood":["fun","light"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"vegetable-bibimbap","teaser":"彩り野菜とご飯をよく混ぜてどうぞ。","entryUrl":"/quiz/lunch/#type-vegetable-bibimbap"},{"name":"鶏肉のフォー","emoji":"🍲","desc":"あたたかく、つるっと食べやすいアジアの米麺。","price":1050,"minutes":20,"size":1,"taste":"asian","temp":"hot","style":"noodle","mood":["light","fun"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"chicken-pho","teaser":"温かい米麺をつるっと味わえます。","entryUrl":"/quiz/lunch/#type-chicken-pho"},{"name":"冷やし中華","emoji":"🥒","desc":"つるっと爽やか。卵と野菜の彩りを楽しんで。","price":950,"minutes":20,"size":1,"taste":"asian","temp":"cold","style":"noodle","mood":["light","fun"],"meat":false,"seafood":false,"animal":true,"spicy":false,"id":"hiyashi-chuka","teaser":"つるっと爽やか。","entryUrl":"/quiz/lunch/#type-hiyashi-chuka"},{"name":"トマトとバジルのパスタ","emoji":"🍝","desc":"トマトの酸味とバジルの香り。チーズ抜きの想定でもおいしい。","price":1050,"minutes":25,"size":1,"taste":"western","temp":"hot","style":"noodle","mood":["fun","light"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"tomato-basil-pasta","teaser":"トマトの酸味とバジルの香り。","entryUrl":"/quiz/lunch/#type-tomato-basil-pasta"},{"name":"オムライス","emoji":"🍳","desc":"ふんわり卵とケチャップご飯。やさしい気分の定番ランチ。","price":1000,"minutes":25,"size":1,"taste":"western","temp":"hot","style":"rice","mood":["calm","fun"],"meat":false,"seafood":false,"animal":true,"spicy":false,"id":"omurice","teaser":"ふんわり卵とケチャップご飯。","entryUrl":"/quiz/lunch/#type-omurice"},{"name":"ハンバーガー","emoji":"🍔","desc":"手軽にかぶりつけるごほうびランチ。","price":950,"minutes":15,"size":2,"taste":"western","temp":"hot","style":"bread","mood":["power","fun"],"meat":true,"seafood":false,"animal":true,"spicy":false,"id":"hamburger","teaser":"ごほうびランチに、がぶっとかぶりつこう。","entryUrl":"/quiz/lunch/#type-hamburger"},{"name":"野菜と豆のサンドイッチ","emoji":"🥪","desc":"ぱくっと食べられて、軽く済ませたい日にも。","price":580,"minutes":10,"size":0,"taste":"western","temp":"cold","style":"bread","mood":["light","calm"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"bean-sandwich","teaser":"豆と野菜をパンにはさんで、気軽にぱくっと。","entryUrl":"/quiz/lunch/#type-bean-sandwich"},{"name":"卵サンドとスープ","emoji":"🥪","desc":"やさしい味のサンドに温かいスープでひと息。","price":800,"minutes":10,"size":1,"taste":"western","temp":"hot","style":"bread","mood":["calm","light"],"meat":false,"seafood":false,"animal":true,"spicy":false,"id":"egg-sandwich-soup","teaser":"卵サンドと温かいスープでひと息。","entryUrl":"/quiz/lunch/#type-egg-sandwich-soup"},{"name":"野菜のトマトスープとパン","emoji":"🥖","desc":"温かい野菜のスープとパン。重すぎない洋風ランチ。","price":780,"minutes":15,"size":0,"taste":"western","temp":"hot","style":"bread","mood":["calm","light"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"tomato-soup-bread","teaser":"温かい野菜のスープとパン。","entryUrl":"/quiz/lunch/#type-tomato-soup-bread"},{"name":"豆腐と野菜の照り焼き丼","emoji":"🥬","desc":"豆腐の満足感を楽しむご飯もの。動物性だしなしの想定。","price":850,"minutes":15,"size":1,"taste":"japanese","temp":"hot","style":"rice","mood":["calm","power"],"meat":false,"seafood":false,"animal":false,"spicy":false,"id":"tofu-teriyaki-don","teaser":"豆腐の満足感を楽しむご飯もの。","entryUrl":"/quiz/lunch/#type-tofu-teriyaki-don"}];
+    let index = 0;
+    let answers = {};
+    let selectedMeal = null;
+    function show(id) {['lunch-start','lunch-play','lunch-finish'].forEach(x => $(x).hidden = x !== id);}
+    function render() {
+      if (index >= questions.length) {finish(); return;}
+      show('lunch-play');
+      const q=questions[index];
+      $('lunch-counter').textContent = `質問 ${index+1} / ${questions.length}`;
+      $('lunch-progress').setAttribute('aria-valuenow', String(index));
+      $('lunch-progress-fill').style.width = `${Math.round(index/questions.length*100)}%`;
+      $('lunch-question').textContent=q.q;
+      $('lunch-tip').textContent=q.tip;
+      $('lunch-answers').replaceChildren();
+      q.options.forEach(([value,label]) => {
+        const b=document.createElement('button');
+        b.type='button';b.className='lunch-choice';b.textContent=label;
+        b.addEventListener('click',()=>{answers[q.key]=value;index++;render();});
+        $('lunch-answers').append(b);
+      });
+      $('lunch-back').textContent = index === 0 ? '← 最初の画面へ' : '← ひとつ前に戻る';
+      $('lunch-question').focus({preventScroll:true});
+    }
+    function allowed(d,a) {
+      if (a.avoid==='meat' && d.meat) return false;
+      if (a.avoid==='seafood' && d.seafood) return false;
+      if (a.avoid==='animal' && d.animal) return false;
+      if (a.spicy==='no' && d.spicy) return false;
+      return d.price<=a.budget;
+    }
+    function score(d,a) {
+      let points=0;
+      if (d.mood.includes(a.mood)) points+=7;
+      if (a.taste!=='any' && d.taste===a.taste) points+=6;
+      if (a.temp!=='any' && d.temp===a.temp) points+=4;
+      if (a.style!=='any' && d.style===a.style) points+=5;
+      if (a.spicy==='yes' && d.spicy) points+=4;
+      points+=4-Math.abs(d.size-a.hunger)*2;
+      points+=Math.max(0,3-Math.ceil(Math.max(0,d.minutes-a.minutes)/7));
+      points+=Math.min(3,Math.floor(Math.max(0,a.budget-d.price)/250));
+      return points;
+    }
+    function selectedLabel(key) { const q=questions.find(q=>q.key===key);return q.options.find(o=>o[0]===answers[key])?.[1] || ''; }
+    function finish() {
+      const ranked=meals.filter(d=>allowed(d,answers)).map(d=>({...d,points:score(d,answers)}))
+          .sort((a,b)=>b.points-a.points || a.price-b.price || a.name.localeCompare(b.name,'ja'));
+      show('lunch-finish');
+      $('lunch-progress').setAttribute('aria-valuenow',String(questions.length));
+      const best=ranked[0];
+      selectedMeal=best || null;
+      $('result-entry').parentElement.hidden = !best;
+      if (!best) {
+        $('result-entry').removeAttribute('href');
+        $('lunch-emoji').textContent='🤔'; $('lunch-result-name').textContent='条件に合う候補がありませんでした';
+        $('lunch-result-desc').textContent='食べられないものはそのままに、予算などの条件を変更してみてください。';
+        $('lunch-meta').replaceChildren();$('lunch-reason').textContent='食材の条件や予算を優先して絞り込んでいます。';$('lunch-alternates').replaceChildren();
+        $('lunch-copy').disabled=true;return;
+      }
+      $('lunch-copy').disabled=false;
+      $('result-entry').setAttribute('href',best.entryUrl);
+      $('lunch-emoji').textContent=best.emoji;
+      $('lunch-result-name').textContent=best.name;
+      $('lunch-result-desc').textContent=best.desc;
+      $('lunch-meta').replaceChildren();
+      [`目安 ${best.price.toLocaleString('ja-JP')}円`,`目安 ${best.minutes}分`,best.temp==='hot'?'温かい':'冷たい'].forEach(s=>{
+        const el=document.createElement('span');el.textContent=s;$('lunch-meta').append(el);
+      });
+      const reasons=[];
+      if(best.mood.includes(answers.mood))reasons.push(`「${selectedLabel('mood').replace(/ [^ ]*$/,'')}」という今日の気分`);
+      if(answers.taste!=='any'&&best.taste===answers.taste)reasons.push('食べたい味');
+      if(answers.style!=='any'&&best.style===answers.style)reasons.push('ご飯・麺・パンの好み');
+      if(answers.temp!=='any'&&best.temp===answers.temp)reasons.push('温かさの希望');
+      $('lunch-reason').textContent=(reasons.length?reasons.slice(0,3).join('・')+'が合っていて、':'気分との相性や満足感を総合して、')+
+          `予算${answers.budget===9999?'を気にしない条件':`約${answers.budget.toLocaleString('ja-JP')}円以内`}・避けたい食材の条件を満たす候補から選びました。`;
+      $('lunch-alternates').replaceChildren();
+      ranked.slice(1,3).forEach(d=>{
+        const li=document.createElement('li');const em=document.createElement('span');em.className='emoji';em.textContent=d.emoji;
+        const detail=document.createElement('span');const strong=document.createElement('strong');
+        const entry=document.createElement('a');entry.href=d.entryUrl;entry.textContent=d.name;strong.append(entry);
+        const small=document.createElement('small');small.textContent=`目安 ${d.price.toLocaleString('ja-JP')}円・${d.minutes}分`;
+        detail.append(strong,small);li.append(em,detail);$('lunch-alternates').append(li);
+      });
+      $('lunch-copy-status').textContent='';
+      $('lunch-result-name').focus({preventScroll:true});
+    }
+    $('lunch-begin').addEventListener('click',()=>{index=0;answers={};render();});
+    $('lunch-back').addEventListener('click',()=>{if(index===0){show('lunch-start');return;}index--;render();});
+    $('lunch-again').addEventListener('click',()=>{index=0;answers={};show('lunch-start');$('lunch-begin').focus();});
+    $('lunch-copy').addEventListener('click',async()=>{
+      if(!selectedMeal)return;
+      const msg=`今日のお昼ご飯診断の結果：${selectedMeal.name} 🍽️\n${new URL(selectedMeal.entryUrl,document.querySelector('link[rel=canonical]').href).href}`;
+      try {await navigator.clipboard.writeText(msg);$('lunch-copy-status').textContent='結果をコピーしました！';}
+      catch(_) {$('lunch-copy-status').textContent=`コピーできませんでした。おすすめは「${selectedMeal.name}」です。`;}
+    });
+  })();
+  </script>
+</body>
+</html>

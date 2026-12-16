@@ -1,0 +1,467 @@
+{
+  "kind": "meal",
+  "title": "今日のお昼ご飯診断",
+  "meals": [
+    {
+      "name": "牛丼",
+      "emoji": "🍚",
+      "desc": "あったかご飯に甘辛の牛肉。時間がないけどお腹を満たしたい日に。",
+      "price": 650,
+      "minutes": 10,
+      "size": 2,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "power",
+        "calm"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "gyudon",
+      "teaser": "あったかご飯に甘辛の牛肉。"
+    },
+    {
+      "name": "親子丼",
+      "emoji": "🍳",
+      "desc": "鶏肉と卵のやさしい味。ほっとするご飯ものが欲しい日に。",
+      "price": 850,
+      "minutes": 15,
+      "size": 1,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "calm",
+        "power"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "oyakodon",
+      "teaser": "鶏肉と卵のやさしい味。"
+    },
+    {
+      "name": "唐揚げ定食",
+      "emoji": "🍗",
+      "desc": "サクッとジューシー、しっかり満足。パワーチャージに。",
+      "price": 1000,
+      "minutes": 20,
+      "size": 2,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "power"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "karaage-teishoku",
+      "teaser": "サクッとジューシー、しっかり満足。"
+    },
+    {
+      "name": "焼き魚定食",
+      "emoji": "🐟",
+      "desc": "魚とご飯の落ち着く組み合わせ。きちんと食べたい日に。",
+      "price": 1200,
+      "minutes": 25,
+      "size": 1,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "calm",
+        "light"
+      ],
+      "meat": false,
+      "seafood": true,
+      "animal": true,
+      "spicy": false,
+      "id": "yakizakana-teishoku",
+      "teaser": "魚とご飯の落ち着く組み合わせ。"
+    },
+    {
+      "name": "海鮮丼",
+      "emoji": "🍣",
+      "desc": "魚介のうまみをさっぱり楽しむ、ちょっと特別な丼。",
+      "price": 1400,
+      "minutes": 20,
+      "size": 1,
+      "taste": "japanese",
+      "temp": "cold",
+      "style": "rice",
+      "mood": [
+        "fun",
+        "light"
+      ],
+      "meat": false,
+      "seafood": true,
+      "animal": true,
+      "spicy": false,
+      "id": "kaisendon",
+      "teaser": "魚介のうまみをさっぱり楽しめます。"
+    },
+    {
+      "name": "梅おにぎりと野菜スープ",
+      "emoji": "🍙",
+      "desc": "軽めだけど落ち着く組み合わせ。スープは野菜だしで。",
+      "price": 550,
+      "minutes": 10,
+      "size": 0,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "light",
+        "calm"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "ume-onigiri-soup",
+      "teaser": "軽めだけど落ち着く組み合わせ。"
+    },
+    {
+      "name": "昆布だしのざるそば",
+      "emoji": "🥢",
+      "desc": "つるっと食べたい日に。動物性だしを使わない想定の一杯。",
+      "price": 600,
+      "minutes": 12,
+      "size": 0,
+      "taste": "japanese",
+      "temp": "cold",
+      "style": "noodle",
+      "mood": [
+        "light",
+        "calm"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "zaru-soba",
+      "teaser": "つるっと食べたい日に。"
+    },
+    {
+      "name": "野菜たっぷり塩うどん",
+      "emoji": "🍜",
+      "desc": "野菜だしの温かいうどん。やさしい味でひと息。",
+      "price": 750,
+      "minutes": 15,
+      "size": 1,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "noodle",
+      "mood": [
+        "calm",
+        "light"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "shio-udon",
+      "teaser": "野菜だしの温かいうどん。"
+    },
+    {
+      "name": "カレーライス",
+      "emoji": "🍛",
+      "desc": "スパイスの香りで気分を切り替える定番ご飯。",
+      "price": 850,
+      "minutes": 15,
+      "size": 2,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "power",
+        "fun"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": true,
+      "id": "curry-rice",
+      "teaser": "スパイスの香りで気分を変えたい日に。"
+    },
+    {
+      "name": "野菜と豆のスパイスカレー",
+      "emoji": "🥘",
+      "desc": "豆と野菜を主役にした、刺激のある満足ご飯。",
+      "price": 980,
+      "minutes": 20,
+      "size": 1,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "fun",
+        "power"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": true,
+      "id": "bean-curry",
+      "teaser": "豆と野菜にスパイスが香ります。"
+    },
+    {
+      "name": "ラーメン",
+      "emoji": "🍜",
+      "desc": "熱々のスープと麺で、しっかり満足したい日に。",
+      "price": 950,
+      "minutes": 20,
+      "size": 2,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "noodle",
+      "mood": [
+        "power",
+        "calm"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "ramen",
+      "teaser": "熱々のスープと麺で温まりたい日に。"
+    },
+    {
+      "name": "担々麺",
+      "emoji": "🌶️",
+      "desc": "ピリ辛のごま風味が食欲を刺激する、冒険気分の麺。",
+      "price": 1100,
+      "minutes": 20,
+      "size": 2,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "noodle",
+      "mood": [
+        "power",
+        "fun"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": true,
+      "id": "tantanmen",
+      "teaser": "ピリ辛のごま風味が食欲をそそります。"
+    },
+    {
+      "name": "野菜ビビンバ",
+      "emoji": "🥗",
+      "desc": "彩り野菜とご飯を混ぜて楽しく。卵・肉なしの想定で。",
+      "price": 950,
+      "minutes": 20,
+      "size": 1,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "fun",
+        "light"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "vegetable-bibimbap",
+      "teaser": "彩り野菜とご飯をよく混ぜてどうぞ。"
+    },
+    {
+      "name": "鶏肉のフォー",
+      "emoji": "🍲",
+      "desc": "あたたかく、つるっと食べやすいアジアの米麺。",
+      "price": 1050,
+      "minutes": 20,
+      "size": 1,
+      "taste": "asian",
+      "temp": "hot",
+      "style": "noodle",
+      "mood": [
+        "light",
+        "fun"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "chicken-pho",
+      "teaser": "温かい米麺をつるっと味わえます。"
+    },
+    {
+      "name": "冷やし中華",
+      "emoji": "🥒",
+      "desc": "つるっと爽やか。卵と野菜の彩りを楽しんで。",
+      "price": 950,
+      "minutes": 20,
+      "size": 1,
+      "taste": "asian",
+      "temp": "cold",
+      "style": "noodle",
+      "mood": [
+        "light",
+        "fun"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "hiyashi-chuka",
+      "teaser": "つるっと爽やか。"
+    },
+    {
+      "name": "トマトとバジルのパスタ",
+      "emoji": "🍝",
+      "desc": "トマトの酸味とバジルの香り。チーズ抜きの想定でもおいしい。",
+      "price": 1050,
+      "minutes": 25,
+      "size": 1,
+      "taste": "western",
+      "temp": "hot",
+      "style": "noodle",
+      "mood": [
+        "fun",
+        "light"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "tomato-basil-pasta",
+      "teaser": "トマトの酸味とバジルの香り。"
+    },
+    {
+      "name": "オムライス",
+      "emoji": "🍳",
+      "desc": "ふんわり卵とケチャップご飯。やさしい気分の定番ランチ。",
+      "price": 1000,
+      "minutes": 25,
+      "size": 1,
+      "taste": "western",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "calm",
+        "fun"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "omurice",
+      "teaser": "ふんわり卵とケチャップご飯。"
+    },
+    {
+      "name": "ハンバーガー",
+      "emoji": "🍔",
+      "desc": "手軽にかぶりつけるごほうびランチ。",
+      "price": 950,
+      "minutes": 15,
+      "size": 2,
+      "taste": "western",
+      "temp": "hot",
+      "style": "bread",
+      "mood": [
+        "power",
+        "fun"
+      ],
+      "meat": true,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "hamburger",
+      "teaser": "ごほうびランチに、がぶっとかぶりつこう。"
+    },
+    {
+      "name": "野菜と豆のサンドイッチ",
+      "emoji": "🥪",
+      "desc": "ぱくっと食べられて、軽く済ませたい日にも。",
+      "price": 580,
+      "minutes": 10,
+      "size": 0,
+      "taste": "western",
+      "temp": "cold",
+      "style": "bread",
+      "mood": [
+        "light",
+        "calm"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "bean-sandwich",
+      "teaser": "豆と野菜をパンにはさんで、気軽にぱくっと。"
+    },
+    {
+      "name": "卵サンドとスープ",
+      "emoji": "🥪",
+      "desc": "やさしい味のサンドに温かいスープでひと息。",
+      "price": 800,
+      "minutes": 10,
+      "size": 1,
+      "taste": "western",
+      "temp": "hot",
+      "style": "bread",
+      "mood": [
+        "calm",
+        "light"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": true,
+      "spicy": false,
+      "id": "egg-sandwich-soup",
+      "teaser": "卵サンドと温かいスープでひと息。"
+    },
+    {
+      "name": "野菜のトマトスープとパン",
+      "emoji": "🥖",
+      "desc": "温かい野菜のスープとパン。重すぎない洋風ランチ。",
+      "price": 780,
+      "minutes": 15,
+      "size": 0,
+      "taste": "western",
+      "temp": "hot",
+      "style": "bread",
+      "mood": [
+        "calm",
+        "light"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "tomato-soup-bread",
+      "teaser": "温かい野菜のスープとパン。"
+    },
+    {
+      "name": "豆腐と野菜の照り焼き丼",
+      "emoji": "🥬",
+      "desc": "豆腐の満足感を楽しむご飯もの。動物性だしなしの想定。",
+      "price": 850,
+      "minutes": 15,
+      "size": 1,
+      "taste": "japanese",
+      "temp": "hot",
+      "style": "rice",
+      "mood": [
+        "calm",
+        "power"
+      ],
+      "meat": false,
+      "seafood": false,
+      "animal": false,
+      "spicy": false,
+      "id": "tofu-teriyaki-don",
+      "teaser": "豆腐の満足感を楽しむご飯もの。"
+    }
+  ]
+}

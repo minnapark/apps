@@ -1,0 +1,65 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "bytes": 91546,
+    "sha256": "e9bd9d8577c8ce011b58922724d40bcb0ed6d263a2575b794c0529fec8f8198d",
+    "same_archive": false
+  },
+  {
+    "path": "/404.html",
+    "status": 404,
+    "bytes": 9,
+    "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31",
+    "same_archive": false
+  },
+  {
+    "path": "/about.html",
+    "status": 200,
+    "bytes": 4991,
+    "sha256": "6dc7beeb08c74e956c969230a7ec3ac442c9064f8b62b482ab19729aafc03c4f",
+    "same_archive": false
+  },
+  {
+    "path": "/ads.txt",
+    "status": 200,
+    "bytes": 59,
+    "sha256": "85c36f1e63827c4d2caae5f85b17812a37d2165c153805ddb997aa6b5ca1bfdd",
+    "same_archive": false
+  },
+  {
+    "path": "/aisho-tanjoubi/",
+    "status": 200,
+    "bytes": 7174,
+    "sha256": "a97473b0d90b235b2c919760d4d196891b4ccd5f11c8c9f96a833cb95e2c4792",
+    "same_archive": false
+  },
+  {
+    "path": "/privacy.html",
+    "status": 200,
+    "bytes": 5831,
+    "sha256": "c37129b164b98ba6bc46baddb300100aba743f94625cb07a629af2941a103756",
+    "same_archive": false
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "bytes": 76,
+    "sha256": "51fd50c20e32fc69cef9cf8b23c2c5b934a39d11ec63f58c47a0b4cb8fce0a39",
+    "same_archive": true
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "bytes": 366,
+    "sha256": "123ed046879a64cf69383d8498ff8d12a33badb76270def8b51c3fbb9b25cc65",
+    "same_archive": true
+  },
+  {
+    "path": "/aisho-tanjoubi",
+    "status": 200,
+    "bytes": 7174,
+    "sha256": "a97473b0d90b235b2c919760d4d196891b4ccd5f11c8c9f96a833cb95e2c4792",
+    "same_archive": false
+  }
+]
