@@ -26,14 +26,16 @@ def safe(u):
     if re.search(r"(?:token|key|email|mail|password|auth|session|address|tel|lat|lon|uid|code|secret)=",p.query,re.I): return False
     try: return all(ipaddress.ip_address(x[4][0]).is_global for x in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM))
     except OSError: return False
-def check(url):
+def probe(url,method):
     u=url
     for _ in range(4):
         try:
             if not safe(u): return ("not_checked_safety",None)
-            req=urllib.request.Request(u,method="HEAD",headers={"User-Agent":"MinnaParkLinkQA/1.0"})
+            req=urllib.request.Request(u,method=method,headers={"User-Agent":"MinnaParkLinkQA/1.0"})
             try:
-                with opener.open(req,timeout=8) as res: return ("reachable" if 200<=res.status<300 else "http_other",res.status)
+                with opener.open(req,timeout=8) as res:
+                    if method=="GET": res.read(65536)
+                    return ("reachable" if 200<=res.status<300 else "http_other",res.status)
             except urllib.error.HTTPError as e:
                 if e.code in (301,302,303,307,308) and e.headers.get("Location"):
                     u=urllib.parse.urljoin(u,e.headers["Location"]); continue
@@ -42,12 +44,24 @@ def check(url):
                 return ("http_other",e.code)
         except Exception: return ("transport_unverified",None)
     return ("redirect_unverified",None)
+# Some servers answer HEAD with 404/405/429 while the same page opens normally. Browsers use GET,
+# so an HTTP error on HEAD is confirmed with one small GET (first 64 KiB). A link that also fails
+# with GET keeps the failing status, so dead links still fail the run.
+GET_CONFIRMED=set()
+def check(url):
+    head=probe(url,"HEAD")
+    if head[0] not in ("not_found","restricted_or_head_unsupported","http_other"): return head
+    get=probe(url,"GET")
+    if get[0]=="reachable":
+        GET_CONFIRMED.add((url,head[1])); return ("reachable",get[1])
+    return get if get[0]!="transport_unverified" else head
 # Official opt-out pages that AdSense privacy notices link to. They cannot be confirmed with an
 # automated HEAD request (sign-in redirect / bot blocking), so they are reported for a manual
 # check instead of failing the run. Open each one in a browser when this list is reviewed.
 MANUAL_CHECK={
     "https://myadcenter.google.com/":"Google My Ad Center (redirects to sign-in)",
     "https://www.aboutads.info/choices/":"DAA opt-out page (rejects automated HEAD requests)",
+    "https://optout.aboutads.info/":"DAA WebChoices opt-out tool (rate-limits automated requests)",
 }
 stats=collections.Counter(); details=[]
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
@@ -59,5 +73,6 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
 print("External unique URLs:",len(refs),"references:",sum(len(v) for v in refs.values()))
 print("External HEAD results:",json.dumps(stats))
 print("External unresolved:",json.dumps(details,ensure_ascii=False))
+print("Reachable with GET after HEAD error:",json.dumps([{"id":hashlib.sha256(u.encode()).hexdigest()[:12],"host":urllib.parse.urlsplit(u).hostname,"head_http":c} for u,c in sorted(GET_CONFIRMED,key=str)],ensure_ascii=False))
 print("Manual check list:",json.dumps([{"url":u,"why":w} for u,w in MANUAL_CHECK.items() if u in refs],ensure_ascii=False))
 if any(k not in ("reachable","manual_check_required") and n for k,n in stats.items()): raise SystemExit(1)
