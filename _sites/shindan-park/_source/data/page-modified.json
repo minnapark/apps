@@ -3,7 +3,7 @@
   "/guide/": "2026-12-06",
   "/about/": "2026-12-06",
   "/privacy/": "2026-12-06",
-  "/zukan/": "2026-12-06",
+  "/zukan/": "2026-12-17",
   "/quiz/inu/": "2026-12-06",
   "/quiz/kisetsu/": "2026-12-06",
   "/quiz/lunch/": "2026-12-04",
@@ -13,7 +13,7 @@
   "/quiz/rpg-job/": "2026-12-06",
   "/quiz/tenki/": "2026-12-06",
   "/quiz/color/": "2026-12-06",
-  "/quiz/family-role/": "2026-12-06",
+  "/quiz/family-role/": "2026-12-17",
   "/quiz/study-style/": "2026-12-06",
   "/quiz/todofuken/": "2026-12-06",
   "/quiz/sweets/": "2026-12-06",
@@ -35,5 +35,11 @@
   "/quiz/study-style/steady/": "2026-12-06",
   "/quiz/study-style/spark/": "2026-12-06",
   "/quiz/study-style/team/": "2026-12-06",
-  "/quiz/study-style/perfect/": "2026-12-06"
+  "/quiz/study-style/perfect/": "2026-12-06",
+  "/quiz/family-role/leader/": "2026-12-17",
+  "/quiz/family-role/mood/": "2026-12-17",
+  "/quiz/family-role/care/": "2026-12-17",
+  "/quiz/family-role/free/": "2026-12-17",
+  "/quiz/family-role/craft/": "2026-12-17",
+  "/quiz/family-role/heal/": "2026-12-17"
 }

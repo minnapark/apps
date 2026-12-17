@@ -19,7 +19,7 @@ DATA = ROOT / "data"
 TEMPLATES = ROOT / "templates"
 BRAND = "ひみつのタイプ図鑑"
 MIN_PAGE_LENGTH = 200
-PROFILE_LABELS = {"animal": "どうぶつ", "rpg-job": "RPG職業", "study-style": "勉強・仕事スタイル"}
+PROFILE_LABELS = {"animal": "どうぶつ", "rpg-job": "RPG職業", "study-style": "勉強・仕事スタイル", "family-role": "家族ポジション"}
 e = html.escape
 
 
