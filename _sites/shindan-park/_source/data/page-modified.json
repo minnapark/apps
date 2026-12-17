@@ -8,7 +8,7 @@
   "/quiz/kisetsu/": "2026-12-17",
   "/quiz/lunch/": "2026-12-04",
   "/quiz/animal/": "2026-12-06",
-  "/quiz/zense/": "2026-12-06",
+  "/quiz/zense/": "2026-12-17",
   "/quiz/onigiri/": "2026-12-17",
   "/quiz/rpg-job/": "2026-12-06",
   "/quiz/tenki/": "2026-12-17",
@@ -69,5 +69,11 @@
   "/quiz/color/yellow/": "2026-12-17",
   "/quiz/color/green/": "2026-12-17",
   "/quiz/color/purple/": "2026-12-17",
-  "/quiz/color/orange/": "2026-12-17"
+  "/quiz/color/orange/": "2026-12-17",
+  "/quiz/zense/ninja/": "2026-12-17",
+  "/quiz/zense/hime/": "2026-12-17",
+  "/quiz/zense/merchant/": "2026-12-17",
+  "/quiz/zense/pirate/": "2026-12-17",
+  "/quiz/zense/scholar/": "2026-12-17",
+  "/quiz/zense/farmer/": "2026-12-17"
 }
