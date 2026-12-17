@@ -1,4 +1,4 @@
-import collections, concurrent.futures, hashlib, ipaddress, json, pathlib, re, socket, subprocess, urllib.parse, urllib.request, urllib.error
+import collections, concurrent.futures, hashlib, ipaddress, json, pathlib, re, socket, subprocess, time, urllib.parse, urllib.request, urllib.error
 from html.parser import HTMLParser
 root=pathlib.Path(".")
 class Links(HTMLParser):
@@ -50,6 +50,10 @@ def probe(url,method):
 GET_CONFIRMED=set()
 def check(url):
     head=probe(url,"HEAD")
+    # A connection that times out or resets once is retried once after a short pause; a host that
+    # cannot be reached twice in a row still fails the run.
+    if head[0]=="transport_unverified":
+        time.sleep(2); head=probe(url,"HEAD")
     if head[0] not in ("not_found","restricted_or_head_unsupported","http_other"): return head
     get=probe(url,"GET")
     if get[0]=="reachable":
