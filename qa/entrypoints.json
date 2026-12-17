@@ -313,19 +313,19 @@
   {
     "path": "games/tools/animal/index.html",
     "group": "games",
-    "source_sha": "85111a5f0515b05162e5e67b98c55369335f1323",
+    "source_sha": "3a07626aa565d64c26001739054fe2c9c1281fde",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/color/index.html",
     "group": "games",
-    "source_sha": "24ded9e2a60b2962405b017af5a17fe55eeca434",
+    "source_sha": "755cc5ec0acd73294d91f839e87a7bcda3444407",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/family-role/index.html",
     "group": "games",
-    "source_sha": "5b3d207e4c0cb76dca4e2995690596abb8b679ab",
+    "source_sha": "02d68fee41e62d4ea3239e70ae6db4e054c780bd",
     "classification": "entrypoint_candidate"
   },
   {
@@ -337,25 +337,25 @@
   {
     "path": "games/tools/inu/index.html",
     "group": "games",
-    "source_sha": "96548b365b4f0f90aa25105a63c8458d01048898",
+    "source_sha": "6c0b9ae711b30182a1eb521512194a15e9c87341",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/kisetsu/index.html",
     "group": "games",
-    "source_sha": "740bffcc9b44dbbe55307aaa378c65f581382641",
+    "source_sha": "f9b8f2024ecfe91b2687141fcee5533d3f9e5bb9",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/onigiri/index.html",
     "group": "games",
-    "source_sha": "2c96f6d7271360a70f04e4f00d65678c8f2c66b1",
+    "source_sha": "7cc9e092c77c53479d1ab7851a56296b94088c57",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/rpg-job/index.html",
     "group": "games",
-    "source_sha": "9d50eb1f8bee9ddf5dcc6424b0b9b81309ea8019",
+    "source_sha": "112eaa9fbb31d3e1c88a5428f36c2472357e02a1",
     "classification": "entrypoint_candidate"
   },
   {
@@ -367,31 +367,31 @@
   {
     "path": "games/tools/study-style/index.html",
     "group": "games",
-    "source_sha": "c8437e4858bf0276b6c7bfa0ad04cb74507bb185",
+    "source_sha": "51f4f154b1a525892d977a915d04cf41425586b4",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/sweets/index.html",
     "group": "games",
-    "source_sha": "0339909beed7fdc309aa4494a0ef01325686d965",
+    "source_sha": "5f5ef90f92517733b9d5e31fed89bb091adeb8c1",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/tenki/index.html",
     "group": "games",
-    "source_sha": "a262c30cd12ae39ac4a58c57a74bfb5cfabda8f5",
+    "source_sha": "16cc42232230a7b6e1315a0457caf55166e3e0ec",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/todofuken/index.html",
     "group": "games",
-    "source_sha": "f377f37a19c18f9c791ded54d0f10be52ab2f064",
+    "source_sha": "842236628487ed7298e66d44daee6d5881218fa1",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "games/tools/zense/index.html",
     "group": "games",
-    "source_sha": "67e964d5907ed9a37efa31b4c5dd701536560c30",
+    "source_sha": "c3f81e11c400fb52f2338b51f3b74d2b6bb2a2e7",
     "classification": "entrypoint_candidate"
   },
   {
