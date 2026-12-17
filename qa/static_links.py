@@ -1,5 +1,10 @@
-import re, pathlib, json, subprocess, urllib.parse, collections, zlib
+import re, pathlib, json, subprocess, sys, urllib.parse, collections, zlib
 from html.parser import HTMLParser
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+from pages_sites import SITES
+# Links to the production host of a site kept in _sites/<name>/ are internal links:
+# they are checked against that site's files here, like minnapark.github.io/apps/ below.
+OWN_HOSTS={urllib.parse.urlsplit(base).netloc:name for name,base in SITES.items()}
 root=pathlib.Path(".").resolve()
 files=[p for p in subprocess.check_output(["git","ls-files","-z"]).decode().split("\0") if p]
 htmls=[p for p in files if p.lower().endswith(".html")]
@@ -31,6 +36,7 @@ for name in htmls:
             if u.scheme and u.scheme not in ("http","https"): continue
             if u.netloc:
                 if u.netloc.lower()=="minnapark.github.io" and u.path.startswith("/apps/"): target=root/urllib.parse.unquote(u.path[6:])
+                elif u.netloc.lower() in OWN_HOSTS: target=root/"_sites"/OWN_HOSTS[u.netloc.lower()]/urllib.parse.unquote(u.path.lstrip("/"))
                 else: external+=1; continue
             else:
                 target=(site_root/urllib.parse.unquote(u.path.lstrip("/"))) if u.path.startswith("/") else (root/source).parent/urllib.parse.unquote(u.path)

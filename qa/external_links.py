@@ -1,4 +1,8 @@
 import collections, concurrent.futures, hashlib, ipaddress, json, pathlib, re, socket, subprocess, time, urllib.parse, urllib.request, urllib.error
+import sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+from pages_sites import SITES
+OWN_HOSTS={urllib.parse.urlsplit(base).hostname for base in SITES.values()}
 from html.parser import HTMLParser
 root=pathlib.Path(".")
 class Links(HTMLParser):
@@ -14,6 +18,9 @@ for p in files:
     for tag,k,v in parser.urls:
         u=urllib.parse.urlsplit(v)
         if u.hostname=="minnapark.github.io" and u.path.startswith("/apps/"): continue
+        # Own Cloudflare Pages hosts are checked against _sites/ by static_links.py, and the live
+        # bodies by pages_sites.py after each deploy; fetching them here would race the deploy.
+        if u.hostname in OWN_HOSTS: continue
         refs[urllib.parse.urldefrag(v)[0]].add((p,tag,k))
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
