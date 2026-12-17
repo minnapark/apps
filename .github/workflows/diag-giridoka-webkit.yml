@@ -1,0 +1,20 @@
+name: Diagnostic giridoka WebKit (temporary)
+on:
+  push:
+    branches: [qa/diag-giridoka-webkit-20261217]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix "$RUNNER_TEMP/qa" playwright
+      - run: '"$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps webkit'
+      - run: nproc && NODE_PATH="$RUNNER_TEMP/qa/node_modules" node qa/diag/giridoka_webkit.cjs
