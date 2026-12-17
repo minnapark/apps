@@ -19,7 +19,8 @@ DATA = ROOT / "data"
 TEMPLATES = ROOT / "templates"
 BRAND = "ひみつのタイプ図鑑"
 MIN_PAGE_LENGTH = 200
-PROFILE_LABELS = {"animal": "どうぶつ", "rpg-job": "RPG職業", "study-style": "勉強・仕事スタイル", "family-role": "家族ポジション"}
+PROFILE_LABELS = {"animal": "どうぶつ", "rpg-job": "RPG職業", "study-style": "勉強・仕事スタイル", "family-role": "家族ポジション",
+                  "onigiri": "おにぎりの具", "sweets": "スイーツ"}
 e = html.escape
 
 
@@ -228,7 +229,7 @@ def zukan_index(quizzes, all_entries, plazas):
     return paper("図鑑｜全タイプ・ランチ候補｜" + BRAND, description, heading + plaza_sections(plazas, groups, 2))
 
 
-def individual_page(slug, quiz, entry, entries, origin, profiles, neighbors, quizzes):
+def individual_page(slug, quiz, entry, entries, origin, profiles, plaza, quizzes):
     items = [("/", "トップ"), (quiz_path(slug), quiz["title"]), (entry.url(slug), entry.name)]
     main = breadcrumbs(items) + f'<h1>{e(entry.emoji)} {e(entry.name)}</h1>' + entry_body(entry, slug, entries)
     if slug in PROFILE_LABELS:
@@ -257,9 +258,10 @@ def individual_page(slug, quiz, entry, entries, origin, profiles, neighbors, qui
         main += '<script type="application/ld+json">' + script_json(schema) + "</script>"
     main += f'<p class="paper-actions">{link(quiz_path(slug),quiz["title"]+"で遊ぶ")}　{link("/zukan/","図鑑に戻る")}</p>'
     if slug in PROFILE_LABELS:
-        main += '<nav aria-label="なかま・しごと広場のほかの診断"><h3>なかま・しごと広場のほかの診断</h3><ul>' + "".join(
-            f"<li>{link(quiz_path(key), quizzes[key]['title'])}</li>" for key in neighbors if key != slug
-        ) + '</ul><p>' + link("/#hiroba-nakama", "トップのなかま・しごと広場へ") + "</p></nav>"
+        name = e(plaza["name"])
+        main += f'<nav aria-label="{name}のほかの診断"><h3>{name}のほかの診断</h3><ul>' + "".join(
+            f"<li>{link(quiz_path(key), quizzes[key]['title'])}</li>" for key in plaza["quizzes"] if key != slug
+        ) + '</ul><p>' + link(f"/#hiroba-{plaza['id']}", f"トップの{plaza['name']}へ") + "</p></nav>"
     desc = f'{quiz["title"]}の「{entry.name}」。{entry.lead} {entry.description}'.strip()[:155]
     return paper(f'{entry.name}｜{quiz["title"]}｜{BRAND}', desc, main)
 
@@ -321,7 +323,7 @@ def build(release=False):
                           PLAZA_NAV=f'<nav class="filters" aria-label="広場へ移動">{nav}</nav>')
     pages["/zukan/"] = zukan_index(quizzes, entries, plazas)
     profiles = {key: read_json(DATA / (key + "-profiles.json")) for key in PROFILE_LABELS}
-    neighbors = next(plaza["quizzes"] for plaza in plazas if plaza["id"] == "nakama")
+    plaza_of = {key: plaza for plaza in plazas for key in plaza["quizzes"]}
     for slug, quiz in quizzes.items():
         group = entries[slug]
         pages[quiz_path(slug)] = render_quiz(slug, quiz, group, quizzes, game, js)
@@ -329,7 +331,7 @@ def build(release=False):
             if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
                 raise ValueError(f"Invalid entry slug {slug}/{key}")
             if slug in PROFILE_LABELS or entry.length >= MIN_PAGE_LENGTH:
-                pages[entry.url(slug)] = individual_page(slug, quiz, entry, group, origin, profiles.get(slug, {}), neighbors, quizzes)
+                pages[entry.url(slug)] = individual_page(slug, quiz, entry, group, origin, profiles.get(slug, {}), plaza_of[slug], quizzes)
     common = {"HEADER": (TEMPLATES / "header.html").read_text(encoding="utf-8").strip(),
               "FOOTER": (TEMPLATES / "footer.html").read_text(encoding="utf-8").strip(),
               "CSS": "/assets/park.css?v=" + hashlib.sha256((SITE / "assets/park.css").read_bytes()).hexdigest()[:8],
