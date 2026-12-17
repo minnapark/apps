@@ -1,8 +1,8 @@
-"""Pack the seven current public files; keep the original handler for unmapped requests."""
+"""Pack the current public files; keep the original handler for unmapped requests."""
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
-routes={'/':'index.html','/about.html':'about.html','/privacy.html':'privacy.html','/aisho-tanjoubi/':'aisho-tanjoubi/index.html','/aisho-tanjoubi':'aisho-tanjoubi/index.html','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/ads.txt':'ads.txt'}
+routes={'/':'index.html','/about.html':'about.html','/privacy.html':'privacy.html','/shikumi.html':'shikumi.html','/aisho-tanjoubi/':'aisho-tanjoubi/index.html','/aisho-tanjoubi':'aisho-tanjoubi/index.html','/robots.txt':'robots.txt','/sitemap.xml':'sitemap.xml','/ads.txt':'ads.txt'}
 types={'.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8'}
 files={route:[types[Path(name).suffix],(ROOT/name).read_text(encoding='utf-8')] for route,name in routes.items()}
 original=(ROOT/'_source/original-worker.js').read_text(encoding='utf-8').replace('export default {','const originalWorker = {',1)
