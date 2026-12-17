@@ -4,7 +4,7 @@
   "/about/": "2026-12-06",
   "/privacy/": "2026-12-06",
   "/zukan/": "2026-12-17",
-  "/quiz/inu/": "2026-12-06",
+  "/quiz/inu/": "2026-12-17",
   "/quiz/kisetsu/": "2026-12-17",
   "/quiz/lunch/": "2026-12-04",
   "/quiz/animal/": "2026-12-06",
@@ -75,5 +75,11 @@
   "/quiz/zense/merchant/": "2026-12-17",
   "/quiz/zense/pirate/": "2026-12-17",
   "/quiz/zense/scholar/": "2026-12-17",
-  "/quiz/zense/farmer/": "2026-12-17"
+  "/quiz/zense/farmer/": "2026-12-17",
+  "/quiz/inu/shiba/": "2026-12-17",
+  "/quiz/inu/golden/": "2026-12-17",
+  "/quiz/inu/poodle/": "2026-12-17",
+  "/quiz/inu/border/": "2026-12-17",
+  "/quiz/inu/chihuahua/": "2026-12-17",
+  "/quiz/inu/husky/": "2026-12-17"
 }
