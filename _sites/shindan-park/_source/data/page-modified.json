@@ -15,7 +15,7 @@
   "/quiz/color/": "2026-12-17",
   "/quiz/family-role/": "2026-12-17",
   "/quiz/study-style/": "2026-12-06",
-  "/quiz/todofuken/": "2026-12-06",
+  "/quiz/todofuken/": "2026-12-17",
   "/quiz/sweets/": "2026-12-17",
   "/quiz/psychopathy/": "2026-12-04",
   "/quiz/animal/lion/": "2026-12-06",
@@ -81,5 +81,11 @@
   "/quiz/inu/poodle/": "2026-12-17",
   "/quiz/inu/border/": "2026-12-17",
   "/quiz/inu/chihuahua/": "2026-12-17",
-  "/quiz/inu/husky/": "2026-12-17"
+  "/quiz/inu/husky/": "2026-12-17",
+  "/quiz/todofuken/hokkaido/": "2026-12-17",
+  "/quiz/todofuken/tokyo/": "2026-12-17",
+  "/quiz/todofuken/kyoto/": "2026-12-17",
+  "/quiz/todofuken/osaka/": "2026-12-17",
+  "/quiz/todofuken/okinawa/": "2026-12-17",
+  "/quiz/todofuken/nagano/": "2026-12-17"
 }

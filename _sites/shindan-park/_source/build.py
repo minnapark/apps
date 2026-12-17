@@ -21,7 +21,7 @@ BRAND = "ひみつのタイプ図鑑"
 MIN_PAGE_LENGTH = 200
 PROFILE_LABELS = {"animal": "どうぶつ", "rpg-job": "RPG職業", "study-style": "勉強・仕事スタイル", "family-role": "家族ポジション",
                   "onigiri": "おにぎりの具", "sweets": "スイーツ",
-                  "tenki": "お天気", "kisetsu": "季節", "color": "カラー", "zense": "前世", "inu": "犬種"}
+                  "tenki": "お天気", "kisetsu": "季節", "color": "カラー", "zense": "前世", "inu": "犬種", "todofuken": "都道府県"}
 e = html.escape
 
 
