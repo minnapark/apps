@@ -1,4 +1,7 @@
 window.I18N_DICT={
+"のれんの食堂":["Noren diner","蓝布帘小食堂","Comedor tradicional"],
+"青いのれんと、クレヨンの料理":["Blue curtains and colorful crayon dishes","蓝色门帘和彩色蜡笔画的料理","Cortinas azules y platos a crayón"],
+"ねこのお店":["Cat café","猫咪餐厅","El café del gato"],
 "好きな絵をえらんでね。いつでも変えられるよ。":["Choose your favorite style. You can change it anytime.","选一个喜欢的画风吧。随时都能换哦。","Elige tu estilo favorito. Puedes cambiarlo cuando quieras."],
 "絵本の絵":["Storybook","绘本风格","Libro ilustrado"],
 "ねこの料理長と、おいしそうな料理":["A cat chef and delicious dishes","猫咪大厨和美味的料理","Un gato chef y platos deliciosos"],
