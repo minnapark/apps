@@ -1,4 +1,10 @@
 window.I18N_DICT={
+"好きな絵をえらんでね。いつでも変えられるよ。":["Choose your favorite style. You can change it anytime.","选一个喜欢的画风吧。随时都能换哦。","Elige tu estilo favorito. Puedes cambiarlo cuando quieras."],
+"絵本の絵":["Storybook","绘本风格","Libro ilustrado"],
+"ねこの料理長と、おいしそうな料理":["A cat chef and delicious dishes","猫咪大厨和美味的料理","Un gato chef y platos deliciosos"],
+"前の絵":["Previous style","以前的画风","Estilo anterior"],
+"もとのお店と料理、色えんぴつの食材":["The original shop and dishes with colored-pencil ingredients","原来的餐厅和料理，彩铅画的食材","El local y los platos de antes con ingredientes a lápiz de color"],
+"絵を変えても、お金やレシピはそのままだよ。":["Changing styles keeps your money and recipes safe.","换画风不会影响你的金币和食谱。","Al cambiar el estilo conservas el dinero y las recetas."],
 "おりょうり食堂":["Little Kitchen Diner","料理小食堂","Pequeño comedor"],
 "おりょうり":["Little Kitchen","料理","Pequeño"],
 "食堂":["Diner","小食堂","comedor"],

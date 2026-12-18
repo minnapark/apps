@@ -655,8 +655,79 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* 絵本の店先。文字と棚の中身は言語・営業日・自作の料理に合わせて更新する。 */
+.painted .shop { margin: 0 -16px; position: relative; flex: none; aspect-ratio: 1;
+  background: #8b441d url("assets/picturebook/shop.webp") center / 100% 100% no-repeat;
+  box-shadow: 0 3px 0 #6d3d22, 0 7px 13px #45210736; }
+.painted .facade, .painted .facade-in, .painted .front, .painted .door { display: contents; }
+.painted .roof, .painted .stoop, .painted .door::after, .painted .case::after,
+.painted .noren::before, .painted .noren i::after { display: none; }
+.painted .sign { position: absolute; top: 10.2%; left: 6%; width: 88%; height: 16.5%; display: grid;
+  place-items: center; margin: 0; padding: 0; box-shadow: none; background: transparent; }
+.painted .logo { font-size: min(10.3vw,49px); line-height: 1; white-space: nowrap; font-weight: 900; letter-spacing: .025em;
+  color: #fff7d7; text-shadow: 0 2px 0 #722c0a,0 3px 4px #421a08; }
+:lang(en) .painted .logo, :lang(es) .painted .logo { font-size: min(7.05vw,34px); letter-spacing: 0; }
+.painted .noren { top: 34%; left: 3%; width: 44%; height: 10%; gap: 0; padding: 0; }
+.painted .noren i { background: none; box-shadow: none; padding: 0; animation: none; color: #fff3d9;
+  font-weight: 900; font-size: min(6.2vw,29px); text-shadow: 0 1px 2px #131d36; }
+.painted .case { position: absolute; left: 51.2%; top: 35.6%; width: 44.6%; height: 46.8%;
+  border: 0; background: none; border-radius: 0; }
+.painted .case-in { grid-template-rows: repeat(2,minmax(0,1fr)); row-gap: 7%; }
+.painted .sample { min-height: 0; padding: 0; border: 0; justify-content: center; }
+.painted .sample > svg { display: block; min-height: 0; width: 100%; height: calc(100% - 16px); max-width: none;
+  filter: drop-shadow(0 2px 1px #68321445); }
+.painted .price-tag { background: #fff8df; color: #622e13; font-size: clamp(11px,3.2vw,15px); margin-top: 0;
+  padding: 0 6px; box-shadow: inset 0 0 0 1px #aa5a25,0 1px 1px #69350a57; }
+.painted .sample.empty span { border-color: #96501b6b; color: #96501b; margin: 0; }
+.painted .title-body { padding-top: 6px; }
+.painted .title-body .btn:not(.sub) { background-image: linear-gradient(#f282433d,transparent); }
+.painted .face { position: relative; background: #ffefcd; }
+.guest-portrait { display: block; width: 55px; height: 55px; }
+.guest-mood { position: absolute; right: -6px; bottom: -4px; font-size: 22px; padding: 2px;
+  background: #fff8e9; border-radius: 50%; box-shadow: 0 2px 3px #50241147; }
+.guest-mood:empty { display: none; }
+.painted :is(.mini-dish,.order-dish,.serve-dish,.done-dish,.mine-dish,.board .loose-art,.ing .em .ingredient-art) {
+  filter: drop-shadow(0 3px 2px #5d360f29); }
+.painted #spread-paint { opacity: .82; }
+.painted .serve-dish { width: 236px; height: 177px; max-width: 100%; }
+.painted .mtag .mini-dish { max-width: 134px; }
+.painted .noren-bar { background-image: linear-gradient(100deg,#0001,transparent,#0001); }
+.painted .board .food .loose-art { width: 160px; }
+#sc-settings .illust-options { gap: 9px; }
+#sc-settings .illust-choice { padding: 10px 12px; }
+#sc-settings .illust-preview { min-height: 52px; margin-top: 3px; gap: 12px; font-size: 38px; }
+#sc-settings .material-sample { width: 50px; height: 52px; }
+#sc-settings .material-sample .ingredient-art { width: 48px; height: 48px; }
+.preview-dish { width: 78px; height: 58px; }
+@media (max-height: 735px) {
+  .painted #sc-title { gap: 8px; padding-bottom: 10px; }
+  .painted .title-body { gap: 10px; }
+  .painted .shop { width: min(100vw, max(308px, 100svh - 298px)); align-self: center; max-width: 480px; }
+  .painted .logo { font-size: min(10.3vw, max(31px, 10svh - 30px)); }
+  :lang(en) .painted .logo, :lang(es) .painted .logo { font-size: min(7vw, max(21px, 7svh - 21px)); }
+}
+.painted .title-body .row3 .tile { color: var(--ink); background: var(--slip); border-color: var(--wood-2);
+  box-shadow: 0 4px 0 var(--wood-dark); }
+.painted .title-body .row3 .tile:active { box-shadow: 0 1px 0 var(--wood-dark); }
+.painted .title-body #b-start .ic, .painted .title-body .tile .ic, .painted .tool-ic .ic { display: none; }
+.painted #b-start::before, .painted .title-body .tile::before, .painted .tool-ic::before {
+  content: ""; display: block; width: 46px; height: 46px; flex: none;
+  background: url("assets/picturebook/tools.webp") 0 0 / 400% 400% no-repeat;
+  filter: drop-shadow(0 2px 1px #542c1636); }
+.painted #b-start::before { width: 40px; height: 40px; background-position: 100% 0; }
+.painted .title-body #b-dev::before { background-position: 33.3333% 0; }
+.painted .title-body #b-shop::before, .painted [data-tool="pan"]::before { background-position: 66.6667% 0; }
+.painted [data-tool="knife"]::before { background-position: 0 33.3333%; }
+.painted [data-tool="sign"]::before { background-position: 33.3333% 33.3333%; }
+.painted .tool-ic::before { width: 90%; height: 90%; }
+@media (max-height: 735px) {
+  .painted .title-body .tile::before { width: 30px; height: 30px; }
+  .painted .title-body .tile { padding: 4px; min-height: 62px; gap: 2px; }
+}
+.painted .stage .steps > * { padding-inline: 5px; }
 </style>
 <script src="ingredients-reviewed.js?v=20261108"></script>
+<script src="picturebook.js"></script>
 </head>
 <body data-screen="title">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -813,9 +884,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
       <button class="icon-btn bar-btn" data-back aria-label="もどる"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
       <h2>せってい</h2>
     </div>
-    <p class="lead">ざいりょうの絵をえらんでね。選んだ設定は自動で保存されるよ。</p>
+    <p class="lead">好きな絵をえらんでね。いつでも変えられるよ。</p>
     <div class="illust-options" id="illust-options" role="group" aria-label="料理のイラスト"></div>
-    <p class="note">※ できあがった料理の絵は、どちらでも同じだよ。</p>
+    <p class="note">絵を変えても、お金やレシピはそのままだよ。</p>
     <button class="btn sub wide" id="b-settings-done"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>タイトルにもどる</span></button>
   </section>
 </div>
@@ -968,7 +1039,11 @@ const RECIPES = [
     addIngredient('ねぎ', 'のせる', 'bowl') ] }
 ];
 const RID = Object.fromEntries(RECIPES.map(r => [r.id, r]));
-// 素材イラスト：セット1（色鉛筆風）が初期設定。素材画像のないセット2は選択不可。
+// 以前の保存形式を保つ。絵文字を選んでいた人の設定は変えない。
+const pictures = window.ShokudoArt;
+let picturesAvailable = !!pictures;
+const painted = () => picturesAvailable && save.painted && save.illustration !== 'original';
+const pictureMode = () => painted() ? 'painted' : save.illustration;
 const ILLUST_MODES = ['set1', 'original'];
 const ING_BY_EMOJI = Object.fromEntries(Object.entries(ING).map(([name, emoji]) => [emoji, name]));
 const imgHTML = (src, cls) => '<img class="' + cls + ' illust-img" src="' + src + '" alt="" decoding="async" draggable="false">';
@@ -995,8 +1070,10 @@ const EXTRA_ING = {
 const hasExtra = name => Object.prototype.hasOwnProperty.call(EXTRA_ING, name);
 const extraArt = (name, cls, shadow) => '<svg class="' + cls + '" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true" focusable="false" fill="none" stroke="#705443" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">' +
   (shadow ? '<ellipse cx="80" cy="146" rx="47" ry="6" fill="#B5A18B" stroke="none" opacity=".16"/>' : '') + EXTRA_ING[name] + '</svg>';
-const ingredientMark = (name, style = save.illustration) => style === 'original' ? (hasExtra(name) ? extraArt(name, 'emoji-art') : ING[name]) :
-  (window.shokudoReviewedIngredient?.(name) || (hasExtra(name) ? extraArt(name, 'ingredient-art illust-img', true) : imgHTML('assets/kids/ingredients/' + encodeURIComponent(name) + '.png', 'ingredient-art')));
+const ingredientMark = (name, style = pictureMode()) =>
+  (style === 'painted' && picturesAvailable && pictures.material(name)) ||
+  (style === 'original' ? (hasExtra(name) ? extraArt(name, 'emoji-art') : ING[name]) :
+  (window.shokudoReviewedIngredient?.(name) || (hasExtra(name) ? extraArt(name, 'ingredient-art illust-img', true) : imgHTML('assets/kids/ingredients/' + encodeURIComponent(name) + '.png', 'ingredient-art'))));
 const foodMark = emoji => {
   const name = ING_BY_EMOJI[emoji];
   return name ? ingredientMark(name) : emoji;
@@ -1067,8 +1144,12 @@ const DISH = {
   hamburg: PLATE + HAMBURG_PATTY + '<path d="M29 43Q42 32 59 37T91 43Q90 51 72 51T45 54Q29 53 29 43Z" fill="#512919" opacity=".92"/><path d="M35 42Q49 36 61 41T83 43" fill="none" stroke="#B47A4C" stroke-width="2" stroke-linecap="round" opacity=".8"/>',
   ramen: BOWL('#E7B75A') + NOODLES
 };
-// 完成料理のSVG（素材設定では変わらない）
-const dishSVG = (id, cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 120 90" aria-hidden="true">' + DISH[id] + '</svg>';
+// 自作メニューは今までどおり、選んだ材料と工程から描く。
+const dishSVG = (id, cls, style = pictureMode()) => {
+  const layers = (style === 'painted' && picturesAvailable && pictures.dish(id)) || DISH[id];
+  return '<svg class="' + (cls || '') + '" viewBox="0 0 120 90" aria-hidden="true">' + layers + '</svg>';
+};
+const sauceBase = hamburg => painted() ? pictures.dish(hamburg ? 'hamburg' : 'omurice', true) : PLATE + (hamburg ? HAMBURG_PATTY : OMELET);
 // かける工程：たれをかける前の料理と、たれがたまる場所（under の上・over の下に広がる）
 function BOWL_NOODLES_STATIC(){return '<path d="M30 40Q35 34 40 40T50 40T60 40T70 40T80 40T90 40M34 46Q39 40 44 46T54 46T64 46T74 46T84 46" fill="none" stroke="#F8E39A" stroke-width="3" stroke-linecap="round"/>';}
 const POUR_ART = {
@@ -1084,6 +1165,10 @@ const SHAKE_ART = {
   medamayaki_shio: { under: PLATE + EGG, cx: 59, cy: 46, rx: 31, ry: 16, surf: SURF.plate }
 };
 const artOf = r => r.art || r.id;
+function seasoningArt(s, r, options) {
+  const id = artOf(r), art = s.art || options[id];
+  return painted() && !r.custom ? pictures.seasoning(id,art) : art;
+}
 // 注文のたびに、えらべるところ（opts）を1つきめる
 const withOpt = r => r.opts ? Object.assign({}, r, r.opts[rnd(r.opts.length)]) : r;
 
@@ -1463,7 +1548,7 @@ document.addEventListener('dblclick', e => e.preventDefault(), { passive: false 
 
 const KEY = 'ryouri-shokudo:v1';
 // custom：自作メニュー、customSlots：購入済みの登録枠の総数、draft：つくりかけの新メニュー
-const fresh = () => ({ day: 1, money: 0, up: { knife: 0, pan: 0, sign: 0 }, book: {}, sound: true, illustration: 'set1', served: 0, seenHow: false, custom: [], customSlots: CUSTOM_BASE, draft: null });
+const fresh = () => ({ day: 1, money: 0, up: { knife: 0, pan: 0, sign: 0 }, book: {}, sound: true, illustration: 'set1', painted: true, served: 0, seenHow: false, custom: [], customSlots: CUSTOM_BASE, draft: null });
 let save = fresh();
 function normalizeCustomSlots(value,count=0) {
   const n=Number(value);
@@ -1546,6 +1631,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function overlay(id, on) { $('#ov-' + id).classList.toggle('on', on); }
 
 function renderTitle() {
+  document.body.classList.toggle('painted', painted());
   $('#t-day').textContent = save.day + '日目';
   $('#t-money').textContent = yen(save.money);
   $('#b-sound').innerHTML = icon(save.sound ? 'sound' : 'mute');
@@ -1564,18 +1650,20 @@ function renderCase() {
 /* ---------- イラスト設定 ---------- */
 function renderSettings() {
   const options = [
-    { id: 'set1', name: 'イラストセット1', desc: '素材のかわいい色鉛筆風（初期設定）' },
+    { id: 'painted', name: '絵本の絵', desc: 'ねこの料理長と、おいしそうな料理' },
+    { id: 'set1', name: '前の絵', desc: 'もとのお店と料理、色えんぴつの食材' },
     { id: 'original', name: 'もとの絵文字', desc: '材料を元の絵文字で表示' }
   ];
-  $('#illust-options').innerHTML = options.map(o => {
-    const on = save.illustration === o.id;
+  $('#illust-options').innerHTML = options.filter(o => o.id !== 'painted' || picturesAvailable).map(o => {
+    const on = pictureMode() === o.id;
     return '<button type="button" class="illust-choice" data-illust="' + o.id + '" aria-pressed="' + on + '">' +
       '<span class="illust-choice-head"><span class="radio' + (on ? ' on' : '') + '"></span><span>' + o.name + '</span>' + (on ? '<span class="check">せんたく中</span>' : '') + '</span>' +
       '<span class="illust-choice-desc">' + o.desc + '</span>' +
-      '<span class="illust-preview">' + ['にんじん', 'たまご', 'じゃがいも'].map(x => '<span class="material-sample">' + ingredientMark(x, o.id) + '</span>').join('') + '</span></button>';
+      '<span class="illust-preview">' + dishSVG('pancake','preview-dish',o.id) + ['にんじん', 'たまご'].map(x => '<span class="material-sample">' + ingredientMark(x, o.id) + '</span>').join('') + '</span></button>';
   }).join('');
   $('#illust-options').querySelectorAll('[data-illust]').forEach(btn => btn.onclick = () => {
-    save.illustration = btn.dataset.illust;
+    save.painted = btn.dataset.illust === 'painted';
+    save.illustration = btn.dataset.illust === 'original' ? 'original' : 'set1';
     store(); renderTitle(); renderSettings(); SND.pop();
   });
 }
@@ -1611,6 +1699,15 @@ function updateHud() {
   $('#g-money').textContent = yen(save.money + S.sales + S.tips);
   $('#g-queue').innerHTML = S.orders.map((_, k) => '<i class="' + (k < S.i ? 'done' : k === S.i ? 'now' : '') + '"></i>').join('');
 }
+// 表情の変化だけを更新する。待ち時間の描画ごとに画像を作り直さない。
+function drawGuest(mood = '') {
+  const face = $('#g-face'), who = S.cust.face;
+  const key = (painted() ? 'art' : 'emoji') + who + mood;
+  if (face.dataset.expression === key) return;
+  face.dataset.expression = key;
+  if (painted()) face.innerHTML = pictures.guest(FACES.indexOf(who)) + '<span class="guest-mood">' + mood + '</span>';
+  else face.textContent = mood || who;
+}
 function nextCustomer() {
   S.i++;
   if (S.i >= S.orders.length) return endDay();
@@ -1619,7 +1716,7 @@ function nextCustomer() {
   const total = base * Math.max(.75, 1 - .025 * (save.day - 1)) * (1 + .1 * save.up.sign);
   S.cust = { r, face: FACES[rnd(FACES.length)], total, left: total };
   S.scores = []; S.step = -1; S.phase = 'order';
-  $('#g-face').textContent = S.cust.face; $('#g-face').className = 'face';
+  $('#g-face').className = 'face';
   updateHud(); drawPatience(); SND.bell();
   const says = r.opt ? ['{0}、{1}でください！', '{0}、{1}でおねがいします！', '{0}は{1}がいいな！'] : ['{0}ください！', '{0}をおねがいします！', '{0}たべたいな！'];
   const say = says[rnd(says.length)].replace('{0}', esc(r.name)).replace('{1}', r.opt || '');
@@ -1636,8 +1733,7 @@ function drawPatience() {
   b.style.width = (p * 100) + '%';
   b.style.background = p > .5 ? 'var(--good)' : p > .2 ? 'var(--tamago)' : 'var(--shu)';
   $('#g-wait').textContent = p > .5 ? 'ゆっくり' : p > .2 ? 'そわそわ' : p > 0 ? 'まだかな…' : 'おそいよ〜';
-  const f = $('#g-face');
-  if (S.phase !== 'serve') f.textContent = p > .2 ? S.cust.face : p > 0 ? '😟' : '😤';
+  if (S.phase !== 'serve') drawGuest(p > .2 ? '' : p > 0 ? '😟' : '😤');
 }
 
 /* ---------- 調理ステップ ---------- */
@@ -1710,7 +1806,8 @@ function stepSpread(s,r,p) {
     '<div class="spread-label">'+ingredientMark(s.ingredient)+'<b>'+s.ingredient+'</b></div>'+
     '<svg id="spread-board" class="spread-board" viewBox="0 0 240 190" aria-label="パンを なぞって すみまで ぬろう！" role="img">'+
     '<defs><clipPath id="spread-crumb"><rect x="40" y="36" width="160" height="126" rx="21"/></clipPath></defs>'+
-    '<ellipse cx="120" cy="178" rx="99" ry="8" fill="#79512C" opacity=".16"/>'+breadFinish(previous,s.toasted!==false)+
+    '<ellipse cx="120" cy="178" rx="99" ry="8" fill="#79512C" opacity=".16"/>'+
+    (painted() && !previous.length && s.toasted!==false ? pictures.toast() : breadFinish(previous,s.toasted!==false))+
     '<g id="spread-paint" clip-path="url(#spread-crumb)"></g><g id="spread-tool" visibility="hidden" pointer-events="none"><g transform="rotate(-35)"><rect x="-5" y="-4" width="46" height="10" rx="5" fill="#805031"/><rect x="-30" y="-7" width="36" height="15" rx="7" fill="#E1E6E8" stroke="#8A9298" stroke-width="1.4"/><path d="M-25-4H-2" stroke="'+s.color+'" stroke-width="5" stroke-linecap="round"/></g></g></svg>'+
     '<div class="ring"><div class="bar"><b id="spread-bar" style="width:0%"></b></div></div><div class="count" id="spread-count">0%</div>';
   const svg=$('#spread-board'),paint=$('#spread-paint'),tool=$('#spread-tool');
@@ -1832,6 +1929,7 @@ function friedRiceArt(rate,names) {
 }
 function loosePiece(name, rate=0) {
   const k=clamp(rate,0,1), burnt=clamp((rate-1)*2,0,1);
+  if (painted() && name==='おにく') return pictures.pieces(name,rate);
   if(name==='ごはん') return riceGrains(rate,23,10,6,0,0); 
   if(name==='めん')return '<g fill="none" stroke="'+colorBetween('#CDAA62','#FCE39B',k)+'" stroke-width="1.9" stroke-linecap="round">'+[-5,-2,1,4].map((y,i)=>'<path d="M-10 '+y+' q3 '+(-3-k*2)+' 6 0 t6 0 t6 0"/>').join('')+'</g>';
   if(name==='たまご') return '<ellipse rx="9" ry="6" fill="#FFF9E5" stroke="#E6D5AE" stroke-width=".7"/><ellipse rx="3.9" ry="3.4" fill="#F5B62E"/>';
@@ -1847,7 +1945,10 @@ function loosePiece(name, rate=0) {
   const warmed=piece.replace(/#[0-9A-Fa-f]{6}/g,c=>colorBetween(c,burnt>.3?'#624126':'#C89C52',tint));
   return '<g opacity="'+(1-.12*burnt)+'" transform="scale('+(1-.12*k)+')">'+warmed+'</g>';
 }
-function looseMark(name,rate=0) {return '<svg class="loose-art" viewBox="-14 -12 28 24" aria-hidden="true">'+loosePiece(name,rate)+'</svg>';}
+function looseMark(name,rate=0) {
+  const detail = painted() && pictures.pieces(name,rate);
+  return '<svg class="loose-art" viewBox="-14 -12 28 24" aria-hidden="true">'+(detail||loosePiece(name,rate))+'</svg>';
+}
 
 // Whole produce and cut pieces use different geometry, not scaled copies.
 const WHOLE_PRODUCE={
@@ -1879,11 +1980,13 @@ const CUT_PRODUCE={
  'ぶどう':'<ellipse rx="6" ry="5" fill="#B99AC9" stroke="#75518F" stroke-width="1.2"/><ellipse rx="2" ry="3" fill="#DBC6E3"/>'
 };
 function cutPiece(name,rate=0) {
+  const detail=painted() && pictures.pieces(name,rate);
+  if(detail) return detail;
   const art=CUT_PRODUCE[name];
   return art?art.replace(/#[0-9a-f]{6}/gi,c=>colorBetween(c,'#C89C52',clamp(rate,0,1)*.15)):loosePiece(name,rate);
 }
 function chopArt(name,ratio=0) {
-  const k=clamp(ratio,0,1),whole=WHOLE_PRODUCE[name]||'<g transform="scale(2.2)">'+loosePiece(name)+'</g>';
+  const k=clamp(ratio,0,1),whole=(painted()&&(WHOLE_PRODUCE[name]||['とうふ','おにく'].includes(name))&&pictures.produce(name,54))||WHOLE_PRODUCE[name]||'<g transform="scale(2.2)">'+loosePiece(name)+'</g>';
   const pieces=Math.ceil(k*8), left=k===1?0:1-k;
   return '<svg class="loose-art" viewBox="-42 -32 84 64" aria-hidden="true">'+
     (left>0?'<g transform="translate('+(-k*18)+' 0) scale('+(Math.sqrt(left)) +')">'+whole+'</g>':'')+
@@ -1926,6 +2029,7 @@ function heatFoodArt(s,r,index,rate) {
     const count=items.length===1?7:Math.min(15,items.length*4);
     art=Array.from({length:count},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/count),name=items[i%items.length];return '<g transform="translate('+(60+Math.cos(a)*d*40).toFixed(1)+' '+(32+Math.sin(a)*d*(s.pot?13:21)).toFixed(1)+') rotate('+((i*29)%65-32)+') scale('+(s.pot?.92:1.15)+')">'+(r.steps.slice(1,index).some(q=>q.t==='chop'&&q.tool==='knife'&&(q.uses||[]).includes(name))?cutPiece(name,rate):loosePiece(name,rate))+'</g>';}).join('');
   }
+  if (painted() && !s.pot && !r.custom) art = pictures.sear(r.id,k,burn,art);
   const oil=!s.pot&&r.steps.slice(1,index).some(q=>q.t==='add'&&q.ingredient==='あぶら');
   return '<svg class="heat-art" viewBox="0 0 120 64" aria-hidden="true">'+(oil?'<ellipse cx="60" cy="33" rx="48" ry="22" fill="#F3CE74" opacity=".25"/>':'')+art+'</svg>';
 }
@@ -1939,6 +2043,12 @@ function addPreview(s,r,index,added=false) {
     let content=names.map((x,i)=>'<g transform="translate('+(pot?110:108)+' '+(pot?36:55)+') translate('+((i%3-1)*23)+' '+(Math.floor(i/3)*7-4)+') scale(1.05)">'+loosePiece(x,0)+'</g>').join('');
     if(s.ingredient==='あぶら'&&added)content='<ellipse cx="108" cy="56" rx="63" ry="22" fill="#EAC565" opacity=".65"/><path d="M61 52Q108 36 150 52" stroke="#FFF4B4" fill="none" opacity=".7" stroke-width="3"/>';
     return body.replace('</svg>',content+'</svg>');
+  }
+  if(painted() && !r.custom) {
+    const addedNames = new Set(prev.filter(q=>q.t==='add').map(q=>q.ingredient));
+    if(added) addedNames.add(s.ingredient);
+    const art = pictures.addition(r.id,addedNames);
+    if(art) return '<svg viewBox="0 0 120 90">'+art+'</svg>';
   }
   if(r.id==='onigiri')return '<svg viewBox="0 0 120 90">'+SHAKE_ART.onigiri.under+grainsSVG(60,38,17,10,false,16,.2)+(added?'<rect x="46" y="40" width="28" height="17" rx="3" fill="#25302B"/>':'')+'</svg>';
   if(r.id==='pancake')return '<svg viewBox="0 0 120 90">'+PLATE+STACK+(added?BUTTER:'')+'</svg>';
@@ -2053,10 +2163,10 @@ function sauceLayer(paths,id,hamburg=false) {
 }
 function stepDrizzle(s,r,p) {
   let active=null,last=null,line=null,paths=[],done=false;
-  const hamburg=r.id==='hamburg', dish=hamburg?HAMBURG_PATTY:OMELET, ingredient=hamburg?'ソース':'ケチャップ';
+  const hamburg=r.id==='hamburg', ingredient=hamburg?'ソース':'ケチャップ';
   p.innerHTML='<h2>'+s.title+'</h2><p class="hint">ハートや ほし、もじも OK！ すきな もようを かこう。</p>'+
-    '<svg id="sauce-board" class="spread-board sauce-board" viewBox="8 8 104 72" role="img" aria-label="'+r.name+'に '+ingredient+'を かける">'+
-    '<defs><clipPath id="sauce-clip"><ellipse cx="60" cy="'+(hamburg?46:44)+'" rx="40" ry="22"/></clipPath></defs>'+PLATE+dish+
+    '<svg id="sauce-board" class="spread-board sauce-board" viewBox="'+(painted()?'0 0 120 90':'8 8 104 72')+'" role="img" aria-label="'+r.name+'に '+ingredient+'を かける">'+
+    '<defs><clipPath id="sauce-clip"><ellipse cx="60" cy="'+(hamburg?46:44)+'" rx="40" ry="22"/></clipPath></defs>'+sauceBase(hamburg)+
     '<g id="sauce-ink" clip-path="url(#sauce-clip)"></g><g id="sauce-tip" pointer-events="none" visibility="hidden"><g transform="rotate(28)"><path d="M-3-3L-4-10H4L3-3Z" fill="#FFF4D8" stroke="#B98862" stroke-width=".6"/><rect x="-5" y="-26" width="10" height="16" rx="2.5" fill="'+(hamburg?'#63351E':'#D34439')+'" stroke="'+(hamburg?'#422115':'#A82822')+'" stroke-width=".7"/><rect x="-4" y="-23" width="8" height="7" rx="1" fill="#FFF2D8"/></g></g></svg>'+
     '<p class="hint">かきおわったら できあがりを おしてね。</p>'+
     '<div class="sauce-actions"><button type="button" class="btn sub" id="sauce-undo" disabled>ひとつ もどす</button><button type="button" class="btn sub" id="sauce-clear" disabled>やりなおす</button></div>'+
@@ -2083,7 +2193,7 @@ function stepDrizzle(s,r,p) {
 }
  
 function stepPour(s, r, p) {
-  const lo = 58 - 2 * save.up.pan, hi = 76 + 2 * save.up.pan, art = s.art || POUR_ART[artOf(r)];
+  const lo = 58 - 2 * save.up.pan, hi = 76 + 2 * save.up.pan, art = seasoningArt(s, r, POUR_ART);
   let amt = 0, hold = false, done = false;
   // 流れのしずくが、たれのたまる場所まで届く長さ
   const streamH = Math.max(12, Math.round(212 - 150 + art.cy * 150 / 90 - 74));
@@ -2114,7 +2224,7 @@ function stepPour(s, r, p) {
 
 // 6) ふる（びんが左右にゆれる。料理の上に来たらタップ。3かい）
 function stepShake(s, r, p) {
-  const art = s.art || SHAKE_ART[artOf(r)], N = 3, pepper = s.shaker === 'しおコショウ';
+  const art = seasoningArt(s, r, SHAKE_ART), N = 3, pepper = s.shaker === 'しおコショウ';
   p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">びんが みどりのところに きたら タップ！</p>' +
     '<div class="shake-scene" id="shk"><div class="shake-rail"><i class="zone" id="zone"></i></div>' +
     '<span class="shaker" id="shaker"><span>' + ingredientMark(s.shaker) + '</span></span>' +
@@ -2195,9 +2305,10 @@ function serve() {
   const say = late ? 'ちょっと待ったよ〜。' : r.opt && stars === 3 ? 'やっぱり' + r.opt + 'だね！' : r.custom
     ? (stars === 3 ? 'はじめて食べる味！すっごくおいしい！' : stars === 2 ? 'あたらしい味だね！ごちそうさま。' : 'うーん、ふしぎな味…')
     : stars === 3 ? 'すっごくおいしい！また来るね！' : stars === 2 ? 'おいしかった！ごちそうさま。' : 'うーん、まあまあかな…';
-  const f = $('#g-face'); f.textContent = late ? '😤' : stars === 3 ? '😍' : stars === 2 ? '😋' : '😐'; f.className = 'face' + (stars >= 2 && !late ? ' happy' : '');
+  drawGuest(late ? '😤' : stars === 3 ? '😍' : stars === 2 ? '😋' : '😐');
+  $('#g-face').className = 'face' + (stars >= 2 && !late ? ' happy' : '');
   $('#g-stage').innerHTML =
-    '<div class="panel serve">' + (['omurice','hamburg'].includes(r.id)&&c.saucePaths?'<svg class="serve-dish" viewBox="0 0 120 90" aria-hidden="true">'+PLATE+(r.id==='hamburg'?HAMBURG_PATTY:OMELET)+sauceLayer(c.saucePaths,'served-sauce-clip',r.id==='hamburg')+'</svg>':dishSVG(artOf(r), 'serve-dish')) +
+    '<div class="panel serve">' + (['omurice','hamburg'].includes(r.id)&&c.saucePaths?'<svg class="serve-dish" viewBox="0 0 120 90" aria-hidden="true">'+sauceBase(r.id==='hamburg')+sauceLayer(c.saucePaths,'served-sauce-clip',r.id==='hamburg')+'</svg>':dishSVG(artOf(r), 'serve-dish')) +
     '<div class="stars" id="stars" role="img" aria-label="★' + stars + '">' + [0, 1, 2].map(() => icon('star')).join('') + '</div>' +
     '<div class="bubble">「' + say + '」</div>' +
     '<div class="receipt"><div><span' + (r.custom ? ' translate="no"' : '') + '>' + esc(r.name) + '</span><span>' + yen(base) + '</span></div><div><span>チップ</span><span>' + yen(tip) + '</span></div>' +
@@ -2239,7 +2350,7 @@ function renderShop() {
   $('#s-money').textContent = yen(save.money);
   $('#s-list').innerHTML = TOOLS.map(t => {
     const lv = save.up[t.id], cost = t.costs[lv];
-    return '<div class="tool"><span class="tool-ic">' + icon(t.icon) + '</span><div class="txt"><b>' + t.name + '</b><small>' + t.desc + '</small>' +
+    return '<div class="tool"><span class="tool-ic" data-tool="' + t.id + '">' + icon(t.icon) + '</span><div class="txt"><b>' + t.name + '</b><small>' + t.desc + '</small>' +
       '<div class="lv">' + t.costs.map((_, i) => '<i class="' + (i < lv ? 'on' : '') + '"></i>').join('') + '</div></div>' +
       (cost == null ? '<span class="max">さいこう！</span>' : '<button class="btn alt buy" data-buy="' + t.id + '"' + (save.money < cost ? ' disabled' : '') + '>' + yen(cost) + '</button>') + '</div>';
   }).join('')+'<div class="tool"><span class="tool-ic">'+icon('book')+'</span><div class="txt"><b>メニューの わく</b><small>新メニューを 1つ ふやせるよ</small><small>'+save.custom.length+' / '+customLimit()+'</small></div><button type="button" class="btn alt buy" id="s-expand"'+(save.money<CUSTOM_SLOT_COST?' disabled':'')+'>'+yen(CUSTOM_SLOT_COST)+'</button></div>';
@@ -2509,7 +2620,7 @@ $('#b-settings').onclick = () => { backTo = 'title'; renderSettings(); show('set
 $('#b-settings-done').onclick = () => { renderTitle(); show('title'); };
 $('#b-sound').onclick = () => { save.sound = !save.sound; if (!save.sound) sizzleOff(); store(); renderTitle(); if (save.sound) SND.pop(); };
 $('#b-reset').onclick = () => overlay('confirm', true);
-$('#b-reset-yes').onclick = () => { const snd = save.sound, illustration = save.illustration; save = fresh(); save.sound = snd; save.illustration = illustration; save.seenHow = true; store(); syncCustom(); D = null; devDone = null; overlay('confirm', false); renderTitle(); toast('データを消しました'); };
+$('#b-reset-yes').onclick = () => { const { sound, illustration, painted } = save; save = { ...fresh(), sound, illustration, painted }; save.seenHow = true; store(); syncCustom(); D = null; devDone = null; overlay('confirm', false); renderTitle(); toast('データを消しました'); };
 $('#b-pause').onclick = () => pause(true);
 $('#b-resume').onclick = () => pause(false);
 $('#b-quit').onclick = () => { pause(false); S = null; sizzleOff(); renderTitle(); show('title'); };
@@ -2523,6 +2634,20 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => {
 });
 
 load(); renderTitle(); requestAnimationFrame(loop);
+// 通信失敗やWebP非対応時は、記録を書き換えずに従来の絵で遊べるようにする。
+if (picturesAvailable) {
+  ['shop','menu','pantry','prep','guests','tools'].forEach(name => {
+    const img = new Image();
+    img.onerror = () => {
+      if (!picturesAvailable) return;
+      picturesAvailable = false;
+      renderTitle();
+      if (screenNow === 'settings') renderSettings();
+      if (screenNow === 'book') renderBook();
+    };
+    img.src = 'assets/picturebook/' + name + '.webp';
+  });
+}
 try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 // テスト用（ブラウザーの開発ツールから参照できる）
 window.__ryouri = { get S() { return S; }, get save() { return save; }, RECIPES, finishStep: v => finishStep(v), allRecipes, composeDish, autoName, buildSteps, spreadCells, coverSpread, heatFoodArt, looseMark, addPreview, chopArt, cutPiece, saucePoint, ketchupArt, friedRiceArt, customLimit, purchaseCustomSlot, normalizeCustomSlots };

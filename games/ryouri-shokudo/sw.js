@@ -1,9 +1,19 @@
-// おりょうり食堂：完成料理はSVGのまま、素材イラストをオフライン保存
-const CACHE = "ryouri-shokudo-v15";
+// おりょうり食堂：絵本と従来のイラストをオフライン保存
+const CACHE = "ryouri-shokudo-v16";
 const ASSETS = [
   "./",
   "index.html",
   "ingredients-reviewed.js",
+  "ingredients-reviewed.js?v=20261108",
+  "../i18n/dict/ryouri-shokudo.js",
+  "../i18n/i18n.js",
+  "picturebook.js",
+  "assets/picturebook/shop.webp",
+  "assets/picturebook/menu.webp",
+  "assets/picturebook/pantry.webp",
+  "assets/picturebook/prep.webp",
+  "assets/picturebook/guests.webp",
+  "assets/picturebook/tools.webp",
   "manifest.webmanifest",
   "icon.svg",
   "icon-192.png",
@@ -47,7 +57,7 @@ self.addEventListener("install",e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
 self.addEventListener("activate",e=>{
-  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("ryouri-shokudo-v") && k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 self.addEventListener("fetch",e=>{
   const req=e.request;
@@ -57,7 +67,7 @@ self.addEventListener("fetch",e=>{
     e.respondWith(fetch(req).then(res=>{
       if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
       return res;
-    }).catch(()=>caches.match(req).then(r=>r||caches.match("index.html"))));
+    }).catch(()=>caches.open(CACHE).then(async c=>(await c.match(req))||(req.mode==="navigate" && await c.match("index.html"))||Response.error())));
   }else{
     e.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(res=>{
       if(res.ok||res.type==="opaque"){const copy=res.clone();caches.open(CACHE).then(c=>c.put(req,copy));}
