@@ -8,19 +8,19 @@
   {
     "path": "Diagnosis/apps/childasd/index.html",
     "group": "Diagnosis",
-    "source_sha": "8eded8993bd93beac91144383d7d33fdb3d65e7d",
+    "source_sha": "196b15f8f050d9aa644e3e81dd5c56add029c509",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "Diagnosis/apps/hattatsu-check-kids/index.html",
     "group": "Diagnosis",
-    "source_sha": "0f7bc1e98657bbaa4fc0519bea841d3923a80b07",
+    "source_sha": "196b15f8f050d9aa644e3e81dd5c56add029c509",
     "classification": "entrypoint_candidate"
   },
   {
     "path": "Diagnosis/apps/hattatsu-check/index.html",
     "group": "Diagnosis",
-    "source_sha": "c94ed2dde22f3ba672e32e38a26da3209049b08b",
+    "source_sha": "dfbc42fbeffc7cfa9a0bf30f9dcad10c7cdd5cd9",
     "classification": "entrypoint_candidate"
   },
   {
@@ -32,7 +32,7 @@
   {
     "path": "Diagnosis/index.html",
     "group": "Diagnosis",
-    "source_sha": "e810bf89d4a6a2dfd1bca58bd13502cc1b17230a",
+    "source_sha": "16d364eee40561f1bf961c10e38758fb0ce6b0d2",
     "classification": "entrypoint_candidate"
   },
   {
