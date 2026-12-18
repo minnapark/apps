@@ -1,4 +1,6 @@
 window.I18N_DICT={
+"びんを タップ！ うごかしても いいよ":["Tap the bottle! Slide it left or right.","点一下油瓶，也可以左右移动哦！","¡Toca la botella! Puedes deslizarla a los lados."],
+"あぶらを ひく":["Oil the pan","倒油","Añadir aceite"],
 "のれんの食堂":["Noren diner","蓝布帘小食堂","Comedor tradicional"],
 "青いのれんと、クレヨンの料理":["Blue curtains and colorful crayon dishes","蓝色门帘和彩色蜡笔画的料理","Cortinas azules y platos a crayón"],
 "ねこのお店":["Cat café","猫咪餐厅","El café del gato"],

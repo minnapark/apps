@@ -831,6 +831,31 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .painted #panel .vessel.pan {width:242px}
   #panel :is(#pb,#hb) {min-height:50px}
 }
+.skillet {position:relative;width:min(100%,348px,clamp(215px,calc(103svh - 378px),348px));flex:none;border:3px solid #623729;border-radius:20px;overflow:hidden;box-shadow:0 4px #9b5830}
+.skillet .cooktop {display:block;width:100%;height:auto}
+.skillet .smoke {left:42%;bottom:61%}
+.skillet .jets,.skillet .ember,.skillet .fizz {opacity:0}
+.skillet.on .jets,.skillet.on .fizz {opacity:1}
+.skillet.on .ember {opacity:.8}
+.skillet .dial {transform-origin:303px 236px;transition:transform .22s}
+.skillet.on .dial {transform:rotate(105deg)}
+.skillet.on .little-fire {animation:gas-flame .21s ease-in-out infinite alternate}
+.skillet.on .oil-pop {transform-origin:center;transform-box:fill-box;animation:pop-oil .75s infinite}
+@keyframes gas-flame {from{transform:scale(.91,.76)}to{transform:scale(1,1.16)}}
+#panel:has(.skillet) .flash {align-items:flex-start; padding-top:12px}
+#panel:has(#jug) .cooktop {touch-action:none;cursor:pointer;-webkit-touch-callout:none}
+#panel:has(.skillet) .meter-track {border-color:#603e2d}
+.skillet.ready ~ #hb {background:#24794c;box-shadow:0 4px #10432e}
+.skillet.late ~ #hb {background:#b03722;box-shadow:0 4px #722315}
+.skillet.ready + .meter .mid {text-decoration:underline;text-underline-offset:2px}
+@media(max-height:700px){
+  #panel:has(.skillet){gap:7px;padding:8px 9px 12px}
+  #panel:has(.skillet) .hint{font-size:14px;line-height:1.25}
+  #panel:has(.skillet) h2{font-size:21px}
+  #panel:has(.skillet) .btn{min-height:48px}
+}
+@media(max-height:600px){.skillet{width:min(100%,218px)}}
+@media(prefers-reduced-motion:reduce){.skillet.on .little-fire,.skillet.on .oil-pop {animation:none}}
 </style>
 <script src="ingredients-reviewed.js?v=20261108"></script>
 <script src="picturebook.js"></script>
@@ -1956,7 +1981,137 @@ function stepSpread(s,r,p) {
   const stop=e=>{if(active!==e.pointerId)return;active=null;last=null;stroke=null;tool.setAttribute('visibility','hidden');};
   ['pointerup','pointercancel','lostpointercapture'].forEach(x=>svg.addEventListener(x,stop));
 }
+// 油をひく工程と焼く工程で、同じコンロとフライパンを使う。
+function skilletScene(food, oil, tool='') {
+  const fire=Array.from({length:9},(_,i)=>{
+    const t=(i-4)/4;
+    return '<g transform="translate('+(145+t*84)+' '+(246-25*t*t)+')"><g class="little-fire" style="animation-delay:-'+(i*.17)+'s"><path d="M0 0Q-13 -3 -1 -22Q14 -2 0 0" fill="#73ddff" stroke="#29539b" stroke-width="1.6"/><path d="M0 -3Q-7 -5 0 -15Q8 -5 0 -3" fill="#ffdd6c"/></g></g>';
+  }).join('');
+  const spit=Array.from({length:18},(_,i)=>{
+    const a=i*2.4;
+    return '<g transform="translate('+(145+Math.cos(a)*(89+i%3*5))+' '+(142+Math.sin(a)*(50+i%4*3))+')"><circle class="oil-pop" style="animation-delay:-'+(i*.31)+'s" r="'+(1.6+i%3)+'" stroke="#ffedad" stroke-width="1.4" fill="#fff5be42"/></g>';
+  }).join('');
+  return `<div class="skillet" id="stove"><svg viewBox="0 0 348 272" class="cooktop" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="tile-wall" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#fff1d3"/><path d="M0 42V0H42" fill="none" stroke="#e6c59e" stroke-width="3"/><path d="M4 34V5H36" fill="none" stroke="#fffbee" stroke-width="3"/></pattern>
+      <radialGradient id="pan-base"><stop stop-color="#515b70"/><stop offset=".87" stop-color="#384255"/><stop offset="1" stop-color="#272b3e"/></radialGradient>
+    </defs>
+    <rect width="348" height="272" fill="url(#tile-wall)"/>
+    <g stroke="#613522" stroke-width="3">
+      <path d="M-3 159H352V275H-3Z" fill="#f9ad6b"/><path d="M-3 204H352V276H-3Z" fill="#d95232"/>
+      <path d="M0 211H348" stroke="#ff9260" stroke-width="6"/>
+      <circle cx="303" cy="239" r="20" fill="#973d28"/><circle cx="303" cy="236" r="18" fill="#ffedbd"/>
+      <path class="dial" d="M303 236V223" stroke-width="5"/>
+      <ellipse cx="145" cy="210" rx="110" ry="47" fill="#394053"/><ellipse cx="145" cy="207" rx="98" ry="39" fill="#1d2231"/>
+    </g>
+    <ellipse class="ember" cx="145" cy="209" rx="96" ry="34" fill="#ff992e"/>
+    <g id="pan">
+      <g stroke="#322535" stroke-width="4">
+        <path d="M239 97L278 68L296 86L259 121Z" fill="#a5b1b9"/>
+        <path d="M264 75L314 31C331 18 349 41 335 55L284 98Q264 98 264 75Z" fill="#d96134"/>
+        <path d="M274 76L310 45" stroke="#ffb86b" stroke-width="5"/><circle cx="324" cy="44" r="5" fill="#ffebbe"/>
+        <path d="M15 137C15 263 275 263 275 137Z" fill="#34374c"/>
+        <ellipse cx="145" cy="138" rx="130" ry="85" fill="#acb6ca"/>
+        <ellipse cx="145" cy="139" rx="122" ry="77" fill="url(#pan-base)"/>
+      </g>
+      <path d="M31 101Q61 58 140 57M151 57L172 59M207 208L223 202" stroke="#fff7de" fill="none" stroke-width="3.6"/>
+      <path d="M39 127Q55 83 118 78M237 173L245 163" stroke="#818da2" fill="none" stroke-width="4"/>
+      <g id="slick" opacity="${oil?1:0}">
+        <path d="M46 142C40 113 101 88 142 92S241 95 243 138C248 166 203 195 155 192S54 191 46 142Z" fill="#ffc439" fill-opacity=".34" stroke="#ffc657" stroke-width="2.2"/>
+        <path d="M57 135Q64 113 104 105M191 182Q213 175 221 167" stroke="#fff2a5" stroke-width="3" fill="none"/>
+        <ellipse cx="78" cy="174" rx="6" ry="3" fill="#ffe187"/><circle cx="92" cy="180" r="2" fill="#fff8ca"/>
+      </g>
+      <g transform="translate(147 140) scale(1.89) translate(-60 -32)"><g id="hf">${food}</g></g>
+      <g class="fizz">${spit}</g>
+    </g>
+    <g class="jets">${fire}</g>${tool}
+  </svg><div id="smoke" class="smoke"></div></div>`;
+}
+
+// びんの口を支点に傾ける。タップで一周、指を動かすと注ぐ位置を変えられる。
+function stepOil(s,p) {
+  const tool=`<g id="trail" fill="none" stroke="#ffbd28" stroke-opacity=".78"><path stroke-width="14"/><path stroke="#ffdf56" stroke-width="10"/><path stroke="#fff4a9" stroke-width="3" transform="translate(0 -3)"/></g>
+    <g id="jet" opacity="0"><path stroke="#ffb31b" stroke-width="6" fill="none"/><path stroke="#fff49f" stroke-width="2" fill="none"/><ellipse rx="10" ry="5" fill="#ffe958"/></g>
+    <g id="jug" transform="translate(146 10) rotate(-14)" stroke="#673915" stroke-width="3">
+      <path d="M-6 1H6V16Q21 22 21 38L20 70Q0 78 -20 70L-21 37Q-21 22 -6 16Z" fill="#fffad9"/>
+      <path d="M-17 34Q-9 31 0 34T17 34V67Q0 73 -17 67Z" fill="#ffc02c" stroke="none"/>
+      <path d="M-17 33L-10 21M-13 39V60" stroke="#fff" stroke-width="4"/>
+      <rect x="-10" y="5" width="20" height="8" rx="2" fill="#ed6139"/>
+      <circle cy="49" r="14" fill="#fffde4" stroke-width="2"/>
+      <path d="M0 39Q-14 56 0 58Q14 56 0 39" fill="#ffad16" stroke="#df7919" stroke-width="1.6"/>
+    </g>`;
+  p.innerHTML='<h2>'+s.title+'</h2><p class="hint">びんを タップ！ うごかしても いいよ</p>'+skilletScene('',false,tool)+
+    '<button class="btn wide big" id="add-material">'+icon('drop')+'<span>あぶらを ひく</span></button>';
+  const board=p.querySelector('.cooktop'),b=$('#add-material'),jug=$('#jug'),jet=$('#jet'),trail=$('#trail'),slick=$('#slick');
+  let t=0,started=false,ptr=null,origin,offset=0,aim=0,points=[],ding=0;
+  function start(){
+    if(started||paused)return;
+    started=true;b.disabled=true;SND.pop();
+  }
+  b.onclick=start;
+  board.onpointerdown=e=>{
+    if(ptr!==null||paused||e.button!==0||t>1.5)return;
+    origin=e.clientX;ptr=e.pointerId;board.setPointerCapture(ptr);start();
+  };
+  board.onpointermove=e=>{if(ptr===e.pointerId)aim=clamp((e.clientX-origin)*348/board.getBoundingClientRect().width,-60,60)};
+  board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{if(ptr===e.pointerId)ptr=null;};
+  const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+  S.upd=dt=>{
+    if(!started)return;
+    // 自動で油の広がりを待つ時間はお客さんの待ち時間に含めない。
+    S.cust.left=Math.min(S.cust.total,S.cust.left+dt);
+    t+=dt;
+    const tip=smooth(t/.32),u=clamp((t-.32)/1.13,0,1),a=u*6.28-2.6,lift=smooth((t-1.45)/.32);
+    offset+=(aim-offset)*Math.min(1,dt*12);
+    const x=clamp(145+65*Math.cos(a)+offset,68,218),y=143+33*Math.sin(a);
+    const nx=146+(x-12-146)*tip,ny=10+(y-78-10)*tip-lift*50;
+    jug.setAttribute('transform','translate('+nx+' '+ny+') rotate('+(-14-90*tip+52*lift)+')');
+    jug.setAttribute('opacity',1-lift);
+    if(t<.32)return;
+    if(u<1){
+      if(t>=ding){tone(350+u*180,.085,'sine',.09);ding=t+.29;}
+      const reach=smooth((t-.32)/.105),end=ny+(y-ny)*reach;
+      jet.setAttribute('opacity',1);
+      for(const l of jet.querySelectorAll('path'))l.setAttribute('d','M'+nx+' '+ny+' Q'+x+' '+(ny+10)+' '+x+' '+end);
+      jet.lastElementChild.setAttribute('transform','translate('+x+' '+end+') scale('+reach+')');
+      if(reach===1){
+        points.push(x.toFixed(1)+" "+y.toFixed(1));
+        for(const l of trail.children)l.setAttribute('d','M'+points.join(' L'));
+      }
+    }else jet.setAttribute('opacity',0);
+    const spread=smooth((t-1.12)/.56);
+    if (spread>0) {
+      for (const [i,line] of [...trail.children].entries()) line.setAttribute('stroke-width',[14,10,3][i]+[24,25,1][i]*spread);
+    }
+    slick.setAttribute('opacity',spread);trail.setAttribute('opacity',1-spread);
+    slick.setAttribute('transform','translate(145 142) scale('+(.6+.4*spread)+') translate(-145 -142)');
+    if(t>=1.77) finishStep(100);
+  };
+}
+
+function fryingEgg(k,burn) {
+  const white='M17 34C14 25 22 16 33 16Q43 3 60 8C71 2 87 9 89 16C106 19 110 34 99 40Q98 52 78 53Q65 63 48 56C37 58 26 54 25 47Q15 44 17 34Z';
+  const edge=colorBetween(colorBetween('#e7d8ad','#de8825',k),'#552722',burn);
+  const yolk=colorBetween('#ffbc18','#b9520e',burn);
+  const dots=Array.from({length:20},(_,i)=>{
+    const a=i*2.4,d=.82+.14*Math.sin(7*i);
+    return '<circle cx="'+(60+41*d*Math.cos(a))+'" cy="'+(32+24*d*Math.sin(a))+'" r="'+(.6+i%3*.36)+'"/>';
+  }).join('');
+  return `<g>
+    <path d="${white}" transform="translate(0 1.6)" fill="#6f371f" stroke="#6f371f" stroke-width="2.6" opacity="${k*.86}"/>
+    <path d="${white}" fill="${colorBetween('#fffbee','#976237',burn)}" fill-opacity="${.23+.77*k}" stroke="${edge}" stroke-width="${1+1.8*k}"/>
+    <path d="${white}" fill="none" stroke="#fffef1" stroke-opacity="${Math.min(1,4*k)*(1-k)*(1-burn)}" stroke-width="${.2+9*k}" transform="translate(60 32) scale(${1-.12*k} ${1-.19*k}) translate(-60 -32)"/>
+    <g fill="${edge}" opacity="${k*.72}">${dots}</g>
+    <path d="M26 29Q29 23 37 23M76 46Q84 46 89 39" fill="none" stroke="#fff" stroke-width="2.4"/>
+    <ellipse cx="60" cy="34" rx="18" ry="14" fill="#d87915" opacity=".55"/>
+    <ellipse cx="60" cy="31" rx="17" ry="14.5" fill="${yolk}" stroke="#d9730c" stroke-width="1.7"/>
+    <path d="M46 33Q61 49 75 27Q76 42 60 44Q49 43 46 33" fill="#ef820a"/>
+    <ellipse cx="54" cy="24.5" rx="5.3" ry="2.8" transform="rotate(-23 54 24.5)" fill="#fff8cf"/>
+    <circle cx="48.5" cy="30" r="1.6" fill="#fff8cf"/>
+  </g>`;
+}
 function stepAdd(s, r, p) {
+  if (s.target==='pan' && s.ingredient==='あぶら') return stepOil(s,p);
   const before = S.cust.r.steps.slice(1, S.step).flatMap(x => x.uses || []);
   const doneNames = [...new Set(before)].filter(x => x !== s.ingredient);
   const riceBall = r.id === 'onigiri' && s.ingredient === 'のり';
@@ -2153,9 +2308,15 @@ function heatFoodArt(s,r,index,rate) {
     const count=items.length===1?7:Math.min(15,items.length*4);
     art=Array.from({length:count},(_,i)=>{const a=i*2.39996,d=Math.sqrt((i+.5)/count),name=items[i%items.length];return '<g transform="translate('+(60+Math.cos(a)*d*40).toFixed(1)+' '+(32+Math.sin(a)*d*(s.pot?13:21)).toFixed(1)+') rotate('+((i*29)%65-32)+') scale('+(s.pot?.92:1.15)+')">'+(r.steps.slice(1,index).some(q=>q.t==='chop'&&q.tool==='knife'&&(q.uses||[]).includes(name))?cutPiece(name,rate):loosePiece(name,rate))+'</g>';}).join('');
   }
-  if (painted() && !s.pot && !r.custom) art = pictures.sear(r.id,k,burn,art);
-  const oil=!s.pot&&r.steps.slice(1,index).some(q=>q.t==='add'&&q.ingredient==='あぶら');
-  return '<svg class="heat-art" viewBox="0 0 120 64" aria-hidden="true">'+(oil?'<ellipse cx="60" cy="33" rx="48" ry="22" fill="#F3CE74" opacity=".25"/>':'')+art+'</svg>';
+  if (!s.pot && egg && r.id!=='omurice') art=fryingEgg(k,burn);
+  else if (painted() && !s.pot && !r.custom) {
+    if (r.id==='toast' || r.id==='pancake') {
+      const baked=pictures.sear(r.id,1,burn,art);
+      const shade=(1-k)*(r.id==='toast' ? .57 : .66);
+      art='<g style="filter:saturate('+(1-shade)+') brightness('+(1+shade*.65)+')">'+baked+'</g>';
+    } else art=pictures.sear(r.id,k,burn,art);
+  }
+  return s.pot ? '<svg class="heat-art" viewBox="0 0 120 64" aria-hidden="true">'+art+'</svg>' : art;
 }
 // Render only the ingredients already used before an addition, never the completed order.
 function addPreview(s,r,index,added=false) {
@@ -2195,9 +2356,10 @@ function stepHeat(s, r, p) {
   let x = 0, on = false, smokeT = 0, bubT = 0, lastArt = -1;
   const renderArt = v => heatFoodArt(s,r,S.step,v);
   p.innerHTML = '<h2>' + s.title + '</h2><p class="hint">メーターが みどりのところで 火をとめよう</p>' +
+    (!pot ? skilletScene(renderArt(0),r.steps.slice(1,S.step).some(q=>q.t==='add'&&q.ingredient==='あぶら')) :
     '<div class="stove" id="stove"><div class="stove-top"><i class="knob l"></i><i class="knob r"></i></div><div class="burner"></div>' +
-    '<div class="vessel ' + (pot ? 'pot' : 'pan') + '" id="pan">' + (pot ? POT_SVG(s.liquid) : panArt()) + '<span class="food" id="hf">' + renderArt(0) + '</span></div>' +
-    '<div class="flames">' + FLAMES + '</div><div class="smoke" id="smoke" style="--sy:' + (pot ? 150 : 112) + 'px"></div></div>' +
+    '<div class="vessel pot" id="pan">' + POT_SVG(s.liquid) + '<span class="food" id="hf">' + renderArt(0) + '</span></div>' +
+    '<div class="flames">' + FLAMES + '</div><div class="smoke" id="smoke" style="--sy:150px"></div></div>') +
     '<div class="meter"><div class="meter-track"><div class="meter-zone" style="left:' + lo + '%;width:' + (hi - lo) + '%"></div><div class="meter-burn" style="width:8%"></div><div class="meter-needle" id="needle" style="left:0%"></div></div>' +
     '<div class="meter-labels"><span>なま</span><span class="mid" style="left:' + (lo + hi) / 2 + '%">ちょうどいい</span><span class="end">こげ</span></div></div>' +
     '<button class="btn wide big" id="hb">' + icon('flame') + '<span>火をつける</span></button>';
@@ -2217,10 +2379,16 @@ function stepHeat(s, r, p) {
     if (!on) return;
     x = Math.min(100, x + s.speed * dt * (1 + x / 220));
     needle.style.left = x + '%';
+    if (!pot) {
+      const ready=x>=lo && x<=hi;
+      if (ready && !stove.classList.contains('ready')) tone(880,.13,'sine',.13);
+      stove.classList.toggle('ready',ready);
+      stove.classList.toggle('late',x>hi);
+    }
     const k = x / 100;
     const cooked = x <= (lo+hi)/2 ? x/((lo+hi)/2) : 1+Math.max(0,x-hi)/Math.max(1,100-hi)*.5;
-    if(Math.abs(x-lastArt)>=2 || x===100){hf.innerHTML=renderArt(cooked);lastArt=x;}
-    if ((smokeT -= dt) < 0 && x > 12) {
+    if(Math.abs(x-lastArt)>=(pot?2:1.5) || x===100){hf.innerHTML=renderArt(cooked);lastArt=x;}
+    if ((smokeT -= dt) < 0 && x > (pot ? 12 : 38)) {
       const burnt = Math.sqrt(clamp((x - hi) / (100 - hi), 0, 1));
       smokeT = .26 - .15 * burnt - (x > lo ? .04 : 0);
       puff(smoke, x / hi, burnt);
