@@ -742,9 +742,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .town .noren { height:64%; gap:4px; padding:0 1px; filter:drop-shadow(0 5px 2px #5f331e4a); }
 .town .noren i { font-weight:800; background:linear-gradient(90deg,#162e59,#2d528a 28%,#23457b 76%,#173463);
   text-shadow:0 2px #0f254c; color:#fff9e8; border-radius:0 0 4px 4px; }
-.town .case {background:linear-gradient(#fff4cf,#fffdf5 45%,#e5eedc 49%,#ffedc4 50%,#fffbef 90%,#ebefe2);
+.town .case {background:linear-gradient(#d3e9ee,#f2f9fa 28%,#d6e6eb 49%,#cee3e9 50%,#f1f9fb 79%,#d4e7ed);
   box-shadow:inset 0 3px 7px #7d471b4d,0 0 0 2px #c38d53,0 -3px 0 2px #805533;}
-.town .case::after {opacity:.19}
+.town .case::after {
+  background:linear-gradient(115deg,transparent 30%,#ffffffa8 30% 39%,transparent 39% 49%,#ffffff85 49% 52%,transparent 52%);
+  box-shadow:inset 0 0 0 2px #ffffffbc,inset 0 0 0 3px #365e7040,inset 0 0 10px #37768e45;
+}
+.town .case .price-tag {z-index:1}
 .town .case-in {grid-template-rows:repeat(2,minmax(0,1fr))}
 .town .sample {min-height:0;justify-content:center;padding:2px 1px 4px;border-bottom:5px solid #be8d54;box-shadow:inset 0 -2px #eed5a3}
 .town .sample > svg {width:100%;height:calc(100% - 19px);max-width:96px;min-height:0;filter:drop-shadow(0 2px 1px #55381438)}
