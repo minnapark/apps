@@ -23,7 +23,9 @@ window.ShokudoArt = (() => {
     if (n < 0) return '';
     const [cols, rows, cw, ch] = sheets[sheet];
     const box = [n % cols * cw, Math.floor(n / cols) * ch, cw, ch].join(' ');
-    const attr = css ? 'class="'+css+'"' : 'x="'+x+'" y="'+y+'" style="width:'+w+'px;height:'+h+'px;max-width:none" preserveAspectRatio="none"';
+    // 内側の SVG は WebKit が親の幅・高さを使わないよう属性にも寸法を指定する。
+    // CSS はショーケースなどの svg 用スタイルが切り出し枠に及ぶのを防ぐ。
+    const attr = css ? 'class="'+css+'"' : 'x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" style="width:'+w+'px;height:'+h+'px;max-width:none" preserveAspectRatio="none"';
     return '<svg '+attr+' overflow="hidden" viewBox="'+box+'" aria-hidden="true" pointer-events="none">'+
       '<image href="'+root+sheet+'.webp" width="'+cols*cw+'" height="'+rows*ch+'" preserveAspectRatio="none"/></svg>';
   }

@@ -1,5 +1,5 @@
 // おりょうり食堂：絵本と従来のイラストをオフライン保存
-const CACHE = "ryouri-shokudo-v19";
+const CACHE = "ryouri-shokudo-v20";
 const ASSETS = [
   "./",
   "index.html",
@@ -8,6 +8,7 @@ const ASSETS = [
   "../i18n/dict/ryouri-shokudo.js",
   "../i18n/i18n.js",
   "picturebook.js",
+  "picturebook.js?v=20",
   "assets/picturebook/shop.webp",
   "assets/picturebook/menu.webp",
   "assets/picturebook/pantry.webp",
