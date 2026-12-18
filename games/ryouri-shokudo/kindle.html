@@ -527,8 +527,8 @@ function planSteps(d){
   x=d.ings[i];
   if(has(already,x)){continue;}
   if(bread&&has(DATA.spread,x)){later.push({v:'nuru',x:x});}
-  else if(x==='しょくパン'&&(hasOp(d,'nuru')||d.ings.some(function(e){return has(DATA.spread,e);} ))){continue;}
-  else if(has(DATA.shakers,x)||has(DATA.liquids,x)){later.push({v:'kakeru',x:x});}
+  else if(x==='しょくパン'&&(hasOp(d,'nuru')||d.ings.some(function(e){return has(DATA.spread,e)&&!has(already,e);} ))){continue;}
+  else if(has(DATA.shakers,x)||(has(DATA.liquids,x)&&!hasOp(d,'mazeru'))){later.push({v:'kakeru',x:x});}
   else if(x==='あぶら'&&heat){a.push(add(x,'ひく','pan'));}
   else if(x==='のり'&&hasOp(d,'nigiru','ごはん')){later.push({v:'add',x:x,chip:'まく'});}
   else if(has(['おにく','ひきにく','たまご'],x)){later.unshift({v:'yaku',x:x});}
@@ -552,6 +552,13 @@ function planSteps(d){
   else if(op.v==='nuru'){st.t='spread';st.ingredient=x;st.uses=['しょくパン',x];}
   else{st.t=has(DATA.shakers,x)?'shake':'pour';}
   a.push(st);
+ }
+ // A chosen ingredient must have a cooking step, even for older saved drafts.
+ var used=[];
+ for(i=1;i<a.length;i++){used=used.concat(a[i].uses);}
+ for(i=0;i<d.ings.length;i++){
+  x=d.ings[i];
+  if(!has(used,x)){a.push(add(x,'いれる',d.vessel));}
  }
  return a;
 }
