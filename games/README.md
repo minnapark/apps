@@ -94,3 +94,25 @@ node --test tests/portal.test.cjs
 ポケモン作品は権利確認が済んでいないため、公開ポータル・遊び方ページから除外しました。ゲームの元ファイルは保持しています。`portal/guides.js` に掲載ゲームの遊び方とヒントを4言語で管理し、`portal/pages.cjs` からBlogger用の運営情報・問い合わせ・プライバシー・広告方針・制作方針・遊び方ページを生成します。出力は `deployment/pages/` です。Blogger本文はHTMLビューで置き換え、既存のURLを維持します。変更前の本文は `deployment/pages-before-20261105/` に保存しています。
 
 サイト側の整備は審査承認を保証しません。AdSense管理画面にサインインして最新の指摘と再審査可能日を確認し、準備の確認後に申請します。申請送信はこのコード変更には含まれません。
+
+## クレーンゲーム（crane-master/）の同梱ファイル
+
+外部の CDN を使わずに動くよう、3D・物理演算のライブラリと Tailwind の CSS を `crane-master/vendor/` に同梱しています（2026-12-18。それまでは esm.sh と Tailwind Play CDN から読み込んでいました）。
+
+| ファイル | 中身 | 出典 |
+|---|---|---|
+| `three.module.min.js` | Three.js r160（npm の 0.160.0） | GitHub `mrdoob/three.js` タグ `r160` の `build/three.module.min.js` |
+| `cannon-es.js` | cannon-es 0.20.0 | GitHub `pmndrs/cannon-es` タグ `v0.20.0` の `dist/cannon-es.js` |
+| `tailwind.css` | Tailwind CSS v3 で生成した CSS | `index.html` に出てくるクラスから、Play CDN と同じエンジン（v3.4.17）でまとめて生成 |
+| `LICENSE-*.txt` | 上の3つのライセンス（いずれも MIT） | 各リポジトリの `LICENSE` |
+
+- `index.html` で Tailwind のクラスを足したり変えたりしたら、`tailwind.css` を作り直してください。作り直さないと、新しいクラスには見た目が付きません。
+
+  ```sh
+  printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/tw-input.css
+  npx tailwindcss@3.4.17 -i /tmp/tw-input.css -o games/crane-master/vendor/tailwind.css --content games/crane-master/index.html
+  ```
+
+- `tailwind.css` は Play CDN と同じく `<head>` の最後で読み込み、ページ内の `<style>` より後に効く順序を保っています。
+- 置き換えのとき、CDN 版と同梱版で、スマホ幅・PC 幅それぞれ22の画面状態（ロビー、全8台、図鑑、記録、設定、英語表示、プレイ中など）の全要素の計算済みスタイルを比べ、ゲーム進行のタイミング差以外に違いがないことを確かめました。
+- ライブラリを更新するときは、同じ名前のファイルを差し替え、この表の版と出典も直してください。

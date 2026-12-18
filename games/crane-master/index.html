@@ -9,16 +9,12 @@
 
   <!-- Google Fonts: Inter + Noto Sans JP for crisp bilingual typography -->
 
-  <!-- Tailwind CSS for layout & responsive utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Import Map for Three.js & cannon-es via reliable ESM CDN -->
+  <!-- Three.js r160 と cannon-es 0.20.0 は vendor/ に同梱（出典と更新手順は games/README.md） -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://esm.sh/three@0.160.0",
-        "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/",
-        "cannon-es": "https://esm.sh/cannon-es@0.20.0"
+        "three": "./vendor/three.module.min.js",
+        "cannon-es": "./vendor/cannon-es.js"
       }
     }
   </script>
@@ -179,6 +175,8 @@
       animation: pulseGlow 2.2s ease-in-out infinite;
     }
   </style>
+  <!-- Tailwind CSS v3 は vendor/tailwind.css に事前生成（クラスを増やしたら games/README.md の手順で作り直す） -->
+  <link rel="stylesheet" href="./vendor/tailwind.css" />
 </head>
 <body>
   <!-- Full-Viewport 3D WebGL Canvas -->

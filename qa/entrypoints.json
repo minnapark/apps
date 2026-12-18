@@ -56,13 +56,8 @@
   {
     "path": "games/crane-master/index.html",
     "group": "games",
-    "source_sha": "a40b783da01b8337f888a469a2722240498d69e7",
-    "classification": "entrypoint_candidate",
-    "allow_external": [
-      "esm.sh",
-      "cdn.tailwindcss.com"
-    ],
-    "allow_external_reason": "3D表示の部品をCDNから読み込む。リポジトリに同梱するまでの暫定（2026-12-16 オーナー判断）"
+    "source_sha": "ad67efa9d1d35eb3982e2b76ca7fe2cf44d093e7",
+    "classification": "entrypoint_candidate"
   },
   {
     "path": "games/dopamine-overdrive/index.html",
