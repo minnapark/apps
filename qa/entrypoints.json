@@ -269,6 +269,12 @@
     "classification": "entrypoint_candidate"
   },
   {
+    "path": "games/ryouri-shokudo/kindle.html",
+    "group": "games",
+    "source_sha": "4d48d05eb8ff9a9a0462bf7ed95768bdcc77ed38",
+    "classification": "entrypoint_candidate"
+  },
+  {
     "path": "games/shimane-tottori/index.html",
     "group": "games",
     "source_sha": "a58b421d5db73bb035d8626981096987ad56e3ec",
